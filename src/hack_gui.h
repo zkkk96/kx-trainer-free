@@ -2,6 +2,7 @@
 
 #include "config.h"
 #include "gui_sections.h"
+#include "lamplighter/lamplighter_ui.h"
 
 #include <array>
 #include <functional>
@@ -28,6 +29,7 @@ private:
     enum class RebindPhase { None, WaitRelease, Listen };
 
     Hack& m_hack;
+    lamplighter::LamplighterUi m_lamplighter;
     void (*m_unload)();
     std::vector<Hotkey> m_hotkeys;
     std::vector<bool> m_holdMode;

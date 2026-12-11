@@ -32,9 +32,21 @@ void loadFont(float fontSize) {
 
     char fontsPath[MAX_PATH]{};
     if (SUCCEEDED(SHGetFolderPathA(nullptr, CSIDL_FONTS, nullptr, 0, fontsPath))) {
-        const std::string fontPath = std::string(fontsPath) + "\\bahnschrift.ttf";
-        if (ImFont* font = io.Fonts->AddFontFromFileTTF(fontPath.c_str(), fontSize))
-            io.FontDefault = font;
+        const std::string directory = fontsPath;
+        const std::string fontPath = directory + "\\bahnschrift.ttf";
+        if (GetFileAttributesA(fontPath.c_str()) != INVALID_FILE_ATTRIBUTES) {
+            if (ImFont* font = io.Fonts->AddFontFromFileTTF(fontPath.c_str(), fontSize))
+                io.FontDefault = font;
+        }
+
+        // Keep the existing style and supply common Chinese glyphs for user-entered map data.
+        const std::string chineseFont = directory + "\\msyh.ttc";
+        if (GetFileAttributesA(chineseFont.c_str()) != INVALID_FILE_ATTRIBUTES) {
+            ImFontConfig fallback;
+            fallback.MergeMode = true;
+            io.Fonts->AddFontFromFileTTF(chineseFont.c_str(), fontSize, &fallback,
+                                         io.Fonts->GetGlyphRangesChineseSimplifiedCommon());
+        }
     }
 }
 

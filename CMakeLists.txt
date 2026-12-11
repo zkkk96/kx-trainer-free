@@ -58,6 +58,10 @@ add_library(KX-Trainer-Free SHARED
     src/imgui/imgui_widgets.cpp
     src/config.cpp
     src/hack.cpp
+    src/lamplighter/lamplighter.cpp
+    src/lamplighter/lamplighter_data.cpp
+    src/lamplighter/lamplighter_ui.cpp
+    src/lamplighter/map_context.cpp
     src/key_chord.cpp
     src/version_gate.cpp
     src/internal/minhook/src/buffer.c
@@ -79,7 +83,7 @@ target_compile_definitions(KX-Trainer-Free PRIVATE
     $<$<CONFIG:Release>:NDEBUG>
     $<$<CONFIG:Release>:_CRT_SECURE_NO_WARNINGS>)
 
-target_link_libraries(KX-Trainer-Free PRIVATE d3d11 dxgi d3dcompiler)
+target_link_libraries(KX-Trainer-Free PRIVATE d3d11 dxgi d3dcompiler ole32 shell32)
 
 set_target_properties(KX-Trainer-Free PROPERTIES
     OUTPUT_NAME "KX-Trainer-Free"
@@ -88,6 +92,13 @@ set_target_properties(KX-Trainer-Free PROPERTIES
     ARCHIVE_OUTPUT_DIRECTORY "${_kx_out}"
     LIBRARY_OUTPUT_DIRECTORY "${_kx_out}"
     PDB_OUTPUT_DIRECTORY "${_kx_out}")
+
+add_custom_command(TARGET KX-Trainer-Free POST_BUILD
+    COMMAND "${CMAKE_COMMAND}"
+        "-Dlamplighter_templates=${CMAKE_CURRENT_SOURCE_DIR}/data/lamplighter/maps"
+        "-Dlamplighter_destination=$<TARGET_FILE_DIR:KX-Trainer-Free>/lamplighter/maps"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/InstallLamplighterMaps.cmake"
+    VERBATIM)
 
 add_executable(KXTrainerInject injector/main.cpp)
 target_include_directories(KXTrainerInject PRIVATE src)
@@ -105,6 +116,12 @@ set_target_properties(KXTrainerInject PROPERTIES
     PDB_OUTPUT_DIRECTORY "${_kx_out}")
 add_dependencies(KXTrainerInject KX-Trainer-Free)
 
+install(TARGETS KX-Trainer-Free KXTrainerInject RUNTIME DESTINATION .)
+install(FILES LICENSE DESTINATION .)
+install(FILES data/lamplighter/ROUTES.txt DESTINATION lamplighter)
+install(DIRECTORY data/lamplighter/maps/ DESTINATION lamplighter/maps
+    FILES_MATCHING PATTERN "*.json")
+
 if(MSVC)
     target_compile_options(KX-Trainer-Free PRIVATE /W3 /permissive- /utf-8 /sdl)
     target_compile_options(KXTrainerInject PRIVATE /W3 /permissive- /utf-8 /sdl)
@@ -112,4 +129,24 @@ if(MSVC)
         /PDBALTPATH:KX-Trainer-Free.pdb
         /SUBSYSTEM:WINDOWS)
     target_link_options(KXTrainerInject PRIVATE /SUBSYSTEM:CONSOLE)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(LamplighterTests
+        tests/lamplighter_tests.cpp
+        src/lamplighter/lamplighter.cpp
+        src/lamplighter/lamplighter_data.cpp
+        src/lamplighter/map_context.cpp)
+    target_include_directories(LamplighterTests PRIVATE src)
+    target_link_libraries(LamplighterTests PRIVATE ole32 shell32)
+    set_target_properties(LamplighterTests PROPERTIES CXX_SCAN_FOR_MODULES OFF)
+    if(MSVC)
+        target_compile_options(LamplighterTests PRIVATE /W3 /permissive- /utf-8 /sdl)
+    endif()
+    add_test(NAME Lamplighter.Templates COMMAND LamplighterTests templates
+        "${CMAKE_CURRENT_SOURCE_DIR}/data/lamplighter")
+    add_test(NAME Lamplighter.JSON COMMAND LamplighterTests json)
+    add_test(NAME Lamplighter.ProgressAndManualControls COMMAND LamplighterTests workflow)
+    add_test(NAME Lamplighter.MapContext COMMAND LamplighterTests mumble)
 endif()

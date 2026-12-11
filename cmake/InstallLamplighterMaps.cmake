@@ -1,0 +1,10 @@
+# Seed the runtime folder without replacing a user's captured or imported points.
+file(MAKE_DIRECTORY "${lamplighter_destination}")
+file(GLOB templates "${lamplighter_templates}/*.json")
+foreach(template IN LISTS templates)
+    get_filename_component(name "${template}" NAME)
+    set(destination "${lamplighter_destination}/${name}")
+    if(NOT EXISTS "${destination}")
+        configure_file("${template}" "${destination}" COPYONLY)
+    endif()
+endforeach()

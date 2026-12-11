@@ -306,27 +306,50 @@ bool Hack::readPosition(float& x, float& y, float& z) const {
            std::isfinite(x) && std::isfinite(y) && std::isfinite(z);
 }
 
-void Hack::writePosition(float x, float y, float z) const {
-    if (!m_xAddr || !m_yAddr || !m_zAddr)
-        return;
-    m_mem.Write(m_xAddr, x);
-    m_mem.Write(m_yAddr, y);
-    m_mem.Write(m_zAddr, z);
+bool Hack::tryReadCurrentPosition(Config::Position& position) const {
+    Config::Position current;
+    if (!readPosition(current.x, current.y, current.z))
+        return false;
+    position = current;
+    return true;
+}
+
+bool Hack::writePosition(float targetX, float targetY, float targetZ) const {
+    Config::Position original;
+    if (!tryReadCurrentPosition(original) || !m_mem.Write(m_xAddr, targetX))
+        return false;
+
+    const bool yWritten = m_mem.Write(m_yAddr, targetY);
+    if (yWritten && m_mem.Write(m_zAddr, targetZ))
+        return true;
+
+    const bool yRestored = !yWritten || m_mem.Write(m_yAddr, original.y);
+    const bool xRestored = m_mem.Write(m_xAddr, original.x);
+    if (!xRestored || !yRestored)
+        Log::add("WARN: Could not restore all coordinates after a position write failed.");
+    return false;
+}
+
+bool Hack::tryTeleportTo(const Config::Position& position) {
+    if (!std::isfinite(position.x) || !std::isfinite(position.y) || !std::isfinite(position.z))
+        return false;
+    refreshAddresses();
+    return writePosition(position.x, position.y, position.z);
 }
 
 void Hack::savePosition() {
     refreshAddresses();
-    float x = 0.f, y = 0.f, z = 0.f;
-    if (!readPosition(x, y, z)) {
+    Config::Position position;
+    if (!tryReadCurrentPosition(position)) {
         Log::add("WARN: Cannot save position yet - load into the game world first.");
         return;
     }
 
-    m_xSaved = x;
-    m_ySaved = y;
-    m_zSaved = z;
+    m_xSaved = position.x;
+    m_ySaved = position.y;
+    m_zSaved = position.z;
     m_positionSaved = true;
-    Config::setSavedPosition(x, y, z);
+    Config::setSavedPosition(position.x, position.y, position.z);
     Config::save();
     Log::add("INFO: Position saved.");
 }
@@ -337,13 +360,10 @@ void Hack::loadPosition() {
         return;
     }
 
-    refreshAddresses();
-    if (!m_xAddr || !m_yAddr || !m_zAddr) {
-        Log::add("WARN: Cannot load position yet - load into the game world first.");
+    if (!tryTeleportTo({ m_xSaved, m_ySaved, m_zSaved })) {
+        Log::add("WARN: Could not load the saved position. Check that the game world and position are available.");
         return;
     }
-
-    writePosition(m_xSaved, m_ySaved, m_zSaved);
     Log::add("INFO: Position loaded.");
 }
 

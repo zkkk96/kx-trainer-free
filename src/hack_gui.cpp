@@ -369,6 +369,13 @@ void HackGUI::handleHotkeys() {
     if (m_rebindPhase != RebindPhase::None)
         return;
 
+    if (m_lamplighter.capturesKeyboard()) {
+        releaseHoldToggles();
+        for (std::size_t index = 0; index < m_hotkeys.size(); ++index)
+            m_prevChordHeld[index] = chordHeld(m_hotkeys[index].currentBinding);
+        return;
+    }
+
     if (!shouldProcessHotkeys()) {
         releaseHoldToggles();
         std::fill(m_prevChordHeld.begin(), m_prevChordHeld.end(), false);
@@ -568,8 +575,10 @@ void HackGUI::render(bool* showMenu) {
     }
     m_menuWasVisible = visible;
 
-    if (!visible)
+    if (!visible) {
+        m_lamplighter.suspend();
         return;
+    }
 
     applyWindowLayout();
     ImGui::SetNextWindowSizeConstraints(ImVec2(400.f, 250.f), ImVec2(FLT_MAX, FLT_MAX));
@@ -581,6 +590,8 @@ void HackGUI::render(bool* showMenu) {
     handleRebinding();
     renderToggles();
     renderActions();
+    if (ImGui::Button("Lamplighter"))
+        m_lamplighter.open();
     renderHotkeys();
     renderLog();
     renderInfo();
@@ -598,6 +609,7 @@ void HackGUI::render(bool* showMenu) {
 
     updateKeyState();
     ImGui::End();
+    m_lamplighter.render(m_hack);
 }
 
 }

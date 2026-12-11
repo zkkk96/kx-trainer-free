@@ -7,6 +7,10 @@
 
 namespace kx {
 
+namespace Config {
+struct Position;
+}
+
 class Hack {
 public:
     ~Hack();
@@ -26,6 +30,12 @@ public:
     void setFly(bool enabled);
     void savePosition();
     void loadPosition();
+
+    /// Reads the live coordinates into `position`. Returns false if any coordinate is unavailable.
+    bool tryReadCurrentPosition(Config::Position& position) const;
+
+    /// Applies `position` using the existing writer. Returns false if the move cannot be completed.
+    bool tryTeleportTo(const Config::Position& position);
 
     bool isFogEnabled() const { return m_fogEnabled; }
     bool isObjectClippingEnabled() const { return m_objectClippingEnabled; }
@@ -81,7 +91,8 @@ private:
         std::uint8_t offByte, std::uint8_t onByte) const;
 
     bool readPosition(float& x, float& y, float& z) const;
-    void writePosition(float x, float y, float z) const;
+    /// Writes the three target axes. Returns false and attempts to restore any changed axes on failure.
+    bool writePosition(float targetX, float targetY, float targetZ) const;
 };
 
 } // namespace kx
