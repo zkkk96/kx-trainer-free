@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1178,
+  "mapName": "Bitterfrost Frontier",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_mithril_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "+W5jqKGzkUCDdmm7UJhwlw==",
+      "type": "rich_mithril",
+      "name": "富秘银矿",
+      "x": -482.14401,
+      "y": 44.62083,
+      "z": -112.61991,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_mithril.tw_gatheringnodes_mithril_node",
+      "sourceOrder": 917,
+      "order": 1
+    }
+  ]
+}

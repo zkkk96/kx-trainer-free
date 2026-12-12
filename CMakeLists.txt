@@ -62,6 +62,8 @@ add_library(KX-Trainer-Free SHARED
     src/lamplighter/lamplighter_data.cpp
     src/lamplighter/lamplighter_ui.cpp
     src/lamplighter/map_context.cpp
+    src/nodes/node_data.cpp
+    src/nodes/nodes_ui.cpp
     src/key_chord.cpp
     src/version_gate.cpp
     src/internal/minhook/src/buffer.c
@@ -100,6 +102,13 @@ add_custom_command(TARGET KX-Trainer-Free POST_BUILD
         -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/InstallLamplighterMaps.cmake"
     VERBATIM)
 
+add_custom_command(TARGET KX-Trainer-Free POST_BUILD
+    COMMAND "${CMAKE_COMMAND}"
+        "-Dnodes_templates=${CMAKE_CURRENT_SOURCE_DIR}/data/nodes/maps"
+        "-Dnodes_destination=$<TARGET_FILE_DIR:KX-Trainer-Free>/nodes/maps"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/InstallNodeMaps.cmake"
+    VERBATIM)
+
 add_executable(KXTrainerInject injector/main.cpp)
 target_include_directories(KXTrainerInject PRIVATE src)
 target_compile_definitions(KXTrainerInject PRIVATE
@@ -120,6 +129,9 @@ install(TARGETS KX-Trainer-Free KXTrainerInject RUNTIME DESTINATION .)
 install(FILES LICENSE DESTINATION .)
 install(FILES data/lamplighter/ROUTES.txt DESTINATION lamplighter)
 install(DIRECTORY data/lamplighter/maps/ DESTINATION lamplighter/maps
+    FILES_MATCHING PATTERN "*.json")
+install(FILES data/nodes/README.txt DESTINATION nodes)
+install(DIRECTORY data/nodes/maps/ DESTINATION nodes/maps
     FILES_MATCHING PATTERN "*.json")
 
 if(MSVC)
@@ -149,4 +161,16 @@ if(BUILD_TESTING)
     add_test(NAME Lamplighter.JSON COMMAND LamplighterTests json)
     add_test(NAME Lamplighter.ProgressAndManualControls COMMAND LamplighterTests workflow)
     add_test(NAME Lamplighter.MapContext COMMAND LamplighterTests mumble)
+
+    add_executable(NodeDataTests
+        tests/node_data_tests.cpp
+        src/nodes/node_data.cpp)
+    target_include_directories(NodeDataTests PRIVATE src)
+    set_target_properties(NodeDataTests PROPERTIES CXX_SCAN_FOR_MODULES OFF)
+    if(MSVC)
+        target_compile_options(NodeDataTests PRIVATE /W3 /permissive- /utf-8 /sdl)
+    endif()
+    add_test(NAME Nodes.Templates COMMAND NodeDataTests templates
+        "${CMAKE_CURRENT_SOURCE_DIR}/data/nodes")
+    add_test(NAME Nodes.Validation COMMAND NodeDataTests validation)
 endif()

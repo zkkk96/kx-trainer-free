@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "mapId": 62,
+  "mapName": "Cursed Shore",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_mithril_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "2MWTRLhP5EKKJjw2tOEEeQ==",
+      "type": "rich_mithril",
+      "name": "富秘银矿",
+      "x": -322.42974,
+      "y": -84.99349,
+      "z": -144.67629,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_mithril.tw_gatheringnodes_mithril_node",
+      "sourceOrder": 603,
+      "order": 1
+    },
+    {
+      "id": "q23j1j0fLkyHWyXRSoOETA==",
+      "type": "rich_mithril",
+      "name": "富秘银矿",
+      "x": 392.03052,
+      "y": -52.97499,
+      "z": -1408.3992,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_mithril.tw_gatheringnodes_mithril_node",
+      "sourceOrder": 604,
+      "order": 2
+    }
+  ]
+}

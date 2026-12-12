@@ -3,6 +3,7 @@
 #include "config.h"
 #include "gui_sections.h"
 #include "lamplighter/lamplighter_ui.h"
+#include "nodes/nodes_ui.h"
 
 #include <array>
 #include <functional>
@@ -30,6 +31,7 @@ private:
 
     Hack& m_hack;
     lamplighter::LamplighterUi m_lamplighter;
+    nodes::NodesUi m_nodes;
     void (*m_unload)();
     std::vector<Hotkey> m_hotkeys;
     std::vector<bool> m_holdMode;

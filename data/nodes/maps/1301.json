@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1301,
+  "mapName": "Jahai Bluffs",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_lws04e04_jahaibluffs.xml"
+    ],
+    "categories": [
+      "tw_lws4_jahaibluffs_richveins"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "ywA+MRpOM0eOgdY86LHMDw==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -105.84039,
+      "y": 187.20231,
+      "z": 866.08236,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 289,
+      "order": 1
+    },
+    {
+      "id": "7qtGvI3WukGb+G9KZS1L5Q==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -1006.03053,
+      "y": 178.33893,
+      "z": 76.14241,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 290,
+      "order": 2
+    },
+    {
+      "id": "4sKKXlF/OEesZj/4AuNX1w==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 1236.4206,
+      "y": 211.60305,
+      "z": -298.58496,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 291,
+      "order": 3
+    },
+    {
+      "id": "+YsKDS7bhUm1sku1jw3mpA==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -498.81051,
+      "y": 175.04007,
+      "z": 813.42729,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 292,
+      "order": 4
+    },
+    {
+      "id": "EXSasxaKFEewUR30N/zLBg==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 60.416,
+      "y": 221.07405,
+      "z": 118.81849,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 293,
+      "order": 5
+    },
+    {
+      "id": "KxD+eVwikkaTbWX1Hijwug==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -572.16771,
+      "y": 162.86307,
+      "z": -278.81394,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 294,
+      "order": 6
+    },
+    {
+      "id": "3sc52jPAI0CzOgJSbDvn6A==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -695.71629,
+      "y": 164.13858,
+      "z": -640.55448,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 295,
+      "order": 7
+    },
+    {
+      "id": "IR3Ns8/15Ui7EIGL7DmYfw==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 58.28392,
+      "y": 101.71793,
+      "z": -1090.18467,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 296,
+      "order": 8
+    },
+    {
+      "id": "Qd66a9LTxEmc3NdJhT+zwA==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -1421.8308,
+      "y": 166.26156,
+      "z": 432.79395,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 297,
+      "order": 9
+    },
+    {
+      "id": "z7kLHY8gw0mhGs+ExKdLHA==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 1287.3795,
+      "y": 107.45686,
+      "z": -425.35245,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 298,
+      "order": 10
+    },
+    {
+      "id": "d05omgPi6U6BuEknF6y+xw==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 416.3673,
+      "y": 172.27995,
+      "z": 910.36113,
+      "sourceType": "tw_guides.tw_lws4.tw_lws4_jahaibluffs.tw_lws4_jahaibluffs_richveins",
+      "sourceOrder": 299,
+      "order": 11
+    }
+  ]
+}

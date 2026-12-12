@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mapId": 27,
+  "mapName": "Lornar's Pass",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_iron_node",
+      "tw_gatheringnodes_silver_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "ShcADRX0JEubEnCrkL6qiw==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": -158.30469,
+      "y": 155.69955,
+      "z": 1723.7835,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 546,
+      "order": 1
+    },
+    {
+      "id": "7MxnJN4I3Eu9qsIViepcKA==",
+      "type": "rich_silver",
+      "name": "富银矿",
+      "x": -638.5176,
+      "y": 102.21669,
+      "z": 789.39432,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_silver.tw_gatheringnodes_silver_node",
+      "sourceOrder": 549,
+      "order": 2
+    }
+  ]
+}

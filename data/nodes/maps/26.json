@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mapId": 26,
+  "mapName": "Dredgehaunt Cliffs",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_iron_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "HaDE2j90Ck27dXSCXdSRQw==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": -182.15808,
+      "y": 50.57342,
+      "z": 676.91082,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 321,
+      "order": 1
+    }
+  ]
+}

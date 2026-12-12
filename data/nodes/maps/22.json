@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "mapId": 22,
+  "mapName": "Fireheart Rise",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_mithril_node",
+      "tw_gatheringnodes_platinum_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "9MH+MufMhUWHaXO7y+EQlA==",
+      "type": "rich_platinum",
+      "name": "富白金矿",
+      "x": 1096.42692,
+      "y": 54.41569,
+      "z": 5.00182,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_platinum.tw_gatheringnodes_platinum_node",
+      "sourceOrder": 581,
+      "order": 1
+    },
+    {
+      "id": "vrAuN1lAHkCSL+MfEHjnUQ==",
+      "type": "rich_platinum",
+      "name": "富白金矿",
+      "x": -595.0863,
+      "y": 74.11734,
+      "z": 382.69113,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_platinum.tw_gatheringnodes_platinum_node",
+      "sourceOrder": 582,
+      "order": 2
+    },
+    {
+      "id": "QVHDbVhwDEyxt80cZ8KZfg==",
+      "type": "rich_mithril",
+      "name": "富秘银矿",
+      "x": 1183.76799,
+      "y": 68.51555,
+      "z": 639.92349,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_mithril.tw_gatheringnodes_mithril_node",
+      "sourceOrder": 578,
+      "order": 3
+    }
+  ]
+}

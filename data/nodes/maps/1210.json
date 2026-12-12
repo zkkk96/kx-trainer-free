@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1210,
+  "mapName": "Crystal Oasis",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_orichalcum_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "/Kspz7Z1AEqzDkEEjb7LBg==",
+      "type": "rich_orichalcum",
+      "name": "富星陨矿",
+      "x": 289.15086,
+      "y": 47.05094,
+      "z": -779.13489,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_orichalcum.tw_gatheringnodes_orichalcum_node",
+      "sourceOrder": 481,
+      "order": 1
+    },
+    {
+      "id": "SH5naPfMBUyebHudJ8KeRg==",
+      "type": "rich_orichalcum",
+      "name": "富星陨矿",
+      "x": 873.54846,
+      "y": 269.49546,
+      "z": 497.96796,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_orichalcum.tw_gatheringnodes_orichalcum_node",
+      "sourceOrder": 484,
+      "order": 2
+    },
+    {
+      "id": "XRgI1nPhWkiakld28GnzKg==",
+      "type": "rich_orichalcum",
+      "name": "富星陨矿",
+      "x": 1731.4833,
+      "y": 125.65065,
+      "z": -184.53936,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_orichalcum.tw_gatheringnodes_orichalcum_node",
+      "sourceOrder": 487,
+      "order": 3
+    }
+  ]
+}

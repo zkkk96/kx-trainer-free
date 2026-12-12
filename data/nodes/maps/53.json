@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "mapId": 53,
+  "mapName": "Sparkfly Fen",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_platinum_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "0YJ9i2/ehkC2cpkzKfgvMQ==",
+      "type": "rich_platinum",
+      "name": "富白金矿",
+      "x": 585.82809,
+      "y": 87.29372,
+      "z": 280.60605,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_platinum.tw_gatheringnodes_platinum_node",
+      "sourceOrder": 528,
+      "order": 1
+    },
+    {
+      "id": "zUUluIsVUUiJWhES2LV2EQ==",
+      "type": "rich_platinum",
+      "name": "富白金矿",
+      "x": -665.70306,
+      "y": 63.36825,
+      "z": 356.28549,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_platinum.tw_gatheringnodes_platinum_node",
+      "sourceOrder": 529,
+      "order": 2
+    }
+  ]
+}

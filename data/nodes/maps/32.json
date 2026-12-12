@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mapId": 32,
+  "mapName": "Diessa Plateau",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_iron_node",
+      "tw_gatheringnodes_silver_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "ll1KMtsgGUiQSTLi0t9xSQ==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": -1188.86388,
+      "y": 116.28235,
+      "z": -243.10827,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 344,
+      "order": 1
+    },
+    {
+      "id": "rS8CWglMnUCKH4pRGhUd5Q==",
+      "type": "rich_silver",
+      "name": "富银矿",
+      "x": -127.94214,
+      "y": 96.14307,
+      "z": 143.68245,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_silver.tw_gatheringnodes_silver_node",
+      "sourceOrder": 347,
+      "order": 2
+    }
+  ]
+}

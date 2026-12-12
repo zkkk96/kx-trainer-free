@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1052,
+  "mapName": "Verdant Brink",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml",
+      "tw_exp01_hot01_verdantbrink.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_flax_node",
+      "tw_hot_vb_richveins"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "gLa1c1uhZEuB/3bXvfGQsg==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 894.69708,
+      "y": 18.74422,
+      "z": 502.25205,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 671,
+      "order": 1
+    },
+    {
+      "id": "0krREzzmx0G/mwvwB0+N/A==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 896.76102,
+      "y": 18.8345,
+      "z": 504.34551,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 672,
+      "order": 2
+    },
+    {
+      "id": "tPaAYVKRsEW4eVXXat3Hxg==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 892.23831,
+      "y": 18.13229,
+      "z": 504.11796,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 673,
+      "order": 3
+    },
+    {
+      "id": "DCcirmqBKk+4fcpZ9GWkzw==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 887.40933,
+      "y": 17.53181,
+      "z": 508.40697,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 674,
+      "order": 4
+    },
+    {
+      "id": "mgasJCWJY0S+p2E9AtDobw==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 889.71681,
+      "y": 17.93598,
+      "z": 510.51027,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 675,
+      "order": 5
+    },
+    {
+      "id": "h/oG/tnYq0Kju+DgvmzNoA==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 885.46839,
+      "y": 17.28458,
+      "z": 509.91495,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 676,
+      "order": 6
+    },
+    {
+      "id": "pkwXcW2st0+IMHJDYfQhVw==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 881.57913,
+      "y": 17.27228,
+      "z": 509.68617,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 677,
+      "order": 7
+    },
+    {
+      "id": "8EJgcNOBvUK1vS3y+cRRLQ==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 883.87554,
+      "y": 17.33328,
+      "z": 507.62961,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 678,
+      "order": 8
+    },
+    {
+      "id": "LZ+JfJPZ5kSGDYwVR7e+2A==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -548.01543,
+      "y": 670.473,
+      "z": -332.8626,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1152,
+      "order": 9
+    },
+    {
+      "id": "qwwrFfehH0WCpL5Suc5G4A==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 689.45805,
+      "y": 476.56842,
+      "z": 296.35374,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1153,
+      "order": 10
+    },
+    {
+      "id": "4HY/d89svUWWysFRmYLAag==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 312.45198,
+      "y": 731.25099,
+      "z": -225.90672,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1154,
+      "order": 11
+    },
+    {
+      "id": "wrfNEKdlIUSE2BOVyi9jfA==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 775.22595,
+      "y": 523.88037,
+      "z": 207.23901,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1155,
+      "order": 12
+    },
+    {
+      "id": "okQKrBgJr0KdWs/zLo3jKg==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 1154.0475,
+      "y": 517.99605,
+      "z": -285.01437,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1156,
+      "order": 13
+    },
+    {
+      "id": "ic1rWomI30eBiH8Oh60Giw==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 468.27453,
+      "y": 203.77902,
+      "z": 173.23689,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1157,
+      "order": 14
+    },
+    {
+      "id": "jsSG7yz52kyaauOA04sQtw==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": -52.85064,
+      "y": 423.43242,
+      "z": 2.48323,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1158,
+      "order": 15
+    },
+    {
+      "id": "YJSi5+bkK0qSp2Ybvw0F2Q==",
+      "type": "rich_vein",
+      "name": "富矿",
+      "x": 734.17593,
+      "y": 15.29407,
+      "z": -34.7844,
+      "sourceType": "tw_guides.tw_hot.tw_hot_vb.tw_hot_vb_richveins",
+      "sourceOrder": 1159,
+      "order": 16
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mapId": 73,
+  "mapName": "Bloodtide Coast",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_platinum_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "KUMX88VbP0m2qSkU3r0LTg==",
+      "type": "rich_platinum",
+      "name": "富白金矿",
+      "x": 34.06288,
+      "y": 92.04533,
+      "z": -499.13031,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_platinum.tw_gatheringnodes_platinum_node",
+      "sourceOrder": 609,
+      "order": 1
+    }
+  ]
+}

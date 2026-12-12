@@ -56,6 +56,12 @@ KX Trainer Free is a C++ project for Windows. It injects into Guild Wars 2 as a 
 2.  Run `KXTrainerInject.exe` from `bin/Release/` (keep the DLL in the same folder).
 3.  Press **Insert** to toggle the menu. Use the Hotkeys section to set bindings (**Apply Recommended Defaults** for suggested keys). Settings are saved to `config.json` alongside the binaries.
 
+### Resource Nodes (optional data)
+
+The **Resource Nodes** window teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), and Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian).
+
+The files under `data/nodes` were generated from Tekkit's and Assumine's TacO marker packs; see `data/nodes/README.txt` for attribution and caveats. These are candidate spawn points, not live node detection: a node may be absent, on a respawn timer, or already harvested by the current character. Verify landing points in game; enable **Raise landing by 1** when a teleport ends inside terrain.
+
 ## Contact & Community
 
 For any questions or support, feel free to join our [Discord server](https://discord.gg/z92rnB4kHm).

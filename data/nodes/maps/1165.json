@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1165,
+  "mapName": "Bloodstone Fen",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_flax_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "5J6TokDf0U6zaQv6DXlsaA==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 241.12428,
+      "y": 984.32964,
+      "z": -5.14013,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 51,
+      "order": 1
+    },
+    {
+      "id": "0ti3n/cXlEmfyyhtLhxUEA==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 251.36772,
+      "y": 984.17589,
+      "z": -8.93631,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 52,
+      "order": 2
+    },
+    {
+      "id": "pYx2vPVvSEqQqWLgsv9kpA==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 256.98021,
+      "y": 985.47969,
+      "z": -3.17591,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 53,
+      "order": 3
+    },
+    {
+      "id": "D8E+UUpdjUuVYMQ2wHLjJw==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 202.76427,
+      "y": 947.52927,
+      "z": 15.70968,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 54,
+      "order": 4
+    },
+    {
+      "id": "HAKSQqhuSkquo2GH9d4t+g==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": 203.26119,
+      "y": 946.35339,
+      "z": 8.15559,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 55,
+      "order": 5
+    }
+  ]
+}

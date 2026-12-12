@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1226,
+  "mapName": "The Desolation",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_orichalcum_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "fb0eRs3fTEaria+b9sratA==",
+      "type": "rich_orichalcum",
+      "name": "富星陨矿",
+      "x": 1307.4039,
+      "y": 61.58758,
+      "z": 1765.7634,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_orichalcum.tw_gatheringnodes_orichalcum_node",
+      "sourceOrder": 859,
+      "order": 1
+    },
+    {
+      "id": "foWbqHl7A02p3f3QVfqSvQ==",
+      "type": "rich_orichalcum",
+      "name": "富星陨矿",
+      "x": -232.1871,
+      "y": 270.16212,
+      "z": -1622.6283,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_orichalcum.tw_gatheringnodes_orichalcum_node",
+      "sourceOrder": 862,
+      "order": 2
+    },
+    {
+      "id": "WYundO9D4ka+7xFMAFW6yg==",
+      "type": "rich_orichalcum",
+      "name": "富星陨矿",
+      "x": 936.891,
+      "y": 426.70668,
+      "z": 54.58002,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_orichalcum.tw_gatheringnodes_orichalcum_node",
+      "sourceOrder": 865,
+      "order": 3
+    }
+  ]
+}

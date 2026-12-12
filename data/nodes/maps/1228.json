@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1228,
+  "mapName": "Elon Riverlands",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_orichalcum_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "+Tkcdi8gO0eIlQoesuUW3g==",
+      "type": "rich_orichalcum",
+      "name": "富星陨矿",
+      "x": 603.57576,
+      "y": 75.4482,
+      "z": 995.46852,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_orichalcum.tw_gatheringnodes_orichalcum_node",
+      "sourceOrder": 895,
+      "order": 1
+    }
+  ]
+}

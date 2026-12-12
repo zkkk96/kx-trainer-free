@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "mapId": 30,
+  "mapName": "Frostgorge Sound",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_mithril_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "R/8DgRXydUiactX4bx+mFw==",
+      "type": "rich_mithril",
+      "name": "富秘银矿",
+      "x": -60.50567,
+      "y": -67.63155,
+      "z": 209.63382,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_mithril.tw_gatheringnodes_mithril_node",
+      "sourceOrder": 562,
+      "order": 1
+    },
+    {
+      "id": "1TsXDRyGgk+ddGS5cZkXdQ==",
+      "type": "rich_mithril",
+      "name": "富秘银矿",
+      "x": -694.27473,
+      "y": -156.47568,
+      "z": -773.49534,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_mithril.tw_gatheringnodes_mithril_node",
+      "sourceOrder": 563,
+      "order": 2
+    }
+  ]
+}

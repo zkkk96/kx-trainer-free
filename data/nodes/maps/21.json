@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mapId": 21,
+  "mapName": "Fields of Ruin",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_iron_node",
+      "tw_gatheringnodes_silver_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "UICMnZgUpUuhpTcypcFClQ==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": -934.43346,
+      "y": 54.24226,
+      "z": 326.91924,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 271,
+      "order": 1
+    },
+    {
+      "id": "Aa8Zjh6Wk0uQi13Bc1w+xQ==",
+      "type": "rich_silver",
+      "name": "富银矿",
+      "x": 670.07202,
+      "y": 7.63762,
+      "z": 1008.40443,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_silver.tw_gatheringnodes_silver_node",
+      "sourceOrder": 274,
+      "order": 2
+    }
+  ]
+}

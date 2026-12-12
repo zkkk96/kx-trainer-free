@@ -1,0 +1,50 @@
+name: Build Windows package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure
+        run: cmake --preset release
+
+      - name: Build
+        run: cmake --build --preset release
+
+      - name: Test
+        run: ctest --test-dir build/release --output-on-failure
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "KX-Trainer-Free-v3.1.0-ResourceNodes-win-x64"
+          $stage = Join-Path $env:RUNNER_TEMP $name
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          New-Item -ItemType Directory -Force -Path (Join-Path $stage "lamplighter") | Out-Null
+          New-Item -ItemType Directory -Force -Path (Join-Path $stage "nodes") | Out-Null
+          Copy-Item -Path "bin/Release/*" -Destination $stage -Recurse -Force
+          Copy-Item -Path "LICENSE" -Destination $stage -Force
+          Copy-Item -Path "data/lamplighter/ROUTES.txt" -Destination (Join-Path $stage "lamplighter/ROUTES.txt") -Force
+          Copy-Item -Path "data/nodes/README.txt" -Destination (Join-Path $stage "nodes/README.txt") -Force
+          Compress-Archive -Path $stage -DestinationPath "$name.zip" -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KX-Trainer-Free-ResourceNodes-win-x64
+          path: KX-Trainer-Free-v3.1.0-ResourceNodes-win-x64.zip
+          if-no-files-found: error

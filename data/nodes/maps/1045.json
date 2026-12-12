@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1045,
+  "mapName": "Tangled Depths",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_flax_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "ZyLPx9+wvEeRIL1VORiV1w==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -356.76396,
+      "y": 405.40431,
+      "z": -99.69654,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 751,
+      "order": 1
+    },
+    {
+      "id": "Ws8YcM7yVUetzEINfhiNHA==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -376.79943,
+      "y": 404.85081,
+      "z": -100.07489,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 752,
+      "order": 2
+    },
+    {
+      "id": "ZwkJiMUxxUi5d/ElOedfpg==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -400.12269,
+      "y": 405.69336,
+      "z": -94.22661,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 753,
+      "order": 3
+    },
+    {
+      "id": "tosMF2oHM0eQWKj8FzdoOA==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -398.24202,
+      "y": 404.61588,
+      "z": -123.20787,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 754,
+      "order": 4
+    },
+    {
+      "id": "AuLz+mYSM0ah6sgppx8KHw==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -418.14096,
+      "y": 405.50394,
+      "z": -120.2646,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 755,
+      "order": 5
+    },
+    {
+      "id": "YrCAbg9IQEGuHBnIhXRJ4g==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -363.65565,
+      "y": 405.10911,
+      "z": -121.58058,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 756,
+      "order": 6
+    },
+    {
+      "id": "qqgNlO/QL0O5YA/bBYl4gw==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -377.83509,
+      "y": 405.85326,
+      "z": -59.4475,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 757,
+      "order": 7
+    },
+    {
+      "id": "P7kWpPPJfEqDwyQ9Y2ipFg==",
+      "type": "flax",
+      "name": "亚麻",
+      "x": -426.59106,
+      "y": 407.54697,
+      "z": -81.56597,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes03.tw_gatheringnodes_flax.tw_gatheringnodes_flax_node",
+      "sourceOrder": 758,
+      "order": 8
+    }
+  ]
+}

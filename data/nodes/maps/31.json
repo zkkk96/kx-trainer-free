@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mapId": 31,
+  "mapName": "Snowden Drifts",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_iron_node",
+      "tw_gatheringnodes_silver_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "p14IxdzGj0m6Jnf8mliyxQ==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": 901.3563,
+      "y": 47.54036,
+      "z": -119.30459,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 372,
+      "order": 1
+    },
+    {
+      "id": "kP3uNKuq80W+dtkHhiGZ2A==",
+      "type": "rich_silver",
+      "name": "富银矿",
+      "x": -76.43355,
+      "y": 20.33116,
+      "z": -331.81587,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_silver.tw_gatheringnodes_silver_node",
+      "sourceOrder": 375,
+      "order": 2
+    }
+  ]
+}

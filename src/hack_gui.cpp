@@ -577,6 +577,7 @@ void HackGUI::render(bool* showMenu) {
 
     if (!visible) {
         m_lamplighter.suspend();
+        m_nodes.suspend();
         return;
     }
 
@@ -592,6 +593,9 @@ void HackGUI::render(bool* showMenu) {
     renderActions();
     if (ImGui::Button("Lamplighter"))
         m_lamplighter.open();
+    ImGui::SameLine();
+    if (ImGui::Button("Resource Nodes"))
+        m_nodes.open();
     renderHotkeys();
     renderLog();
     renderInfo();
@@ -610,6 +614,7 @@ void HackGUI::render(bool* showMenu) {
     updateKeyState();
     ImGui::End();
     m_lamplighter.render(m_hack);
+    m_nodes.render(m_hack);
 }
 
 }

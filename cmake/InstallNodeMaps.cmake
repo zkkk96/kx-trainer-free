@@ -1,0 +1,13 @@
+# Seed the runtime folder without replacing a user's edited node files.
+if(NOT DEFINED nodes_templates OR NOT DEFINED nodes_destination)
+    message(FATAL_ERROR "nodes_templates and nodes_destination are required")
+endif()
+file(MAKE_DIRECTORY "${nodes_destination}")
+file(GLOB node_templates "${nodes_templates}/*.json")
+foreach(node_template IN LISTS node_templates)
+    get_filename_component(name "${node_template}" NAME)
+    set(destination "${nodes_destination}/${name}")
+    if(NOT EXISTS "${destination}")
+        configure_file("${node_template}" "${destination}" COPYONLY)
+    endif()
+endforeach()

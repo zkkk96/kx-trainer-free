@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "mapId": 23,
+  "mapName": "Kessex Hills",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_gatheringnodes.xml"
+    ],
+    "categories": [
+      "tw_gatheringnodes_iron_node"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "96WAEGqnaEyZf8weYWaegQ==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": -1355.9151,
+      "y": 53.33834,
+      "z": 29.44964,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 104,
+      "order": 1
+    },
+    {
+      "id": "LunsaOgdFEeY9fHi00/Qwg==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": 979.27926,
+      "y": 43.60153,
+      "z": -638.39706,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 105,
+      "order": 2
+    },
+    {
+      "id": "NYrMCL0gLECzwK65ObcDCg==",
+      "type": "rich_iron",
+      "name": "富铁矿",
+      "x": 936.26616,
+      "y": 26.38067,
+      "z": -356.50074,
+      "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
+      "sourceOrder": 106,
+      "order": 3
+    }
+  ]
+}
