@@ -60,6 +60,8 @@ KX Trainer Free is a C++ project for Windows. It injects into Guild Wars 2 as a 
 
 The **Resource Nodes** window teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), and Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian).
 
+The window also lists every map that has node data, including its map ID, node count and type breakdown. Selecting another map shows its points as a read-only preview; teleport buttons are enabled only for the map your character is currently in, because the game only accepts coordinates for the active map. Use **Current map** to return to the live map.
+
 The files under `data/nodes` were generated from Tekkit's and Assumine's TacO marker packs; see `data/nodes/README.txt` for attribution and caveats. These are candidate spawn points, not live node detection: a node may be absent, on a respawn timer, or already harvested by the current character. Verify landing points in game; enable **Raise landing by 1** when a teleport ends inside terrain.
 
 ## Contact & Community

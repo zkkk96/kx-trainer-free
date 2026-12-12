@@ -2,12 +2,16 @@
 
 #include "internal/nlohmann/json.hpp"
 
+#include <algorithm>
+#include <charconv>
 #include <cmath>
 #include <cstddef>
 #include <fstream>
 #include <limits>
+#include <map>
 #include <set>
 #include <string>
+#include <system_error>
 #include <utility>
 #include <vector>
 
@@ -174,6 +178,64 @@ NodeMap NodeStore::load(std::uint32_t mapId) const {
     return parseDocument(document, mapId);
 }
 
+std::vector<NodeMapSummary> NodeStore::listMaps() const {
+    std::vector<NodeMapSummary> summaries;
+    if (m_root.empty())
+        return summaries;
+
+    const Path mapsDirectory = m_root / "maps";
+    std::error_code error;
+    if (!std::filesystem::is_directory(mapsDirectory, error) || error)
+        return summaries;
+
+    // Use the error_code overloads so a permissions problem cannot throw out of the UI.
+    std::filesystem::directory_iterator iterator(mapsDirectory, error);
+    const std::filesystem::directory_iterator end;
+    while (!error && iterator != end) {
+        const auto& entry = *iterator;
+
+        std::error_code entryError;
+        if (entry.is_regular_file(entryError) && !entryError &&
+            entry.path().extension() == ".json") {
+            // Map files are named by their numeric map ID, for example 1550.json.
+            const std::string stem = entry.path().stem().string();
+            std::uint32_t mapId = 0;
+            const auto parsed = std::from_chars(stem.data(), stem.data() + stem.size(), mapId);
+            if (parsed.ec == std::errc{} && parsed.ptr == stem.data() + stem.size() && mapId != 0) {
+                const NodeMap map = load(mapId);
+
+                // The catalog answers "which maps have gathering points", so skip valid empty files.
+                if (!map.error.empty() || !map.nodes.empty()) {
+                    NodeMapSummary summary;
+                    summary.mapId = mapId;
+                    summary.mapName = map.mapName.empty() ? "Map " + std::to_string(mapId) : map.mapName;
+                    summary.nodeCount = map.nodes.size();
+                    summary.error = map.error;
+
+                    std::map<std::string, std::size_t> counts;
+                    for (const auto& node : map.nodes)
+                        ++counts[node.type];
+                    summary.typeCounts.reserve(counts.size());
+                    for (const auto& [type, count] : counts)
+                        summary.typeCounts.push_back(NodeTypeCount{ type, count });
+
+                    summaries.push_back(std::move(summary));
+                }
+            }
+        }
+
+        iterator.increment(error);
+    }
+
+    std::sort(summaries.begin(), summaries.end(),
+              [](const NodeMapSummary& left, const NodeMapSummary& right) {
+                  if (left.mapName != right.mapName)
+                      return left.mapName < right.mapName;
+                  return left.mapId < right.mapId;
+              });
+    return summaries;
+}
+
 std::string nodeTypeLabel(const std::string& type) {
     if (type == "flax")
         return "Flax (亚麻)";
@@ -197,6 +259,32 @@ std::string nodeTypeLabel(const std::string& type) {
         return "Titan Heatstone (泰坦热力石)";
     if (type == "mursaat_obsidian")
         return "Mursaat Obsidian (末世魔黑曜石)";
+    return type;
+}
+
+std::string nodeTypeShortLabel(const std::string& type) {
+    if (type == "flax")
+        return "Flax";
+    if (type == "rich_iron")
+        return "Rich Iron";
+    if (type == "rich_platinum")
+        return "Rich Platinum";
+    if (type == "rich_mithril")
+        return "Rich Mithril";
+    if (type == "rich_orichalcum")
+        return "Rich Orichalcum";
+    if (type == "rich_silver")
+        return "Rich Silver";
+    if (type == "rich_vein")
+        return "Rich Vein";
+    if (type == "honeyflower")
+        return "Honey Flower";
+    if (type == "lowland_pine_sapling")
+        return "Lowland Pine Sapling";
+    if (type == "titan_heatstone")
+        return "Titan Heatstone";
+    if (type == "mursaat_obsidian")
+        return "Mursaat Obsidian";
     return type;
 }
 

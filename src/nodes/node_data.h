@@ -2,6 +2,7 @@
 
 #include "config.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <string>
@@ -26,6 +27,21 @@ struct NodeMap {
     std::string error;
 };
 
+/// One node type and how many points the map contains for it.
+struct NodeTypeCount {
+    std::string type;
+    std::size_t count = 0;
+};
+
+/// A compact description of one map file for the map catalog.
+struct NodeMapSummary {
+    std::uint32_t mapId = 0;
+    std::string mapName;
+    std::size_t nodeCount = 0;
+    std::vector<NodeTypeCount> typeCounts;
+    std::string error;
+};
+
 /// Reads the read-only resource-node files shipped next to the DLL.
 class NodeStore {
 public:
@@ -35,11 +51,17 @@ public:
     /// Loads `<root>/maps/<mapId>.json`. A missing file yields an empty map without an error.
     NodeMap load(std::uint32_t mapId) const;
 
+    /// Lists every map file that has nodes, sorted by map name. Invalid files are included with `error`.
+    std::vector<NodeMapSummary> listMaps() const;
+
 private:
     std::filesystem::path m_root;
 };
 
 /// Returns a short human-readable label for a node `type`.
 std::string nodeTypeLabel(const std::string& type);
+
+/// Returns a compact label suitable for the map catalog.
+std::string nodeTypeShortLabel(const std::string& type);
 
 } // namespace kx::nodes

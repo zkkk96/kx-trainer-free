@@ -172,5 +172,7 @@ if(BUILD_TESTING)
     endif()
     add_test(NAME Nodes.Templates COMMAND NodeDataTests templates
         "${CMAKE_CURRENT_SOURCE_DIR}/data/nodes")
+    add_test(NAME Nodes.Catalog COMMAND NodeDataTests catalog
+        "${CMAKE_CURRENT_SOURCE_DIR}/data/nodes")
     add_test(NAME Nodes.Validation COMMAND NodeDataTests validation)
 endif()

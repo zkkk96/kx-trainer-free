@@ -1,5 +1,6 @@
 #include "nodes/node_data.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -78,6 +79,51 @@ void testTemplates(const Path& root) {
     check(total == 298, "Unexpected total number of shipped nodes");
 }
 
+/// Verifies the map catalog reports every expected map with consistent type counts.
+void testCatalog(const Path& root) {
+    NodeStore store(root);
+    const auto catalog = store.listMaps();
+    check(catalog.size() == kExpectedCounts.size(), "The map catalog has an unexpected number of entries");
+
+    std::set<std::uint32_t> mapIds;
+    std::size_t total = 0;
+    for (const auto& summary : catalog) {
+        check(summary.error.empty(),
+              "A catalog map failed to load: " + std::to_string(summary.mapId) + " " + summary.error);
+        check(summary.mapId != 0 && !summary.mapName.empty(), "Catalog entry has no map ID or name");
+        check(mapIds.insert(summary.mapId).second,
+              "The map catalog contains a duplicate map ID: " + std::to_string(summary.mapId));
+
+        const auto expected = kExpectedCounts.find(summary.mapId);
+        check(expected != kExpectedCounts.end(),
+              "The map catalog contains an unexpected map: " + std::to_string(summary.mapId));
+        check(summary.nodeCount == expected->second,
+              "Catalog node count does not match map " + std::to_string(summary.mapId));
+
+        std::size_t counted = 0;
+        for (const auto& typeCount : summary.typeCounts) {
+            check(!typeCount.type.empty() && typeCount.count > 0,
+                  "Catalog has an empty type or zero count on map " + std::to_string(summary.mapId));
+            if (kKnownTypes.count(typeCount.type) != 0)
+                check(nodeTypeShortLabel(typeCount.type) != typeCount.type,
+                      "Known node type is missing a short label: " + typeCount.type);
+            counted += typeCount.count;
+        }
+        check(counted == summary.nodeCount,
+              "Catalog type counts do not add up on map " + std::to_string(summary.mapId));
+        total += summary.nodeCount;
+    }
+    check(total == 298, "Unexpected total number of nodes in the catalog");
+
+    check(std::is_sorted(catalog.begin(), catalog.end(),
+                         [](const NodeMapSummary& left, const NodeMapSummary& right) {
+                             if (left.mapName != right.mapName)
+                                 return left.mapName < right.mapName;
+                             return left.mapId < right.mapId;
+                         }),
+          "The map catalog is not sorted by map name");
+}
+
 /// Writes exactly `text` to the disposable fixture at `path`.
 void writeFixture(const Path& path, std::string_view text) {
     std::ofstream stream(path, std::ios::binary | std::ios::trunc);
@@ -125,12 +171,17 @@ int main(int argc, char** argv) {
             std::cout << "Node templates OK\n";
             return 0;
         }
+        if (argc >= 3 && std::string_view(argv[1]) == "catalog") {
+            testCatalog(std::filesystem::path(argv[2]));
+            std::cout << "Node catalog OK\n";
+            return 0;
+        }
         if (argc >= 2 && std::string_view(argv[1]) == "validation") {
             testValidation();
             std::cout << "Node validation OK\n";
             return 0;
         }
-        std::cerr << "Usage: NodeDataTests templates <data/nodes> | validation\n";
+        std::cerr << "Usage: NodeDataTests templates <data/nodes> | catalog <data/nodes> | validation\n";
         return 2;
     } catch (const std::exception& error) {
         std::cerr << "FAILED: " << error.what() << "\n";

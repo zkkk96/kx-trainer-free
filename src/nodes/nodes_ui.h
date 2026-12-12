@@ -8,6 +8,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <vector>
 
 namespace kx {
 
@@ -37,8 +38,26 @@ private:
     /// Reloads the map file for the current map ID.
     void reloadMap();
 
-    /// Draws the map header, filters, list and teleport actions.
-    void renderMap(Hack& hack);
+    /// Loads the map catalog on first use.
+    void ensureCatalog();
+
+    /// Re-scans the maps directory and refreshes the catalog.
+    void reloadCatalog();
+
+    /// Loads the selected map when it differs from the current map.
+    void reloadPreview();
+
+    /// Selects a catalog map and resets per-map filters and status.
+    void selectMap(std::uint32_t mapId);
+
+    /// Draws the table of every map that has node data.
+    void renderCatalog();
+
+    /// Draws the filters, node list and teleport actions. Preview maps pass `allowTeleport = false`.
+    void renderMap(Hack& hack, const NodeMap& map, bool allowTeleport);
+
+    /// Teleports to `node` when it belongs to the current map.
+    void teleportTo(Hack& hack, const Node& node, const NodeMap& map, bool allowTeleport);
 
     /// Sets the status line and writes it to the shared log.
     void report(const std::string& message, bool error);
@@ -47,8 +66,12 @@ private:
     NodeStore m_store;
     std::optional<lamplighter::MapSession> m_live;
     NodeMap m_map;
+    NodeMap m_previewMap;
+    std::vector<NodeMapSummary> m_catalog;
     std::chrono::steady_clock::time_point m_nextRead{};
     std::uint32_t m_loadedMapId = 0;
+    std::uint32_t m_selectedMapId = 0;
+    bool m_catalogLoaded = false;
     bool m_open = false;
     bool m_sortByDistance = false;
     bool m_raiseLanding = false;
