@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1633,
+  "mapName": "Leyspring Hollows",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_LadyElyssa_20261017.zip",
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "LadyElyssa-Chests.xml",
+      "tw_exp06_voe.xml"
+    ],
+    "categories": [
+      "greater",
+      "tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "tw_voe_leyspringhollows_mirrorsandobscuredchests_mirror"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "32VfE7QrXU+sv6fhpfXAIw==",
+      "type": "magic_mirror",
+      "name": "魔镜 01",
+      "x": 62.44046,
+      "y": 91.58174,
+      "z": 664.61205,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 1585,
+      "order": 1
+    },
+    {
+      "id": "1dCeRKDvDU6iMgHoMJ7WDQ==",
+      "type": "magic_mirror",
+      "name": "魔镜 02",
+      "x": -157.02672,
+      "y": 98.70934,
+      "z": -105.09206,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 1609,
+      "order": 2
+    },
+    {
+      "id": "L2rGRez4qkWeNpufDfZcVg==",
+      "type": "magic_mirror",
+      "name": "魔镜 03",
+      "x": 519.66639,
+      "y": 76.2263,
+      "z": -500.74899,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 1611,
+      "alsoMarkedBy": "26FNXyD23UORCkBo3FcD2g==",
+      "order": 3
+    },
+    {
+      "id": "goE5KliMokSLpLX14j7vXA==",
+      "type": "magic_mirror",
+      "name": "魔镜 04",
+      "x": 402.83853,
+      "y": 91.28236,
+      "z": -652.85448,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 1613,
+      "alsoMarkedBy": "IiKYiLW7oUqJidyCz08PRg==",
+      "order": 4
+    },
+    {
+      "id": "UVWR05gzaEO5mB4ZywtBkw==",
+      "type": "magic_mirror",
+      "name": "魔镜 05",
+      "x": -821.62032,
+      "y": 114.40009,
+      "z": 262.30242,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 1614,
+      "alsoMarkedBy": "qJOyHKutX0GjQBMfB9B/zw==",
+      "order": 5
+    },
+    {
+      "id": "fDWOAMq2wUCLfEiDe7VsZg==",
+      "type": "magic_mirror",
+      "name": "魔镜 06",
+      "x": -705.43821,
+      "y": 87.94783,
+      "z": -336.41115,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 1616,
+      "alsoMarkedBy": "HxLRLsID1UmYNFXoZjf2Xg==",
+      "order": 6
+    },
+    {
+      "id": "sP6f1rgty0me3hHdW8sQ5w==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 07",
+      "x": 552.11256,
+      "y": 63.64586,
+      "z": -785.25537,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1907,
+      "order": 7
+    },
+    {
+      "id": "6SOYfg6GOkOWvcQmknFsdg==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 08",
+      "x": 678.7509,
+      "y": 187.08054,
+      "z": -619.22259,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1908,
+      "order": 8
+    },
+    {
+      "id": "PPgwZnobCkyM+ZP8El408Q==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 09",
+      "x": 605.41338,
+      "y": 162.43749,
+      "z": -361.83033,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1909,
+      "order": 9
+    },
+    {
+      "id": "MRzTZsz+QES8jEVYDJ6KGw==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 10",
+      "x": 949.03848,
+      "y": 195.09891,
+      "z": -124.04427,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1910,
+      "order": 10
+    },
+    {
+      "id": "2sGu8xPeqUuBv+GQEzdbkw==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 11",
+      "x": 1014.71433,
+      "y": 142.45368,
+      "z": -453.51453,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1911,
+      "order": 11
+    },
+    {
+      "id": "nFCW/Bc5XEqyvDVJU41uwA==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 12",
+      "x": 445.37316,
+      "y": 84.95684,
+      "z": -436.6869,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1912,
+      "order": 12
+    },
+    {
+      "id": "DM/IUSrwB0a1eNvj+d8yWQ==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 13",
+      "x": 157.34037,
+      "y": 71.44861,
+      "z": -224.34708,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1913,
+      "order": 13
+    },
+    {
+      "id": "JAoaLSGlIES0XcrsbO6myA==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 14",
+      "x": 125.56455,
+      "y": 25.64488,
+      "z": -749.7588,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1914,
+      "order": 14
+    },
+    {
+      "id": "VlMONG8o0ES3XMd0KRbOhw==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 15",
+      "x": -254.16351,
+      "y": 2.0978,
+      "z": -702.62151,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1915,
+      "order": 15
+    },
+    {
+      "id": "9FEfGgk+80q6HnCmSeWv2w==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 16",
+      "x": -77.80008,
+      "y": 87.97538,
+      "z": -402.11529,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1916,
+      "order": 16
+    },
+    {
+      "id": "ujxp9Ehthky5wxHT5UzOYw==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 17",
+      "x": -280.31331,
+      "y": 21.01123,
+      "z": -523.76229,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1917,
+      "order": 17
+    },
+    {
+      "id": "/oE9MPzO6EKeXGQXb/rnwA==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 18",
+      "x": -435.67953,
+      "y": 58.92622,
+      "z": -465.66816,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1918,
+      "order": 18
+    },
+    {
+      "id": "Eg30WSxA00yFZCJ1aAgYug==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 19",
+      "x": -922.23924,
+      "y": 65.78138,
+      "z": -157.30593,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1920,
+      "order": 19
+    },
+    {
+      "id": "SUlcHEGFFEWkBupYM6nkYw==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 20",
+      "x": -515.87799,
+      "y": 39.00748,
+      "z": -514.16214,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1922,
+      "order": 20
+    },
+    {
+      "id": "Lol6W6Q9hUeDmJfxSA3VLw==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 21",
+      "x": -403.31085,
+      "y": 1.49629,
+      "z": -616.12176,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1923,
+      "order": 21
+    },
+    {
+      "id": "jVY1xKUTRU+fzkhEgilYiQ==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 22",
+      "x": -581.43084,
+      "y": 142.48074,
+      "z": 292.53213,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1924,
+      "order": 22
+    },
+    {
+      "id": "rBZpOWtvoEibXag0SinZvg==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 23",
+      "x": -427.2528,
+      "y": 136.25571,
+      "z": 114.40488,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1925,
+      "order": 23
+    },
+    {
+      "id": "zWa+IJxtG0OkB46P3wKF3g==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 24",
+      "x": -578.4321,
+      "y": 164.84952,
+      "z": -26.64328,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1926,
+      "order": 24
+    },
+    {
+      "id": "NmAJeElJnk+M8nb7oquoHQ==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 25",
+      "x": -717.81078,
+      "y": 64.78754,
+      "z": -60.87049,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1927,
+      "order": 25
+    },
+    {
+      "id": "ip2mLqvSK0y2qJken7O95A==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 26",
+      "x": -828.67314,
+      "y": 139.24215,
+      "z": 61.99852,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1928,
+      "order": 26
+    },
+    {
+      "id": "G+w9jp5UgkWzRJLTm/EPIQ==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 27",
+      "x": -202.73721,
+      "y": 61.90873,
+      "z": 390.89154,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1929,
+      "order": 27
+    },
+    {
+      "id": "DMnzspZAJ02p4gfhDWbpRg==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 28",
+      "x": -312.65001,
+      "y": 146.74761,
+      "z": 766.06614,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1930,
+      "order": 28
+    },
+    {
+      "id": "gU9mMFMVAU+louWDLVUFPw==",
+      "type": "hidden_chest",
+      "name": "隐秘宝箱 29",
+      "x": -574.29069,
+      "y": 165.35874,
+      "z": 621.13524,
+      "sourceType": "tw_guides.tw_voe.tw_voe_leyspringhollows.tw_voe_leyspringhollows_mirrorsandobscuredchests.tw_voe_leyspringhollows_mirrorsandobscuredchests_chest",
+      "sourceOrder": 1931,
+      "order": 29
+    }
+  ]
+}

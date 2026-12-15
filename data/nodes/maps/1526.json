@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1526,
+  "mapName": "Inner Nayos",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_LadyElyssa_20261017.zip",
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "LadyElyssa-Chests.xml",
+      "tw_exp04_soto.xml"
+    ],
+    "categories": [
+      "greater",
+      "tw_soto_innernayos_archanechests_majorarchanechest"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "1h7LVzy5W0eI6VO+67Zl0Q==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 01",
+      "x": 1177.77912,
+      "y": 264.98997,
+      "z": 377.19918,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 870,
+      "alsoMarkedBy": "dgLOyO+hX0eKqCdUnT88FQ==",
+      "order": 1
+    },
+    {
+      "id": "FAa4Yu92TkqZr/+zEPb/aQ==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 02",
+      "x": 1137.01446,
+      "y": 278.93694,
+      "z": 469.737,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 905,
+      "alsoMarkedBy": "y65uY1aYAkGrYTxsfSZXRQ==",
+      "order": 2
+    },
+    {
+      "id": "hcr9nQKFjEeohTy+Do9WAA==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 03",
+      "x": -216.85392,
+      "y": 371.59284,
+      "z": -83.0603,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 936,
+      "alsoMarkedBy": "2Vg75krpeUuImV8yb/PJpw==",
+      "order": 3
+    },
+    {
+      "id": "acadGW2RREK2SbvCa8Kdtw==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 04",
+      "x": -202.25013,
+      "y": 382.70835,
+      "z": -604.51548,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 940,
+      "alsoMarkedBy": "H+wxN/KXV0epgPIDsrT4+A==",
+      "order": 4
+    },
+    {
+      "id": "NyUFBsrGvEWGP+ZGM1+5ag==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 05",
+      "x": 125.47968,
+      "y": 350.7345,
+      "z": -196.73235,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 967,
+      "alsoMarkedBy": "AMl+2ZxAt0OTwVYXkjkZ+A==",
+      "order": 5
+    },
+    {
+      "id": "hbE3iNziG0qxcc0IT2jPEQ==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 06",
+      "x": 1189.33251,
+      "y": 279.10176,
+      "z": 436.95504,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 1010,
+      "alsoMarkedBy": "VRzNdI3SVk6xi7CafxAPPg==",
+      "order": 6
+    },
+    {
+      "id": "NtR69/wY5kCmWCI/gLRPEw==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 07",
+      "x": 192.42612,
+      "y": 524.78319,
+      "z": -26.54857,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 1022,
+      "alsoMarkedBy": "xohrzGbRw0a+s3lT5RqAhQ==",
+      "order": 7
+    },
+    {
+      "id": "1IogOUKs5Uq/lukW/Il/Jg==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 08",
+      "x": 116.69822,
+      "y": 377.38983,
+      "z": 681.78777,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 1025,
+      "alsoMarkedBy": "vdRdGrM91068ikGJFrd3wQ==",
+      "order": 8
+    },
+    {
+      "id": "tjbklkUjBkCCEdc6WX+u2w==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 09",
+      "x": 30.52282,
+      "y": 331.87614,
+      "z": 692.03367,
+      "sourceType": "tw_guides.tw_soto.tw_soto_innernayos.tw_soto_innernayos_archanechests.tw_soto_innernayos_archanechests_majorarchanechest",
+      "sourceOrder": 1026,
+      "alsoMarkedBy": "R6VTUC9epUq4biO6DoPEMQ==",
+      "order": 9
+    }
+  ]
+}

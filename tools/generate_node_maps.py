@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Generate KX Trainer resource-node map files from a local TacO marker pack.
 
-Only the gathering categories listed in NODE_CATEGORIES and the map-specific
-rich-vein categories are exported. Coordinates in TacO/Mumble are metres with
+Exports gathering nodes, Greater Arcane Chests in the three SotO zones, and
+Visions of Eternity magic mirrors plus medium/large obscured chests.
+Coordinates in TacO/Mumble are metres with
 Y up; KX Trainer native coordinates are those values multiplied by 1.23 with
 no axis swap (the same conversion used by the Lamplighter data).
 
 Usage:
     python -I tools/generate_node_maps.py --tekkit-zip <Tekkit zip> \
-        --assumine-zip <Assumine pack zip>
+        --assumine-zip <Assumine pack zip> --lady-elyssa-zip <Lady Elyssa pack zip>
 
 The output is written to data/nodes/maps/<mapId>.json plus data/nodes/README.txt.
 """
@@ -26,6 +27,27 @@ from pathlib import Path
 SCALE = 1.23
 SCHEMA_VERSION = 1
 COORDINATE_SYSTEM = "kx-trainer-native"
+
+# Tekkit spells "arcane" as "archane" in these keys. Exclude minor chests.
+CHEST_TYPE = "greater_arcane_chest"
+CHEST_MAPS = {1510: "skywatcharchipelago", 1517: "amnytas", 1526: "innernayos"}
+ELYSSA_CHEST = "legs.chests.arcane.greater"
+
+# Visions of Eternity magic mirrors and obscured chests. Lady Elyssa classifies
+# the chests by size; Tekkit and Assumine supply the mirror positions and the
+# unclassified Leyspring Hollows chests.
+MIRROR_TYPE = "magic_mirror"
+LARGE_CHEST_TYPE = "hidden_chest_large"
+MEDIUM_CHEST_TYPE = "hidden_chest_medium"
+UNCLASSIFIED_CHEST_TYPE = "hidden_chest"
+VOE_MAPS = {1593, 1595, 1622, 1633}
+VOE_LABELS = {
+    MIRROR_TYPE: "魔镜",
+    LARGE_CHEST_TYPE: "大型隐秘宝箱",
+    MEDIUM_CHEST_TYPE: "中型隐秘宝箱",
+    UNCLASSIFIED_CHEST_TYPE: "隐秘宝箱",
+}
+VOE_MERGE_RADIUS = 5 * SCALE
 
 # Marker category name -> (type key, display name).
 NODE_CATEGORIES = {
@@ -61,6 +83,10 @@ TYPE_ORDER = {
     "lowland_pine_sapling": 11,
     "titan_heatstone": 12,
     "mursaat_obsidian": 13,
+    "magic_mirror": 20,
+    "hidden_chest_large": 21,
+    "hidden_chest_medium": 22,
+    "hidden_chest": 23,
 }
 
 # Names returned by https://api.guildwars2.com/v2/maps/<id>.
@@ -96,18 +122,27 @@ MAP_NAMES = {
     1228: "Elon Riverlands",
     1248: "Domain of Vabbi",
     1301: "Jahai Bluffs",
+    1510: "Skywatch Archipelago",
+    1517: "Amnytas",
+    1526: "Inner Nayos",
     1550: "Lowland Shore",
     1575: "Mistburned Barrens",
+    1593: "Starlit Weald",
+    1595: "Shipwreck Strand",
+    1622: "Eternity's Garden",
+    1633: "Leyspring Hollows",
 }
 
 TEKKIT_FILES = (
     "tw_core_gatheringnodes.xml",
     "tw_exp01_hot01_verdantbrink.xml",
     "tw_lws04e04_jahaibluffs.xml",
+    "tw_exp06_voe.xml",
 )
 ASSUMINE_FILES = (
     "Assumine_caijifamu.xml",
     "Assumine_caijikuangshi.xml",
+    "Assumine_MirroAndChest.xml",
 )
 
 
@@ -146,6 +181,80 @@ def finite_float(value: str | None) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def voe_info(map_id: int, poi_type: str) -> tuple[str, str] | None:
+    """Returns the mirror or obscured-chest type for a VoE POI, or None.
+
+    Lady Elyssa stores the size class in the category path. Assumine uses
+    map-specific paths with a trailing ``chest.l``/``chest.m``. Tekkit only
+    marks generic chests, so they stay unclassified and are used only for
+    Leyspring Hollows, where no size-classified source exists.
+    """
+    if map_id not in VOE_MAPS:
+        return None
+
+    if poi_type == "legs.chests.magic.mirror":
+        return (MIRROR_TYPE, VOE_LABELS[MIRROR_TYPE])
+    if poi_type == "legs.chests.magic.large":
+        return (LARGE_CHEST_TYPE, VOE_LABELS[LARGE_CHEST_TYPE])
+    if poi_type == "legs.chests.magic.medium":
+        return (MEDIUM_CHEST_TYPE, VOE_LABELS[MEDIUM_CHEST_TYPE])
+
+    parts = poi_type.split(".")
+    if parts[:2] == ["Assumine", "mirroandchest"]:
+        if parts[-1] == "magicmirrors":
+            return (MIRROR_TYPE, VOE_LABELS[MIRROR_TYPE])
+        if len(parts) >= 2 and parts[-2] == "chest":
+            if parts[-1] == "l":
+                return (LARGE_CHEST_TYPE, VOE_LABELS[LARGE_CHEST_TYPE])
+            if parts[-1] == "m":
+                return (MEDIUM_CHEST_TYPE, VOE_LABELS[MEDIUM_CHEST_TYPE])
+        return None
+
+    if "_mirrorsandobscuredchests_mirror" in poi_type:
+        return (MIRROR_TYPE, VOE_LABELS[MIRROR_TYPE])
+    if map_id == 1633 and "_mirrorsandobscuredchests_chest" in poi_type:
+        return (UNCLASSIFIED_CHEST_TYPE, VOE_LABELS[UNCLASSIFIED_CHEST_TYPE])
+    return None
+
+
+def merge_nearby(nodes: list[dict]) -> list[dict]:
+    """Merges same-type markers within five metres across packs.
+
+    The first marker keeps its coordinates and any duplicate GUID is recorded
+    in ``alsoMarkedBy`` so the source provenance is not lost.
+    """
+    kept: list[dict] = []
+    for node in nodes:
+        match = next(
+            (candidate for candidate in kept
+             if candidate["type"] == node["type"] and
+             math.dist([candidate[k] for k in "xyz"], [node[k] for k in "xyz"]) <= VOE_MERGE_RADIUS),
+            None,
+        )
+        if match is None:
+            kept.append(node)
+        elif node["id"]:
+            existing = match.get("alsoMarkedBy", "")
+            match["alsoMarkedBy"] = f"{existing},{node['id']}" if existing else node["id"]
+    return kept
+
+
+def merge_chests(nodes: list[dict]) -> list[dict]:
+    """Keep Tekkit coordinates when both packs mark a chest within five metres."""
+    primary = [n for n in nodes if n["sourceType"] != ELYSSA_CHEST]
+    extra = []
+    for point in nodes:
+        if point["sourceType"] != ELYSSA_CHEST:
+            continue
+        match = next((n for n in primary if n["type"] == CHEST_TYPE and
+                      math.dist([n[k] for k in "xyz"], [point[k] for k in "xyz"]) <= 5 * SCALE), None)
+        if match is None:
+            extra.append(point)
+        else:
+            match["alsoMarkedBy"] = point["id"]
+    return primary + extra
+
+
 def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, list[dict]], dict[int, set[tuple[str, str]]]]:
     """Collects selected node POIs grouped by map ID and the archive/file pairs that supplied them."""
     grouped: dict[int, list[dict]] = {}
@@ -160,16 +269,21 @@ def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, 
                 source_index += 1
                 poi_type = poi.get("type", "")
                 category = poi_type.rsplit(".", 1)[-1]
-                info = NODE_CATEGORIES.get(category) or RICH_VEIN_CATEGORIES.get(category)
-                if info is None:
-                    continue
-
                 map_id_text = poi.get("MapID", "")
                 try:
                     map_id = int(map_id_text)
                 except ValueError:
                     continue
                 if map_id <= 0:
+                    continue
+                info = NODE_CATEGORIES.get(category) or RICH_VEIN_CATEGORIES.get(category)
+                region = CHEST_MAPS.get(map_id)
+                if region and (poi_type == ELYSSA_CHEST or
+                               category == f"tw_soto_{region}_archanechests_majorarchanechest"):
+                    info = (CHEST_TYPE, "大型秘法宝箱")
+                if info is None:
+                    info = voe_info(map_id, poi_type)
+                if info is None:
                     continue
 
                 x = finite_float(poi.get("xpos"))
@@ -206,9 +320,18 @@ def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, 
                 continue
             seen.add(key)
             unique.append(node)
-        unique.sort(key=lambda item: (TYPE_ORDER.get(item["type"], 99), item["sourceOrder"], item["id"]))
+        if map_id in CHEST_MAPS:
+            unique = merge_chests(unique)
+        if map_id in VOE_MAPS:
+            unique = merge_nearby(unique)
+        unique.sort(key=lambda item: (TYPE_ORDER.get(item["type"], 99), item["sourceType"] == ELYSSA_CHEST,
+                                     item["sourceOrder"], item["id"]))
         for order, node in enumerate(unique, start=1):
             node["order"] = order
+            if node["type"] == CHEST_TYPE:
+                node["name"] = f"大型秘法宝箱 {order:02d}" + ("" if "alsoMarkedBy" in node else " *")
+            elif node["type"] in VOE_LABELS:
+                node["name"] = f"{VOE_LABELS[node['type']]} {order:02d}"
             if not node["id"]:
                 node["id"] = f"{map_id}-{node['type']}-{order}"
         result[map_id] = unique
@@ -225,6 +348,9 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
     for map_id in sorted(nodes_by_map):
         nodes = nodes_by_map[map_id]
         map_sources = sources_by_map.get(map_id, set())
+        categories = {node["sourceType"].rsplit(".", 1)[-1] for node in nodes}
+        if any("alsoMarkedBy" in node for node in nodes):
+            categories.add(ELYSSA_CHEST.rsplit(".", 1)[-1])
         document = {
             "schemaVersion": SCHEMA_VERSION,
             "mapId": map_id,
@@ -239,7 +365,7 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
             "source": {
                 "packs": sorted({archive for archive, _ in map_sources}),
                 "files": sorted({entry for _, entry in map_sources}),
-                "categories": sorted({node["sourceType"].rsplit(".", 1)[-1] for node in nodes}),
+                "categories": sorted(categories),
                 "note": "Candidate spawn points, not live node detection. Verify landing points in game.",
             },
             "nodes": nodes,
@@ -249,6 +375,25 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
 
     archives = sorted({archive for map_sources in sources_by_map.values() for archive, _ in map_sources})
     files = sorted({entry for map_sources in sources_by_map.values() for _, entry in map_sources})
+    chest_notes = ""
+    if "LadyElyssa-Chests.xml" in files:
+        chest_notes = (
+            "Greater Arcane Chests in Skywatch Archipelago, Amnytas and Inner Nayos\n"
+            "are from Tekkit and Lady Elyssa. Markers within 5 metres across packs\n"
+            "use the Tekkit position and store Lady Elyssa's GUID in alsoMarkedBy.\n"
+            "* indicates a single-source location.\n\n"
+        )
+    voe_notes = ""
+    if any(map_id in VOE_MAPS for map_id in nodes_by_map):
+        voe_notes = (
+            "Visions of Eternity magic mirrors and obscured chests in Starlit Weald,\n"
+            "Shipwreck Strand, Eternity's Garden and Leyspring Hollows are from\n"
+            "Assumine, Lady Elyssa and Tekkit. Medium and large chests are the size\n"
+            "classes used by Lady Elyssa; Leyspring Hollows chests are unclassified\n"
+            "because no source labels their size. Markers within 5 metres across\n"
+            "packs are merged by type. Mirrors and chests appear only after solving\n"
+            "the in-game mirror minigame, and chests may fail to spawn.\n\n"
+        )
     readme = out_root / "README.txt"
     readme.write_text(
         "KX Trainer resource node data\n"
@@ -258,8 +403,12 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
         + "\nFiles:\n"
         + "".join(f"- {entry}\n" for entry in files)
         + "\nCategories: flax and rich ore from the Tekkit pack; Janthir Wilds\n"
-          "gathering routes from the Assumine pack.\n\n"
-          "Coordinates: TacO/Mumble metres (Y up). Each axis is multiplied by 1.23 to\n"
+          "gathering routes from the Assumine pack; SotO Greater Arcane Chests\n"
+          "and VoE magic mirrors and obscured chests from Tekkit, Lady Elyssa and\n"
+          "the Assumine route pack.\n\n"
+        + chest_notes
+        + voe_notes
+        + "Coordinates: TacO/Mumble metres (Y up). Each axis is multiplied by 1.23 to\n"
           "match KX Trainer native units. No axis swap is performed.\n\n"
           "Caveats: these are candidate spawn points, not live node detection. Nodes may\n"
           "be absent, on a respawn timer, or already harvested by the current character.\n"
@@ -286,6 +435,11 @@ def main() -> int:
         help="Path to the Assumine marker pack zip (optional).",
     )
     parser.add_argument(
+        "--lady-elyssa-zip",
+        type=Path,
+        help="Also generate SotO and VoE chest data from Tekkit and the Lady Elyssa marker pack (not the AP pack).",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=Path(__file__).resolve().parents[1] / "data" / "nodes",
@@ -298,6 +452,11 @@ def main() -> int:
         return 1
 
     packs: list[tuple[Path, tuple[str, ...]]] = [(args.tekkit_zip, TEKKIT_FILES)]
+    if args.lady_elyssa_zip is not None:
+        if not args.lady_elyssa_zip.is_file():
+            parser.error(f"Lady Elyssa marker pack not found: {args.lady_elyssa_zip}")
+        packs.append((args.tekkit_zip, ("tw_exp04_soto.xml",)))
+        packs.append((args.lady_elyssa_zip, ("LadyElyssa-Chests.xml",)))
     if args.assumine_zip.is_file():
         packs.append((args.assumine_zip, ASSUMINE_FILES))
     else:

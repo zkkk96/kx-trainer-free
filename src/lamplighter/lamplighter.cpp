@@ -137,15 +137,15 @@ FileResult Lamplighter::teleportSelected(const std::optional<MapSession>& live,
                                          const std::function<bool(const Config::Position&)>& writer) const {
     const auto* target = selected();
     if (!canCapture(live) || !target || target->mapId != live->mapId || !finitePosition(target->position))
-        return { "The map, character or target changed. Select a lantern on the current map." };
+        return { "地图、角色或目标已变化，请在当前地图重新选择灯笼。" };
     if (!writer || !writer(target->position))
-        return { "Could not move the character. Check that the game world and position are available." };
+        return { "传送失败，请确认已进入地图且能获取当前位置。" };
     return {};
 }
 
 FileResult Lamplighter::saveMap(Lanterns next) {
     if (!mapName(mapId()) || !m_mapError.empty())
-        return { "The current map file is unavailable. Reload it before making changes." };
+        return { "当前地图文件不可用，请重新加载后再修改。" };
     auto result = m_store.saveMap(mapId(), m_lanterns, next);
     if (result) {
         m_lanterns = std::move(next);
@@ -163,10 +163,10 @@ FileResult Lamplighter::add(const Config::Position& position, const std::string&
                                        });
     const auto lastOrder = last == m_lanterns.end() ? 0 : last->order;
     if (lastOrder == std::numeric_limits<std::uint32_t>::max())
-        return { "The route order is too large to append another lantern." };
+        return { "路线序号已达上限，无法添加灯笼。" };
     const auto id = newLanternId();
     if (id.empty())
-        return { "Could not generate a unique lantern ID." };
+        return { "无法生成唯一的灯笼 ID。" };
 
     auto next = m_lanterns;
     next.push_back({ id, name, mapId(), position, lastOrder + 1, description, eventRequired });
@@ -179,7 +179,7 @@ FileResult Lamplighter::add(const Config::Position& position, const std::string&
 FileResult Lamplighter::editSelected(const std::string& name, const std::string& description, bool eventRequired) {
     const auto index = selectedIndex();
     if (!index)
-        return { "Select a lantern to edit." };
+        return { "请先选择要编辑的灯笼。" };
     auto next = m_lanterns;
     next[*index].name = name;
     next[*index].description = description;
@@ -190,7 +190,7 @@ FileResult Lamplighter::editSelected(const std::string& name, const std::string&
 FileResult Lamplighter::updateSelectedPosition(const Config::Position& position) {
     const auto index = selectedIndex();
     if (!index)
-        return { "Select a lantern to update." };
+        return { "请先选择要更新的灯笼。" };
     auto next = m_lanterns;
     next[*index].position = position;
     return saveMap(std::move(next));
@@ -199,7 +199,7 @@ FileResult Lamplighter::updateSelectedPosition(const Config::Position& position)
 FileResult Lamplighter::deleteSelected() {
     const auto index = selectedIndex();
     if (!index)
-        return { "Select a lantern to delete." };
+        return { "请先选择要删除的灯笼。" };
     auto next = m_lanterns;
     next.erase(next.begin() + *index);
     return saveMap(std::move(next));
@@ -213,13 +213,13 @@ FileResult Lamplighter::importMap(const std::filesystem::path& path) {
 
 FileResult Lamplighter::exportMap(const std::filesystem::path& path) const {
     if (!m_mapError.empty())
-        return { "The current map file is unavailable. Reload it before exporting." };
+        return { "当前地图文件不可用，请重新加载后再导出。" };
     return m_store.exportMap(path, mapId(), m_lanterns);
 }
 
 FileResult Lamplighter::saveProgress(Progress next) {
     if (!m_progressLoaded || !m_progressError.empty())
-        return { "Progress is unavailable. Fix the file or reload before saving." };
+        return { "进度不可用，请修复文件或重新加载后再保存。" };
     const auto result = m_store.saveProgress(m_progress, next);
     if (result)
         m_progress = std::move(next);
@@ -229,7 +229,7 @@ FileResult Lamplighter::saveProgress(Progress next) {
 FileResult Lamplighter::setSelectedCompleted(bool completed, bool advance, const ListOptions& options) {
     const auto* lantern = selected();
     if (!lantern)
-        return { "Select a lantern to change its completion status." };
+        return { "请先选择要更改点亮状态的灯笼。" };
 
     if (completed != isCompleted(lantern->id)) {
         auto next = m_progress;
@@ -252,7 +252,7 @@ FileResult Lamplighter::setSelectedCompleted(bool completed, bool advance, const
 
 FileResult Lamplighter::resetProgress() {
     if (!mapName(mapId()) || !m_mapError.empty())
-        return { "Progress can only be reset on an available supported map." };
+        return { "只能在支持点灯且数据可用的地图上重置进度。" };
     auto next = m_progress;
     next.erase(mapId());
     return saveProgress(std::move(next));

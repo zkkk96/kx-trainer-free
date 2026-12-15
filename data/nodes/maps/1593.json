@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1593,
+  "mapName": "Starlit Weald",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_LadyElyssa_20261017.zip",
+      "星岬岛路线包_Tekkit_20260930.zip",
+      "星岬岛路线包_其他路线包_20251218.zip"
+    ],
+    "files": [
+      "Assumine_MirroAndChest.xml",
+      "LadyElyssa-Chests.xml",
+      "tw_exp06_voe.xml"
+    ],
+    "categories": [
+      "greater",
+      "large",
+      "medium",
+      "tw_voe_starlitweald_mirrorsandobscuredchests_mirror"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "0p/IcXC7JkO4OJPHVLqXEw==",
+      "type": "magic_mirror",
+      "name": "魔镜 01",
+      "x": 350.04693,
+      "y": 48.89041,
+      "z": -682.56267,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 326,
+      "alsoMarkedBy": "QKOVFHQgKkuEO+pqjSKidg==,KERhcEAahUy1VC/K83HJig==",
+      "order": 1
+    },
+    {
+      "id": "i5G71l7ivUOOZ8u1hrawSA==",
+      "type": "magic_mirror",
+      "name": "魔镜 02",
+      "x": 164.87781,
+      "y": 85.05093,
+      "z": -139.43034,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 330,
+      "alsoMarkedBy": "gFKmhiEzYUqx5+yMI93PHQ==,kZl+674OfUOap0EyxeQ3UQ==",
+      "order": 2
+    },
+    {
+      "id": "4j02Ztx7k0yPRVjExwgPfA==",
+      "type": "magic_mirror",
+      "name": "魔镜 03",
+      "x": 1048.62051,
+      "y": 94.62242,
+      "z": -76.80034,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 337,
+      "alsoMarkedBy": "2p8tWt811UKsiLVI9NYZng==,G6tkwLx46U+exKpHufDR2A==",
+      "order": 3
+    },
+    {
+      "id": "HVbZY/U7bk6L74mV3mNogA==",
+      "type": "magic_mirror",
+      "name": "魔镜 04",
+      "x": 666.2787,
+      "y": 35.73248,
+      "z": 623.28282,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 341,
+      "alsoMarkedBy": "clVaBAKP5kyLdvM7bYXgTQ==,zPPrhfkc1024BmkX5imzPQ==",
+      "order": 4
+    },
+    {
+      "id": "nD7TGqbkK0+R7ZZpamnVEw==",
+      "type": "magic_mirror",
+      "name": "魔镜 05",
+      "x": 114.66343,
+      "y": 108.44799,
+      "z": 566.17023,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 347,
+      "alsoMarkedBy": "QK3ikELWwESXeJa4ZiG/MQ==,5aaIlGcE5Eu4lgjB2XKbEA==",
+      "order": 5
+    },
+    {
+      "id": "dljlEP3Z106e/6Fo0Wq0ng==",
+      "type": "magic_mirror",
+      "name": "魔镜 06",
+      "x": -533.13612,
+      "y": 183.58611,
+      "z": 498.48579,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 354,
+      "alsoMarkedBy": "bH1LLWik4kqjUe90M49kzQ==,i0b+38FzjUGMH3Yx6vKDXQ==",
+      "order": 6
+    },
+    {
+      "id": "4Fv9cNvuK0+7HYhb23d9Aw==",
+      "type": "magic_mirror",
+      "name": "魔镜 07",
+      "x": -483.3408,
+      "y": 167.16684,
+      "z": -28.41214,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 360,
+      "alsoMarkedBy": "xy4pfDdb0kG/msmPe4YOBg==,yHsmp/yXlkavsGCXNZu7ZA==",
+      "order": 7
+    },
+    {
+      "id": "Noc4q6Y770+OeOChguCHhQ==",
+      "type": "magic_mirror",
+      "name": "魔镜 08",
+      "x": -285.05988,
+      "y": 74.55952,
+      "z": 25.26789,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 368,
+      "alsoMarkedBy": "Ts02w4FaLU2L2RNrZ06dvg==,0ypwTKLDP0i5VTmO+CM0Rg==",
+      "order": 8
+    },
+    {
+      "id": "qaOXOKk/NEG9nQ1xI30EpA==",
+      "type": "magic_mirror",
+      "name": "魔镜 09",
+      "x": -98.49065,
+      "y": 30.74225,
+      "z": -597.59058,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 373,
+      "alsoMarkedBy": "g1C+oGW7yEmXy9lXo4Jc9Q==,XQGEXH1C5ka8RwwMPiCWMw==",
+      "order": 9
+    },
+    {
+      "id": "/lJVtEgS1Ee9KEn1AafVyQ==",
+      "type": "magic_mirror",
+      "name": "魔镜 10",
+      "x": -875.34426,
+      "y": 80.94765,
+      "z": -385.87068,
+      "sourceType": "tw_guides.tw_voe.tw_voe_starlitweald.tw_voe_starlitweald_mirrorsandobscuredchests.tw_voe_starlitweald_mirrorsandobscuredchests_mirror",
+      "sourceOrder": 379,
+      "alsoMarkedBy": "LAl9n+PmWEOq3I+BGwu82w==,ifYSdKQlGEKK10q1f58XOw==",
+      "order": 10
+    },
+    {
+      "id": "j9KCx5Fc5UebC+vFqO+8YA==",
+      "type": "hidden_chest_large",
+      "name": "大型隐秘宝箱 11",
+      "x": -869.10816,
+      "y": 77.51731,
+      "z": -770.0907,
+      "sourceType": "legs.chests.magic.large",
+      "sourceOrder": 2725,
+      "alsoMarkedBy": "PrtBSnnX8Uam0rLZ0Ewwow==",
+      "order": 11
+    },
+    {
+      "id": "EM0EJzRT3ECm9/P9ggnwUw==",
+      "type": "hidden_chest_large",
+      "name": "大型隐秘宝箱 12",
+      "x": -952.30413,
+      "y": 87.71647,
+      "z": -115.9077,
+      "sourceType": "legs.chests.magic.large",
+      "sourceOrder": 2730,
+      "alsoMarkedBy": "wmONVyfREE63ka3Ym9lnAQ==",
+      "order": 12
+    },
+    {
+      "id": "PFuNu5E7Wkat9VVS01kxag==",
+      "type": "hidden_chest_large",
+      "name": "大型隐秘宝箱 13",
+      "x": -960.11094,
+      "y": 113.25865,
+      "z": 207.30543,
+      "sourceType": "legs.chests.magic.large",
+      "sourceOrder": 2735,
+      "alsoMarkedBy": "OG+eag4rh0mu5DvxNdLqmQ==",
+      "order": 13
+    },
+    {
+      "id": "SoCFkxX6o02QNP0f/jinIQ==",
+      "type": "hidden_chest_large",
+      "name": "大型隐秘宝箱 14",
+      "x": 1044.86778,
+      "y": 61.87478,
+      "z": 529.42767,
+      "sourceType": "legs.chests.magic.large",
+      "sourceOrder": 2762,
+      "alsoMarkedBy": "zetH7EVCK060UjCvG7gKDA==",
+      "order": 14
+    },
+    {
+      "id": "gfmv5aKCX06w3o+Tv7LYlA==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 15",
+      "x": 143.0859,
+      "y": 1.8013,
+      "z": -421.59849,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2714,
+      "alsoMarkedBy": "08p9jxUAxEipHtfAFAkPLw==",
+      "order": 15
+    },
+    {
+      "id": "rXVDiPZK+ku07bN0P2hUOg==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 16",
+      "x": -353.2929,
+      "y": 149.15841,
+      "z": -804.33636,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2718,
+      "alsoMarkedBy": "iejWapaKxEm3F9qrTC1SjQ==",
+      "order": 16
+    },
+    {
+      "id": "aChwYQi8V0OLL77PfXLtzw==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 17",
+      "x": -659.1201,
+      "y": 77.13588,
+      "z": -572.68554,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2721,
+      "alsoMarkedBy": "fPuW90sYWEa1qAQ+9Qfeig==",
+      "order": 17
+    },
+    {
+      "id": "HHNeKEXurUOdKCQcjT1XRg==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 18",
+      "x": -407.76714,
+      "y": 117.28431,
+      "z": -797.96988,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2723,
+      "alsoMarkedBy": "BbKKAqyO6UetkNwEFIhDuw==",
+      "order": 18
+    },
+    {
+      "id": "BMegMj8IVkiwaw+CEk3JLw==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 19",
+      "x": -657.06354,
+      "y": 130.54605,
+      "z": 160.83603,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2728,
+      "alsoMarkedBy": "T1ve3gBuF0CJuU0UQ7Fbfg==",
+      "order": 19
+    },
+    {
+      "id": "9hOKf7N6DkGSkoxAXitHBA==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 20",
+      "x": -722.33472,
+      "y": 130.87077,
+      "z": -205.91307,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2731,
+      "alsoMarkedBy": "9Tg/Sfc1UE67QxpHXVqe1w==",
+      "order": 20
+    },
+    {
+      "id": "6VN/ejfrmU6CjRM+V1xFSQ==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 21",
+      "x": -663.71046,
+      "y": 86.9594,
+      "z": 307.00554,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2736,
+      "alsoMarkedBy": "9InR5RqXt0mTq3MHZrlaQg==",
+      "order": 21
+    },
+    {
+      "id": "lfZQ+JSXVkmN9plv0tB8Ag==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 22",
+      "x": -409.5654,
+      "y": 116.65652,
+      "z": 292.12377,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2737,
+      "alsoMarkedBy": "o8exGvCj7kqDz+ByIUMs1g==",
+      "order": 22
+    },
+    {
+      "id": "APWNa7/bSkqyh15D0k4dHQ==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 23",
+      "x": 105.46168,
+      "y": 29.85001,
+      "z": 838.32126,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2740,
+      "alsoMarkedBy": "S8hxVp7qCkSzkBoxXmF9ZQ==",
+      "order": 23
+    },
+    {
+      "id": "ly3Ox+PaC0y6a+EQVGZQbw==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 24",
+      "x": 316.27236,
+      "y": 13.88621,
+      "z": 279.28626,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2744,
+      "alsoMarkedBy": "RR7yUrHjdE63mdCJNthcAQ==",
+      "order": 24
+    },
+    {
+      "id": "3exKPwIfp0mMoQvvBmkKuw==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 25",
+      "x": 625.66164,
+      "y": 7.75093,
+      "z": 426.32415,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2747,
+      "alsoMarkedBy": "jjeGvZ654EGUKImhfc8T8w==",
+      "order": 25
+    },
+    {
+      "id": "VPe/f5Lk3k2hY4ry/M93xg==",
+      "type": "hidden_chest_medium",
+      "name": "中型隐秘宝箱 26",
+      "x": 847.9743,
+      "y": 48.31797,
+      "z": 377.55342,
+      "sourceType": "legs.chests.magic.medium",
+      "sourceOrder": 2748,
+      "alsoMarkedBy": "L0trA1a5rEqBs4baG/hbzA==",
+      "order": 26
+    }
+  ]
+}

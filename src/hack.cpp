@@ -46,7 +46,7 @@ Hack::~Hack() {
 }
 
 void Hack::fail(const char* message) {
-    Log::add(std::string("ERROR: ") + message);
+    Log::add(std::string("错误： ") + message);
     throw std::runtime_error(message);
 }
 
@@ -59,12 +59,12 @@ std::uintptr_t Hack::scanCodePatch(
     std::uint8_t onByte) {
     const std::uintptr_t hit = m_mem.ScanCodeUnique(pattern, mask);
     if (!hit)
-        fail((std::string("Failed to find unique ") + label + " pattern.").c_str());
+        fail((std::string("未找到唯一的") + label + "特征。").c_str());
 
     const std::uintptr_t addr = hit + patchOffset;
     std::uint8_t live = 0;
     if (!m_mem.Read(addr, live) || (live != offByte && live != onByte))
-        fail((std::string("Unexpected byte at ") + label + " patch site.").c_str());
+        fail((std::string("字节不符合预期：") + label + "修改位置。").c_str());
 
     return addr;
 }
@@ -81,13 +81,13 @@ void Hack::applyCodePatch(
     const std::uint8_t from = enabled ? offByte : onByte;
     const std::uint8_t to = enabled ? onByte : offByte;
     if (!m_mem.SwapByte(addr, from, to)) {
-        Log::add(std::string("WARN: Failed to ") + (enabled ? "apply " : "restore ") +
-                 label + " code patch.");
+        Log::add(std::string("警告： 未能") + (enabled ? "应用" : "还原") +
+                 label + "设置。");
     }
 }
 
 bool Hack::initialize() {
-    Log::add("INFO: Starting KX Trainer initialization...");
+    Log::add("提示： 正在初始化 KX Trainer…");
     try {
         scanBase();
         scanFeatures();
@@ -102,27 +102,27 @@ bool Hack::initialize() {
             }
         }
 
-        Log::add("INFO: Initialization successful.");
+        Log::add("提示： 初始化成功。");
         return true;
     } catch (const std::exception& e) {
-        Log::add(std::string("ERROR: Initialization failed - ") + e.what());
+        Log::add(std::string("错误： 初始化失败：") + e.what());
         return false;
     }
 }
 
 void Hack::scanBase() {
-    Log::add("INFO: Starting base address scan...");
+    Log::add("提示： 正在查找基址…");
     m_baseSlot = 0;
 
     std::uintptr_t slot = 0;
     for (int attempt = 1; attempt <= C::Scan::MAX_BASE_SCAN_ATTEMPTS && slot == 0 && !App_IsStopping(); ++attempt) {
-        Log::add("INFO: Scanning for base pattern... (Attempt " + std::to_string(attempt) + "/" +
+        Log::add("提示： 正在查找基址特征 (尝试 " + std::to_string(attempt) + "/" +
                  std::to_string(C::Scan::MAX_BASE_SCAN_ATTEMPTS) + ")");
 
         const std::uintptr_t match = m_mem.ScanMainModule(P::BASE, P::BASE_MASK);
         if (match > C::Scan::POINTER_LOCATION_OFFSET) {
             slot = match - C::Scan::POINTER_LOCATION_OFFSET;
-            Log::add("INFO: Pattern matched. Pointer slot at " + to_hex(slot));
+            Log::add("提示： 已匹配特征，指针地址为 " + to_hex(slot));
             break;
         }
 
@@ -131,28 +131,28 @@ void Hack::scanBase() {
     }
 
     if (slot == 0)
-        fail("Failed to find base address pattern after maximum attempts.");
+        fail("已达到重试上限，仍未找到基址特征。");
 
     m_baseSlot = slot;
 
     std::uintptr_t value = 0;
     if (m_mem.Read(slot, value) && value > C::Scan::BASE_ADDRESS_MIN_VALUE) {
-        Log::add("INFO: Character pointer ready at " + to_hex(slot) + " (Value: " + to_hex(value) + ")");
+        Log::add("提示： 角色指针已就绪，地址为 " + to_hex(slot) + " (值为 " + to_hex(value) + ")");
     } else {
-        Log::add("WARN: Character pointer not ready yet - load into the game world for movement features.");
+        Log::add("警告： 角色信息尚未就绪，请进入游戏地图后再使用移动功能。");
     }
 }
 
 void Hack::scanFeatures() {
-    Log::add("INFO: Scanning for feature patterns...");
+    Log::add("提示： 正在查找功能特征…");
     m_fogAddr = scanCodePatch("Fog", P::FOG, P::FOG_MASK, 0x3, S::NO_FOG_OFF, S::NO_FOG_ON);
     m_objectClippingAddr = scanCodePatch(
-        "Object Clipping", P::OBJECT_CLIPPING, P::OBJECT_CLIPPING_MASK, 0x0,
+        "穿过物体", P::OBJECT_CLIPPING, P::OBJECT_CLIPPING_MASK, 0x0,
         S::OBJECT_CLIPPING_OFF, S::OBJECT_CLIPPING_ON);
     m_fullStrafeAddr = scanCodePatch(
-        "Full Strafe", P::FULL_STRAFE, P::FULL_STRAFE_MASK, 0x2,
+        "全速横移", P::FULL_STRAFE, P::FULL_STRAFE_MASK, 0x2,
         S::FULL_STRAFE_OFF, S::FULL_STRAFE_ON);
-    Log::add("INFO: Feature patterns found successfully.");
+    Log::add("提示： 已找到功能特征。");
 }
 
 void Hack::refreshAddresses() {
@@ -214,14 +214,14 @@ void Hack::setObjectClipping(bool enabled) {
     if (m_objectClippingEnabled == enabled)
         return;
     m_objectClippingEnabled = enabled;
-    applyCodePatch("Object Clipping", m_objectClippingAddr, enabled, S::OBJECT_CLIPPING_OFF, S::OBJECT_CLIPPING_ON);
+    applyCodePatch("穿过物体", m_objectClippingAddr, enabled, S::OBJECT_CLIPPING_OFF, S::OBJECT_CLIPPING_ON);
 }
 
 void Hack::setFullStrafe(bool enabled) {
     if (m_fullStrafeEnabled == enabled)
         return;
     m_fullStrafeEnabled = enabled;
-    applyCodePatch("Full Strafe", m_fullStrafeAddr, enabled, S::FULL_STRAFE_OFF, S::FULL_STRAFE_ON);
+    applyCodePatch("全速横移", m_fullStrafeAddr, enabled, S::FULL_STRAFE_OFF, S::FULL_STRAFE_ON);
 }
 
 void Hack::setSprint(bool enabled) {
@@ -326,7 +326,7 @@ bool Hack::writePosition(float targetX, float targetY, float targetZ) const {
     const bool yRestored = !yWritten || m_mem.Write(m_yAddr, original.y);
     const bool xRestored = m_mem.Write(m_xAddr, original.x);
     if (!xRestored || !yRestored)
-        Log::add("WARN: Could not restore all coordinates after a position write failed.");
+        Log::add("警告： 位置写入失败，未能还原全部坐标。");
     return false;
 }
 
@@ -341,7 +341,7 @@ void Hack::savePosition() {
     refreshAddresses();
     Config::Position position;
     if (!tryReadCurrentPosition(position)) {
-        Log::add("WARN: Cannot save position yet - load into the game world first.");
+        Log::add("警告： 暂时无法保存位置，请先进入游戏地图。");
         return;
     }
 
@@ -351,20 +351,20 @@ void Hack::savePosition() {
     m_positionSaved = true;
     Config::setSavedPosition(position.x, position.y, position.z);
     Config::save();
-    Log::add("INFO: Position saved.");
+    Log::add("提示： 已保存当前位置。");
 }
 
 void Hack::loadPosition() {
     if (!m_positionSaved) {
-        Log::add("WARN: No saved position yet.");
+        Log::add("警告： 尚未保存位置。");
         return;
     }
 
     if (!tryTeleportTo({ m_xSaved, m_ySaved, m_zSaved })) {
-        Log::add("WARN: Could not load the saved position. Check that the game world and position are available.");
+        Log::add("警告： 无法返回保存位置，请确认已进入地图且能获取当前位置。");
         return;
     }
-    Log::add("INFO: Position loaded.");
+    Log::add("提示： 已返回保存位置。");
 }
 
 } // namespace kx

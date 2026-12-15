@@ -47,12 +47,12 @@ void DrawErrorUi() {
 
     ImGui::SetNextWindowPos(ImVec2(20, 20), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowSize(ImVec2(420, 250.f), ImGuiCond_FirstUseEver);
-    if (ImGui::Begin("KX Trainer - Error", nullptr, ImGuiWindowFlags_NoCollapse)) {
-        if (ImGui::Button("Unload", ImVec2(-1.f, 0.f)))
+    if (ImGui::Begin("KX Trainer - 启动失败", nullptr, ImGuiWindowFlags_NoCollapse)) {
+        if (ImGui::Button("卸载插件", ImVec2(-1.f, 0.f)))
             Hooks_Unload();
         ImGui::Separator();
         ImGui::TextWrapped("%s", errorCopy.c_str());
-        ImGui::TextDisabled("Press Insert to hide this window.");
+        ImGui::TextDisabled("按 Insert 隐藏此窗口。");
         ImGui::Separator();
         Log::renderInline();
     }
@@ -89,7 +89,7 @@ void AppInitThread() {
     if (!hack->initialize()) {
         if (g_stopping.load(std::memory_order_acquire))
             return;
-        FailWithMessage("Hack initialization failed. See log for details.");
+        FailWithMessage("初始化失败，请查看下方日志。");
         return;
     }
 

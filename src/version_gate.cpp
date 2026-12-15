@@ -108,21 +108,21 @@ bool VersionGate::check() {
 
     std::string body;
     if (!fetchUrl(Constants::API_URL, body)) {
-        lastMessage_ = "Could not reach the update server.";
+        lastMessage_ = "无法连接更新服务器。";
         Log::add(lastMessage_);
         return false;
     }
 
     nlohmann::json response = nlohmann::json::parse(body, nullptr, false);
     if (response.is_discarded() || !response.is_object()) {
-        lastMessage_ = "Invalid update server response.";
+        lastMessage_ = "更新服务器返回的数据无效。";
         Log::add(lastMessage_);
         return false;
     }
 
     if (!response.contains("status") || !response.contains("version") ||
         !response.contains("message") || !response.contains("download")) {
-        lastMessage_ = "Invalid update server response.";
+        lastMessage_ = "更新服务器返回的数据无效。";
         Log::add(lastMessage_);
         return false;
     }
@@ -135,14 +135,14 @@ bool VersionGate::check() {
     if (apiStatus == 1) {
         if (apiVersion <= Constants::APP_VERSION)
             return true;
-        lastMessage_ = "Update required - opening download page.";
+        lastMessage_ = "需要更新，正在打开下载页面。";
         Log::add(lastMessage_);
         if (!download.empty())
             openUrl(download.c_str());
         return false;
     }
 
-    lastMessage_ = message.empty() ? std::string(Constants::APP_NAME) + " is currently disabled." : message;
+    lastMessage_ = message.empty() ? std::string(Constants::APP_NAME) + " 当前已停用。" : message;
     Log::add(lastMessage_);
     return false;
 }

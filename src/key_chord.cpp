@@ -12,14 +12,14 @@ namespace {
 
 const char* lookupKeyName(int vk) {
     static const std::map<int, const char*> names = {
-        {VK_LBUTTON, "LMouse"}, {VK_RBUTTON, "RMouse"}, {VK_MBUTTON, "MMouse"},
-        {VK_XBUTTON1, "Mouse4"}, {VK_XBUTTON2, "Mouse5"},
+        {VK_LBUTTON, "鼠标左键"}, {VK_RBUTTON, "鼠标右键"}, {VK_MBUTTON, "鼠标中键"},
+        {VK_XBUTTON1, "鼠标侧键 1"}, {VK_XBUTTON2, "鼠标侧键 2"},
         {VK_BACK, "Backspace"}, {VK_TAB, "Tab"}, {VK_RETURN, "Enter"}, {VK_SHIFT, "Shift"},
         {VK_LSHIFT, "LShift"}, {VK_RSHIFT, "RShift"}, {VK_CONTROL, "Ctrl"}, {VK_LCONTROL, "LCtrl"},
         {VK_RCONTROL, "RCtrl"}, {VK_MENU, "Alt"}, {VK_LMENU, "LAlt"}, {VK_RMENU, "RAlt"},
-        {VK_PAUSE, "Pause"}, {VK_CAPITAL, "Caps Lock"}, {VK_ESCAPE, "Esc"}, {VK_SPACE, "Space"},
+        {VK_PAUSE, "Pause"}, {VK_CAPITAL, "Caps Lock"}, {VK_ESCAPE, "Esc"}, {VK_SPACE, "空格"},
         {VK_PRIOR, "Page Up"}, {VK_NEXT, "Page Down"}, {VK_END, "End"}, {VK_HOME, "Home"},
-        {VK_LEFT, "Left Arrow"}, {VK_UP, "Up Arrow"}, {VK_RIGHT, "Right Arrow"}, {VK_DOWN, "Down Arrow"},
+        {VK_LEFT, "左方向键"}, {VK_UP, "上方向键"}, {VK_RIGHT, "右方向键"}, {VK_DOWN, "下方向键"},
         {VK_INSERT, "Insert"}, {VK_DELETE, "Delete"},
         {'0', "0"}, {'1', "1"}, {'2', "2"}, {'3', "3"}, {'4', "4"}, {'5', "5"}, {'6', "6"},
         {'7', "7"}, {'8', "8"}, {'9', "9"}, {'A', "A"}, {'B', "B"}, {'C', "C"}, {'D', "D"},
@@ -44,7 +44,7 @@ const char* lookupKeyName(int vk) {
 
 const char* keyDisplayName(int vk) {
     if (vk == 0)
-        return "None";
+        return "未绑定";
     if (const char* name = lookupKeyName(vk))
         return name;
 
@@ -72,7 +72,7 @@ void addKeyToChord(Config::KeyChord& chord, int vk) {
 
 std::string chordLabel(const Config::KeyChord& chord) {
     if (chord.empty())
-        return "None";
+        return "未绑定";
 
     std::string label;
     for (size_t i = 0; i < chord.keys.size(); ++i) {

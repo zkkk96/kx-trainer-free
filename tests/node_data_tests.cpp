@@ -25,20 +25,23 @@ void check(bool condition, std::string_view message) {
         throw std::runtime_error(std::string(message));
 }
 
-/// Node counts shipped for the bundled data (flax, rich ore, and Janthir Wilds gathering).
+/// Node counts shipped for the bundled gathering, chest and mirror maps.
 const std::map<std::uint32_t, std::size_t> kExpectedCounts = {
     { 17, 1 }, { 20, 1 }, { 21, 2 }, { 22, 3 }, { 23, 3 }, { 24, 2 }, { 25, 2 },
     { 26, 1 }, { 27, 2 }, { 29, 1 }, { 30, 2 }, { 31, 2 }, { 32, 2 }, { 39, 2 },
     { 51, 1 }, { 53, 2 }, { 54, 2 }, { 62, 2 }, { 65, 2 }, { 73, 1 },
     { 1045, 8 }, { 1052, 16 }, { 1165, 5 }, { 1178, 1 }, { 1195, 10 },
     { 1210, 3 }, { 1211, 2 }, { 1226, 3 }, { 1228, 1 }, { 1248, 2 }, { 1301, 11 },
-    { 1550, 146 }, { 1575, 54 },
+    { 1510, 12 }, { 1517, 8 }, { 1526, 9 }, { 1550, 146 }, { 1575, 54 },
+    { 1593, 26 }, { 1595, 23 }, { 1622, 30 }, { 1633, 29 },
 };
 
 const std::set<std::string> kKnownTypes = {
     "flax", "rich_iron", "rich_platinum", "rich_mithril",
     "rich_orichalcum", "rich_silver", "rich_vein",
     "honeyflower", "lowland_pine_sapling", "titan_heatstone", "mursaat_obsidian",
+    "greater_arcane_chest", "magic_mirror",
+    "hidden_chest_large", "hidden_chest_medium", "hidden_chest",
 };
 
 /// Verifies every shipped map file loads with the expected size and valid fields.
@@ -61,8 +64,20 @@ void testTemplates(const Path& root) {
         check(map.nodes.size() == expectedCount, "Unexpected node count for map " + std::to_string(mapId));
         check(!map.mapName.empty(), "Map name is missing for " + std::to_string(mapId));
 
+        const bool chestMap = mapId == 1510 || mapId == 1517 || mapId == 1526;
+        if (mapId == 1517)
+            check(map.mapName == u8"阿姆尼塔斯", "Missing Chinese map name");
+        if (mapId == 1593)
+            check(map.mapName == u8"星光林地", "Missing Chinese map name");
+        if (mapId == 1633)
+            check(map.mapName == u8"魔泉空洞", "Missing Chinese map name");
+        if (chestMap)
+            check(nodeTypeLabel("greater_arcane_chest") == u8"大型秘法宝箱",
+                  "Missing Chinese chest label");
         std::set<std::string> ids;
         for (const auto& node : map.nodes) {
+            check((node.type == "greater_arcane_chest") == chestMap,
+                  "Unexpected chest category on map " + std::to_string(mapId));
             check(!node.id.empty() && ids.insert(node.id).second,
                   "Duplicate or empty node ID on map " + std::to_string(mapId));
             check(node.order > 0, "Node order must be positive on map " + std::to_string(mapId));
@@ -76,7 +91,7 @@ void testTemplates(const Path& root) {
         }
         total += map.nodes.size();
     }
-    check(total == 298, "Unexpected total number of shipped nodes");
+    check(total == 435, "Unexpected total number of shipped nodes");
 }
 
 /// Verifies the map catalog reports every expected map with consistent type counts.
@@ -113,7 +128,7 @@ void testCatalog(const Path& root) {
               "Catalog type counts do not add up on map " + std::to_string(summary.mapId));
         total += summary.nodeCount;
     }
-    check(total == 298, "Unexpected total number of nodes in the catalog");
+    check(total == 435, "Unexpected total number of nodes in the catalog");
 
     check(std::is_sorted(catalog.begin(), catalog.end(),
                          [](const NodeMapSummary& left, const NodeMapSummary& right) {
@@ -148,6 +163,9 @@ void testValidation() {
     writeFixture(mapPath, R"({"schemaVersion":1,"mapId":123,"coordinateSystem":"kx-trainer-native","nodes":[]})");
     const auto empty = store.load(123);
     check(empty.error.empty() && empty.nodes.empty(), "A valid empty map should load");
+
+    writeFixture(mapPath, R"({"schemaVersion":1,"mapId":123,"mapName":"Custom map","coordinateSystem":"kx-trainer-native","nodes":[]})");
+    check(store.load(123).mapName == "Custom map", "Localization replaced a custom map name");
 
     writeFixture(mapPath, R"({"schemaVersion":1,"mapId":123,"coordinateSystem":"taco","nodes":[]})");
     check(!store.load(123).error.empty(), "A wrong coordinate system should be rejected");

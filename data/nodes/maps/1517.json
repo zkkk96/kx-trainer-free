@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1517,
+  "mapName": "Amnytas",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_LadyElyssa_20261017.zip",
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "LadyElyssa-Chests.xml",
+      "tw_exp04_soto.xml"
+    ],
+    "categories": [
+      "greater",
+      "tw_soto_amnytas_archanechests_majorarchanechest"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "rmNVcyAUOEaRUqOyArVMRw==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 01",
+      "x": 12.4904,
+      "y": 798.68943,
+      "z": -141.79932,
+      "sourceType": "tw_guides.tw_soto.tw_soto_amnytas.tw_soto_amnytas_archanechests.tw_soto_amnytas_archanechests_majorarchanechest",
+      "sourceOrder": 80,
+      "alsoMarkedBy": "QxpXmrCkWEeq9gCUCads7Q==",
+      "order": 1
+    },
+    {
+      "id": "6953eVHO70uOEEVmcqy3cg==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 02",
+      "x": 508.25322,
+      "y": 474.40485,
+      "z": 524.1891,
+      "sourceType": "tw_guides.tw_soto.tw_soto_amnytas.tw_soto_amnytas_archanechests.tw_soto_amnytas_archanechests_majorarchanechest",
+      "sourceOrder": 86,
+      "alsoMarkedBy": "79+pNbrHhEm/Y5i5XLXcPQ==",
+      "order": 2
+    },
+    {
+      "id": "KGX4HrgFs0Ge1UQxTGLL/w==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 03 *",
+      "x": -655.88766,
+      "y": 547.32294,
+      "z": 796.44591,
+      "sourceType": "tw_guides.tw_soto.tw_soto_amnytas.tw_soto_amnytas_archanechests.tw_soto_amnytas_archanechests_majorarchanechest",
+      "sourceOrder": 114,
+      "order": 3
+    },
+    {
+      "id": "QdxI3iZWLEWbQxxl6uIzaQ==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 04",
+      "x": 13.04095,
+      "y": 834.64971,
+      "z": -256.4058,
+      "sourceType": "tw_guides.tw_soto.tw_soto_amnytas.tw_soto_amnytas_archanechests.tw_soto_amnytas_archanechests_majorarchanechest",
+      "sourceOrder": 198,
+      "alsoMarkedBy": "jGrBqPnfYEqywEWcbTKQmg==",
+      "order": 4
+    },
+    {
+      "id": "h7gMfv+D70mok0VP67Zayw==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 05",
+      "x": 82.32722,
+      "y": 797.22942,
+      "z": -271.18179,
+      "sourceType": "tw_guides.tw_soto.tw_soto_amnytas.tw_soto_amnytas_archanechests.tw_soto_amnytas_archanechests_majorarchanechest",
+      "sourceOrder": 200,
+      "alsoMarkedBy": "FQoiQL95T0+X3iJsv5Hm7A==",
+      "order": 5
+    },
+    {
+      "id": "kX2oazaWl0eYC30DC1ovgw==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 06",
+      "x": 454.52682,
+      "y": 473.51925,
+      "z": 524.48061,
+      "sourceType": "tw_guides.tw_soto.tw_soto_amnytas.tw_soto_amnytas_archanechests.tw_soto_amnytas_archanechests_majorarchanechest",
+      "sourceOrder": 201,
+      "alsoMarkedBy": "i7bYO2RAUEam/rZ07cJtQA==",
+      "order": 6
+    },
+    {
+      "id": "w4eOffdpakCV6JBmGgG4/g==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 07 *",
+      "x": -654.06234,
+      "y": 545.24547,
+      "z": 931.44948,
+      "sourceType": "tw_guides.tw_soto.tw_soto_amnytas.tw_soto_amnytas_archanechests.tw_soto_amnytas_archanechests_majorarchanechest",
+      "sourceOrder": 216,
+      "order": 7
+    },
+    {
+      "id": "A1q29qB/60K/naGMwWtrRw==",
+      "type": "greater_arcane_chest",
+      "name": "大型秘法宝箱 08 *",
+      "x": 97.81772,
+      "y": 797.22942,
+      "z": -151.78692,
+      "sourceType": "legs.chests.arcane.greater",
+      "sourceOrder": 1567,
+      "order": 8
+    }
+  ]
+}

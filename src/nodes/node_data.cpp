@@ -31,7 +31,7 @@ std::string readDocument(const Path& path, Json& document) {
     std::error_code error;
     const bool exists = std::filesystem::exists(path, error);
     if (error)
-        return "Could not inspect the node JSON file (" + std::to_string(error.value()) + ").";
+        return "无法检查资源点文件（错误码 " + std::to_string(error.value()) + "）。";
     if (!exists) {
         document = nullptr;
         return {};
@@ -39,18 +39,18 @@ std::string readDocument(const Path& path, Json& document) {
 
     std::ifstream file(path, std::ios::binary | std::ios::ate);
     if (!file)
-        return "Could not open the node JSON file for reading.";
+        return "无法打开资源点文件。";
     const auto length = file.tellg();
     if (length < 0 || static_cast<std::uintmax_t>(length) > kMaxFileBytes)
-        return "Could not read the node JSON file size, or it exceeds 4 MiB.";
+        return "无法读取资源点文件大小，或文件超过 4 MiB。";
     std::string contents(static_cast<std::size_t>(length), '\0');
     file.seekg(0);
     if (!file.read(contents.data(), static_cast<std::streamsize>(contents.size())) ||
         file.peek() != std::char_traits<char>::eof() || file.bad())
-        return "Could not read the complete node JSON file.";
+        return "资源点文件读取不完整。";
     document = Json::parse(contents, nullptr, false);
     if (!document.is_object())
-        return "Expected a valid JSON object.";
+        return "JSON 对象无效。";
     return {};
 }
 
@@ -76,6 +76,54 @@ bool readCoordinate(const Json& object, const char* key, float& value) {
     return true;
 }
 
+// Translate bundled map names without replacing custom map labels.
+std::string displayMapName(const std::string& name) {
+    static const std::map<std::string, const char*> names = {
+        { "Harathi Hinterlands", "哈拉希腹地" },
+        { "Blazeridge Steppes", "裂脊草原" },
+        { "Fields of Ruin", "废墟原野" },
+        { "Fireheart Rise", "炎心高地" },
+        { "Kessex Hills", "凯席斯山" },
+        { "Gendarran Fields", "甘达拉战区" },
+        { "Iron Marches", "钢铁平原" },
+        { "Dredgehaunt Cliffs", "掘洞悬崖" },
+        { "Lornar's Pass", "罗纳通道" },
+        { "Timberline Falls", "林线瀑布" },
+        { "Frostgorge Sound", "霜谷之音" },
+        { "Snowden Drifts", "漂流雪境" },
+        { "Diessa Plateau", "底耶沙高地" },
+        { "Mount Maelstrom", "漩涡山" },
+        { "Straits of Devastation", "浩劫海峡" },
+        { "Sparkfly Fen", "闪萤沼泽" },
+        { "Brisban Wildlands", "布里斯班野地" },
+        { "Cursed Shore", "诅咒海岸" },
+        { "Malchor's Leap", "马尔科之跃" },
+        { "Bloodtide Coast", "血潮海岸" },
+        { "Tangled Depths", "缠藤深渊" },
+        { "Verdant Brink", "苍翠边界" },
+        { "Bloodstone Fen", "血石沼泽" },
+        { "Bitterfrost Frontier", "酷寒前线" },
+        { "Draconis Mons", "巨龙之山" },
+        { "Crystal Oasis", "水晶绿洲" },
+        { "Desert Highlands", "沙漠高地" },
+        { "The Desolation", "荒芜之地" },
+        { "Elon Riverlands", "伊伦河湾" },
+        { "Domain of Vabbi", "瓦比领域" },
+        { "Jahai Bluffs", "亚哈悬崖" },
+        { "Skywatch Archipelago", "天空哨站群岛" },
+        { "Amnytas", "阿姆尼塔斯" },
+        { "Inner Nayos", "纳约斯内层" },
+        { "Lowland Shore", "低地海岸" },
+        { "Mistburned Barrens", "雾灼荒地" },
+        { "Starlit Weald", "星光林地" },
+        { "Shipwreck Strand", "船难海岸" },
+        { "Eternity's Garden", "永恒花园" },
+        { "Leyspring Hollows", "魔泉空洞" },
+    };
+    const auto it = names.find(name);
+    return it == names.end() ? name : it->second;
+}
+
 /// Decodes `document` for `mapId`, returning a map with `error` set on any invalid field.
 NodeMap parseDocument(const Json& document, std::uint32_t mapId) {
     NodeMap result;
@@ -89,22 +137,22 @@ NodeMap parseDocument(const Json& document, std::uint32_t mapId) {
         !readUnsigned(document, "mapId", fileMap) || fileMap != mapId ||
         units == document.end() || !units->is_string() || units->get<std::string>() != kCoordinateSystem ||
         records == document.end() || !records->is_array()) {
-        result.error = "Expected native resource-node JSON for this map (schema version 1).";
+        result.error = "资源点文件与当前地图或格式版本不符，请使用第 1 版格式。";
         return result;
     }
 
     if (records->size() > kMaxNodes) {
-        result.error = "The node file contains too many entries.";
+        result.error = "文件中的点位数量超过上限。";
         return result;
     }
 
     const auto name = document.find("mapName");
     if (name != document.end()) {
         if (!name->is_string()) {
-            result.error = "The map name is not a string.";
+            result.error = "地图名称必须是文本。";
             return result;
         }
-        result.mapName = name->get<std::string>();
+        result.mapName = displayMapName(name->get<std::string>());
     }
 
     std::vector<Node> nodes;
@@ -114,7 +162,7 @@ NodeMap parseDocument(const Json& document, std::uint32_t mapId) {
     for (const auto& record : *records) {
         ++entryNumber;
         if (!record.is_object()) {
-            result.error = "Invalid node entry " + std::to_string(entryNumber) + ".";
+            result.error = "无效的点位记录，序号 " + std::to_string(entryNumber) + "。";
             return result;
         }
 
@@ -124,7 +172,7 @@ NodeMap parseDocument(const Json& document, std::uint32_t mapId) {
         if (id == record.end() || !id->is_string() || id->get<std::string>().empty() ||
             type == record.end() || !type->is_string() || type->get<std::string>().empty() ||
             nodeName == record.end() || !nodeName->is_string()) {
-            result.error = "Invalid node fields at entry " + std::to_string(entryNumber) + ".";
+            result.error = "点位字段无效，序号 " + std::to_string(entryNumber) + "。";
             return result;
         }
 
@@ -133,14 +181,14 @@ NodeMap parseDocument(const Json& document, std::uint32_t mapId) {
         node.type = type->get<std::string>();
         node.name = nodeName->get<std::string>();
         if (!ids.insert(node.id).second) {
-            result.error = "Duplicate node ID at entry " + std::to_string(entryNumber) + ".";
+            result.error = "点位 ID 重复，序号 " + std::to_string(entryNumber) + "。";
             return result;
         }
         if (!readCoordinate(record, "x", node.position.x) ||
             !readCoordinate(record, "y", node.position.y) ||
             !readCoordinate(record, "z", node.position.z) ||
             !readUnsigned(record, "order", node.order) || node.order == 0) {
-            result.error = "Invalid node coordinates or order at entry " + std::to_string(entryNumber) + ".";
+            result.error = "坐标或顺序无效，序号 " + std::to_string(entryNumber) + "。";
             return result;
         }
         nodes.push_back(std::move(node));
@@ -158,11 +206,11 @@ NodeMap NodeStore::load(std::uint32_t mapId) const {
     NodeMap result;
     result.mapId = mapId;
     if (m_root.empty()) {
-        result.error = "The resource-node data directory is unavailable.";
+        result.error = "无法访问资源点数据目录。";
         return result;
     }
     if (mapId == 0) {
-        result.error = "No active map.";
+        result.error = "当前未进入地图。";
         return result;
     }
 
@@ -208,7 +256,7 @@ std::vector<NodeMapSummary> NodeStore::listMaps() const {
                 if (!map.error.empty() || !map.nodes.empty()) {
                     NodeMapSummary summary;
                     summary.mapId = mapId;
-                    summary.mapName = map.mapName.empty() ? "Map " + std::to_string(mapId) : map.mapName;
+                    summary.mapName = map.mapName.empty() ? "地图 " + std::to_string(mapId) : map.mapName;
                     summary.nodeCount = map.nodes.size();
                     summary.error = map.error;
 
@@ -237,55 +285,14 @@ std::vector<NodeMapSummary> NodeStore::listMaps() const {
 }
 
 std::string nodeTypeLabel(const std::string& type) {
-    if (type == "flax")
-        return "Flax (亚麻)";
-    if (type == "rich_iron")
-        return "Rich Iron (富铁矿)";
-    if (type == "rich_platinum")
-        return "Rich Platinum (富铂矿)";
-    if (type == "rich_mithril")
-        return "Rich Mithril (富秘银矿)";
-    if (type == "rich_orichalcum")
-        return "Rich Orichalcum (富奥里卡铜矿)";
-    if (type == "rich_silver")
-        return "Rich Silver (富银矿)";
-    if (type == "rich_vein")
-        return "Rich Vein (富矿)";
-    if (type == "honeyflower")
-        return "Honey Flower (蜜花)";
-    if (type == "lowland_pine_sapling")
-        return "Lowland Pine Sapling (低地松树树苗)";
-    if (type == "titan_heatstone")
-        return "Titan Heatstone (泰坦热力石)";
-    if (type == "mursaat_obsidian")
-        return "Mursaat Obsidian (末世魔黑曜石)";
+    for (const auto& entry : kNodeTypes)
+        if (type == entry.key)
+            return entry.label;
     return type;
 }
 
 std::string nodeTypeShortLabel(const std::string& type) {
-    if (type == "flax")
-        return "Flax";
-    if (type == "rich_iron")
-        return "Rich Iron";
-    if (type == "rich_platinum")
-        return "Rich Platinum";
-    if (type == "rich_mithril")
-        return "Rich Mithril";
-    if (type == "rich_orichalcum")
-        return "Rich Orichalcum";
-    if (type == "rich_silver")
-        return "Rich Silver";
-    if (type == "rich_vein")
-        return "Rich Vein";
-    if (type == "honeyflower")
-        return "Honey Flower";
-    if (type == "lowland_pine_sapling")
-        return "Lowland Pine Sapling";
-    if (type == "titan_heatstone")
-        return "Titan Heatstone";
-    if (type == "mursaat_obsidian")
-        return "Mursaat Obsidian";
-    return type;
+    return nodeTypeLabel(type);
 }
 
 } // namespace kx::nodes

@@ -14,7 +14,8 @@ namespace kx {
 class Hack;
 
 struct Hotkey {
-    const char* name;
+    const char* name; // Stable key in config.json.
+    const char* label;
     Config::KeyChord recommendedBinding;
     Config::KeyChord currentBinding;
     std::function<void(Hack&)> action;

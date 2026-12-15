@@ -14,9 +14,9 @@ std::mutex g_mutex;
 constexpr size_t kMaxMessages = 50;
 
 ImVec4 colorFor(const std::string& msg) {
-    if (msg.rfind("ERROR:", 0) == 0) return ImVec4(1.f, 0.3f, 0.3f, 1.f);
-    if (msg.rfind("WARN:", 0) == 0)  return ImVec4(1.f, 1.f, 0.3f, 1.f);
-    if (msg.rfind("INFO:", 0) == 0)  return ImVec4(0.5f, 1.f, 0.5f, 1.f);
+    if (msg.rfind("错误：", 0) == 0) return ImVec4(1.f, 0.3f, 0.3f, 1.f);
+    if (msg.rfind("警告：", 0) == 0)  return ImVec4(1.f, 1.f, 0.3f, 1.f);
+    if (msg.rfind("提示：", 0) == 0)  return ImVec4(0.5f, 1.f, 0.5f, 1.f);
     return ImGui::GetStyleColorVec4(ImGuiCol_Text);
 }
 

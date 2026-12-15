@@ -39,13 +39,16 @@ void loadFont(float fontSize) {
                 io.FontDefault = font;
         }
 
-        // Keep the existing style and supply common Chinese glyphs for user-entered map data.
-        const std::string chineseFont = directory + "\\msyh.ttc";
-        if (GetFileAttributesA(chineseFont.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        // Map names and resource labels include glyphs outside ImGui's common subset.
+        for (const char* file : { "\\msyh.ttc", "\\simhei.ttf", "\\simsun.ttc" }) {
+            const std::string path = directory + file;
+            if (GetFileAttributesA(path.c_str()) == INVALID_FILE_ATTRIBUTES)
+                continue;
             ImFontConfig fallback;
             fallback.MergeMode = true;
-            io.Fonts->AddFontFromFileTTF(chineseFont.c_str(), fontSize, &fallback,
-                                         io.Fonts->GetGlyphRangesChineseSimplifiedCommon());
+            if (io.Fonts->AddFontFromFileTTF(path.c_str(), fontSize, &fallback,
+                                            io.Fonts->GetGlyphRangesChineseFull()))
+                break;
         }
     }
 }

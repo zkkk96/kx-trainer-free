@@ -30,6 +30,7 @@ struct ToggleDef {
 
 struct ActionDef {
     const char* name;
+    const char* label;
     int defaultVk;
     void (Hack::*action)();
 };
@@ -37,20 +38,20 @@ struct ActionDef {
 using namespace Constants::Hotkeys;
 
 constexpr ToggleDef kToggles[] = {
-    { "No Fog", "No Fog", NO_FOG, &Hack::isFogEnabled, &Hack::setFog },
-    { "Object Clipping", "Object Clipping", OBJECT_CLIPPING, &Hack::isObjectClippingEnabled, &Hack::setObjectClipping },
-    { "Full Strafe", "Full Strafe", FULL_STRAFE, &Hack::isFullStrafeEnabled, &Hack::setFullStrafe },
-    { "Sprint", "Sprint", SPRINT, &Hack::isSprintEnabled, &Hack::setSprint },
-    { "Super Sprint", "Super Sprint", SUPER_SPRINT, &Hack::isSuperSprintEnabled, &Hack::setSuperSprint },
-    { "Fly", "Fly", FLY, &Hack::isFlyEnabled, &Hack::setFly },
-    { "Invisibility", "Invisibility (Mobs)", INVISIBILITY, &Hack::isInvisibilityEnabled, &Hack::setInvisibility },
-    { "Wall Climb", "Wall Climb", WALL_CLIMB, &Hack::isWallClimbEnabled, &Hack::setWallClimb },
-    { "Clipping", "Clipping", CLIPPING, &Hack::isClippingEnabled, &Hack::setClipping },
+    { "No Fog", "去除雾效", NO_FOG, &Hack::isFogEnabled, &Hack::setFog },
+    { "Object Clipping", "穿过物体", OBJECT_CLIPPING, &Hack::isObjectClippingEnabled, &Hack::setObjectClipping },
+    { "Full Strafe", "全速横移", FULL_STRAFE, &Hack::isFullStrafeEnabled, &Hack::setFullStrafe },
+    { "Sprint", "加速跑", SPRINT, &Hack::isSprintEnabled, &Hack::setSprint },
+    { "Super Sprint", "超级加速", SUPER_SPRINT, &Hack::isSuperSprintEnabled, &Hack::setSuperSprint },
+    { "Fly", "飞行", FLY, &Hack::isFlyEnabled, &Hack::setFly },
+    { "Invisibility", "对怪物隐身", INVISIBILITY, &Hack::isInvisibilityEnabled, &Hack::setInvisibility },
+    { "Wall Climb", "攀墙", WALL_CLIMB, &Hack::isWallClimbEnabled, &Hack::setWallClimb },
+    { "Clipping", "穿墙", CLIPPING, &Hack::isClippingEnabled, &Hack::setClipping },
 };
 
 constexpr ActionDef kActions[] = {
-    { "Save Position", SAVE_POS, &Hack::savePosition },
-    { "Load Position", LOAD_POS, &Hack::loadPosition },
+    { "Save Position", "保存位置", SAVE_POS, &Hack::savePosition },
+    { "Load Position", "返回保存位置", LOAD_POS, &Hack::loadPosition },
 };
 
 constexpr size_t kToggleHotkeyBegin = std::size(kActions);
@@ -77,7 +78,7 @@ std::vector<Hotkey> buildHotkeys(std::function<void(Hack&)> onUnload) {
 
     for (const auto& action : kActions) {
         keys.push_back({
-            action.name,
+            action.name, action.label,
             Config::KeyChord::single(action.defaultVk),
             {},
             [fn = action.action](Hack& h) { (h.*fn)(); },
@@ -86,7 +87,7 @@ std::vector<Hotkey> buildHotkeys(std::function<void(Hack&)> onUnload) {
 
     for (const auto& toggle : kToggles) {
         keys.push_back({
-            toggle.name,
+            toggle.name, toggle.label,
             Config::KeyChord::single(toggle.defaultVk),
             {},
             [get = toggle.isEnabled, set = toggle.setEnabled](Hack& h) {
@@ -96,7 +97,7 @@ std::vector<Hotkey> buildHotkeys(std::function<void(Hack&)> onUnload) {
     }
 
     keys.push_back({
-        "Unload",
+        "Unload", "卸载插件",
         Config::KeyChord::single(UNLOAD),
         {},
         std::move(onUnload),
@@ -237,36 +238,38 @@ void HackGUI::renderHotkeyRow(int index) {
     Hotkey& hotkey = m_hotkeys[index];
     ImGui::PushID(index);
 
-    ImGui::Text("%s:", hotkey.name);
-    ImGui::SameLine(150.f);
+    ImGui::TableNextRow();
+    ImGui::TableSetColumnIndex(0);
+    ImGui::TextUnformatted(hotkey.label);
+    ImGui::TableSetColumnIndex(1);
 
     if (m_rebindingIndex == index) {
         if (m_rebindPhase == RebindPhase::WaitRelease)
-            ImGui::TextDisabled("<Release all keys...>");
+            ImGui::TextDisabled("请松开按键");
         else if (!m_rebindPreview.empty())
-            ImGui::TextDisabled("<%s>", chordLabel(m_rebindPreview).c_str());
+            ImGui::TextWrapped("%s", chordLabel(m_rebindPreview).c_str());
         else
-            ImGui::TextDisabled("<Press combo, release to set>");
+            ImGui::TextDisabled("按键后松开");
         ImGui::PopID();
         return;
     }
 
-    ImGui::Text("%s", chordLabel(hotkey.currentBinding).c_str());
-    ImGui::SameLine(280.f);
-    if (ImGui::Button("Change"))
+    ImGui::TextWrapped("%s", chordLabel(hotkey.currentBinding).c_str());
+    ImGui::TableSetColumnIndex(2);
+    if (ImGui::Button("更改"))
         beginRebind(index);
 
     if (isToggleHotkeyIndex(index)) {
         const std::size_t ti = toggleIndexFromHotkey(index);
-        ImGui::SameLine(360.f);
+        ImGui::TableSetColumnIndex(3);
         if (isForcedHoldToggle(ti)) {
             ImGui::BeginDisabled();
             bool hold = true;
-            ImGui::Checkbox("Hold", &hold);
+            ImGui::Checkbox("按住", &hold);
             ImGui::EndDisabled();
         } else {
             bool hold = m_holdMode[ti];
-            if (ImGui::Checkbox("Hold", &hold))
+            if (ImGui::Checkbox("按住", &hold))
                 setHoldMode(ti, hold);
         }
     }
@@ -318,7 +321,7 @@ bool HackGUI::tryAssignBinding(int index, const Config::KeyChord& binding) {
         return false;
 
     if (!binding.empty() && bindingInUseByOther(index, binding)) {
-        Log::add("WARN: " + chordLabel(binding) + " is already bound to another feature.");
+        Log::add("警告： " + chordLabel(binding) + " 已绑定其他功能。");
         return false;
     }
 
@@ -450,7 +453,7 @@ void HackGUI::handleRebinding() {
 }
 
 void HackGUI::renderToggles() {
-    if (!sectionHeader(0, kSectionNames[0]))
+    if (!sectionHeader(0, "功能开关"))
         return;
 
     for (std::size_t i = 0; i < kToggleCount; ++i) {
@@ -467,14 +470,14 @@ void HackGUI::renderToggles() {
         if (m_holdMode[i]) {
             ImGui::EndDisabled();
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                ImGui::SetTooltip("Hold hotkey controls this");
+                ImGui::SetTooltip("按住对应快捷键时生效，松开后关闭。");
         }
     }
     ImGui::Spacing();
 }
 
 void HackGUI::renderActions() {
-    if (!sectionHeader(1, kSectionNames[1]))
+    if (!sectionHeader(1, "位置操作"))
         return;
 
     const float width = ImGui::GetContentRegionAvail().x * 0.48f;
@@ -482,17 +485,17 @@ void HackGUI::renderActions() {
         if (i > 0)
             ImGui::SameLine();
         const ImVec2 size(i + 1 < std::size(kActions) ? ImVec2(width, 0) : ImVec2(-1.f, 0));
-        if (ImGui::Button(kActions[i].name, size))
+        if (ImGui::Button(kActions[i].label, size))
             (m_hack.*kActions[i].action)();
     }
     ImGui::Spacing();
 }
 
 void HackGUI::renderHotkeys() {
-    if (!sectionHeader(2, kSectionNames[2]))
+    if (!sectionHeader(2, "快捷键"))
         return;
 
-    if (ImGui::Checkbox("Only when game is focused", &m_hotkeysRequireFocus)) {
+    if (ImGui::Checkbox("仅在游戏窗口处于前台时启用快捷键", &m_hotkeysRequireFocus)) {
         Config::setHotkeysRequireFocus(m_hotkeysRequireFocus);
         Config::save();
     }
@@ -502,20 +505,29 @@ void HackGUI::renderHotkeys() {
     if (disableHotkeyControls)
         ImGui::BeginDisabled();
 
-    for (int i = 0; i < static_cast<int>(m_hotkeys.size()); ++i)
-        renderHotkeyRow(i);
+    ImGui::TextDisabled("改键时按 Esc 取消，按 Delete 或退格键清除。");
+    if (ImGui::BeginTable("##hotkeys", 4, ImGuiTableFlags_RowBg)) {
+        ImGui::TableSetupColumn("功能", ImGuiTableColumnFlags_WidthFixed, 100.f);
+        ImGui::TableSetupColumn("快捷键", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("操作", ImGuiTableColumnFlags_WidthFixed, 54.f);
+        ImGui::TableSetupColumn("模式", ImGuiTableColumnFlags_WidthFixed, 64.f);
+        ImGui::TableHeadersRow();
+        for (int i = 0; i < static_cast<int>(m_hotkeys.size()); ++i)
+            renderHotkeyRow(i);
+        ImGui::EndTable();
+    }
 
     if (disableHotkeyControls)
         ImGui::EndDisabled();
 
     ImGui::Separator();
-    if (ImGui::Button("Apply Recommended Defaults")) {
+    if (ImGui::Button("应用推荐键位")) {
         for (auto& hotkey : m_hotkeys)
             hotkey.currentBinding = hotkey.recommendedBinding;
         persistHotkeys();
     }
     ImGui::SameLine();
-    if (ImGui::Button("Unbind All")) {
+    if (ImGui::Button("清空全部绑定")) {
         for (auto& hotkey : m_hotkeys)
             hotkey.currentBinding = {};
         persistHotkeys();
@@ -524,27 +536,27 @@ void HackGUI::renderHotkeys() {
 }
 
 void HackGUI::renderLog() {
-    if (!sectionHeader(3, kSectionNames[3]))
+    if (!sectionHeader(3, "运行日志"))
         return;
 
     Log::renderInline(100.f);
-    if (ImGui::Button("Copy Log"))
+    if (ImGui::Button("复制日志"))
         Log::copyToClipboard();
     ImGui::SameLine();
-    if (ImGui::Button("Clear Log"))
+    if (ImGui::Button("清空日志"))
         Log::clear();
     ImGui::Spacing();
 }
 
 void HackGUI::renderInfo() {
-    if (!sectionHeader(4, kSectionNames[4]))
+    if (!sectionHeader(4, "关于"))
         return;
 
-    ImGui::Text("KX Trainer by Krixx");
-    ImGui::Text("Consider the paid version at kxtools.xyz!");
+    ImGui::Text("KX Trainer  作者 Krixx");
+    ImGui::Text("访问 kxtools.xyz 了解付费版。");
     ImGui::Separator();
 
-    if (ImGui::Button("Repository"))
+    if (ImGui::Button("项目源码"))
         openUrl("https://github.com/Krixx1337/KX-Trainer-Free");
     ImGui::SameLine();
     if (ImGui::Button("kxtools.xyz"))
@@ -585,16 +597,16 @@ void HackGUI::render(bool* showMenu) {
     ImGui::SetNextWindowSizeConstraints(ImVec2(400.f, 250.f), ImVec2(FLT_MAX, FLT_MAX));
     ImGui::Begin(Constants::APP_NAME, showMenu);
 
-    ImGui::TextDisabled("Press Insert to toggle menu.");
+    ImGui::TextDisabled("按 Insert 显示或隐藏菜单。");
     ImGui::Separator();
 
     handleRebinding();
     renderToggles();
     renderActions();
-    if (ImGui::Button("Lamplighter"))
+    if (ImGui::Button("点灯助手"))
         m_lamplighter.open();
     ImGui::SameLine();
-    if (ImGui::Button("Resource Nodes"))
+    if (ImGui::Button("资源点 / 宝箱 / 魔镜"))
         m_nodes.open();
     renderHotkeys();
     renderLog();
@@ -602,7 +614,7 @@ void HackGUI::render(bool* showMenu) {
 
     ImGui::Separator();
     ImGui::Spacing();
-    if (ImGui::Button("Unload", ImVec2(-1.f, 0.f)))
+    if (ImGui::Button("卸载插件", ImVec2(-1.f, 0.f)))
         requestUnload();
 
     const ImVec2 pos = ImGui::GetWindowPos();

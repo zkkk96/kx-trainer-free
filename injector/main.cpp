@@ -5,6 +5,8 @@
 #include "path_util.h"
 
 #include <cstdio>
+#include <fcntl.h>
+#include <io.h>
 #include <string>
 
 namespace {
@@ -53,7 +55,7 @@ std::wstring DllPath() {
 
 bool Inject(DWORD pid, const std::wstring& dll) {
     if (IsLoaded(pid)) {
-        std::fwprintf(stderr, L"Already injected - use Unload in-game first.\n");
+        std::fwprintf(stderr, L"插件已加载，请先在游戏菜单中选择“卸载插件”。\n");
         return false;
     }
 
@@ -61,21 +63,21 @@ bool Inject(DWORD pid, const std::wstring& dll) {
                                   PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_VM_READ,
                               FALSE, pid);
     if (!proc) {
-        std::fwprintf(stderr, L"OpenProcess failed (%lu)\n", GetLastError());
+        std::fwprintf(stderr, L"OpenProcess 失败（错误码 %lu）\n", GetLastError());
         return false;
     }
 
     const size_t bytes = (dll.size() + 1) * sizeof(wchar_t);
     void* remote = VirtualAllocEx(proc, nullptr, bytes, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
     if (!remote) {
-        std::fwprintf(stderr, L"VirtualAllocEx failed (%lu)\n", GetLastError());
+        std::fwprintf(stderr, L"VirtualAllocEx 失败（错误码 %lu）\n", GetLastError());
         CloseHandle(proc);
         return false;
     }
 
     SIZE_T written = 0;
     if (!WriteProcessMemory(proc, remote, dll.c_str(), bytes, &written) || written != bytes) {
-        std::fwprintf(stderr, L"WriteProcessMemory failed (%lu)\n", GetLastError());
+        std::fwprintf(stderr, L"WriteProcessMemory 失败（错误码 %lu）\n", GetLastError());
         VirtualFreeEx(proc, remote, 0, MEM_RELEASE);
         CloseHandle(proc);
         return false;
@@ -86,7 +88,7 @@ bool Inject(DWORD pid, const std::wstring& dll) {
 
     HANDLE thread = CreateRemoteThread(proc, nullptr, 0, loadLib, remote, 0, nullptr);
     if (!thread) {
-        std::fwprintf(stderr, L"CreateRemoteThread failed (%lu)\n", GetLastError());
+        std::fwprintf(stderr, L"CreateRemoteThread 失败（错误码 %lu）\n", GetLastError());
         VirtualFreeEx(proc, remote, 0, MEM_RELEASE);
         CloseHandle(proc);
         return false;
@@ -100,7 +102,7 @@ bool Inject(DWORD pid, const std::wstring& dll) {
     CloseHandle(proc);
 
     if (!code) {
-        std::fwprintf(stderr, L"LoadLibraryW returned NULL (missing dependency?)\n");
+        std::fwprintf(stderr, L"加载 DLL 失败，请检查依赖文件是否齐全。\n");
         return false;
     }
     return true;
@@ -109,26 +111,29 @@ bool Inject(DWORD pid, const std::wstring& dll) {
 }
 
 int wmain(int argc, wchar_t** argv) {
+    // Keep Chinese messages readable regardless of the console code page.
+    _setmode(_fileno(stdout), _O_U8TEXT);
+    _setmode(_fileno(stderr), _O_U8TEXT);
     const wchar_t* target = (argc >= 2) ? argv[1] : L"Gw2-64.exe";
 
     const DWORD pid = FindPid(target);
     if (!pid) {
-        std::fwprintf(stderr, L"Process not found: %s\n", target);
+        std::fwprintf(stderr, L"未找到游戏进程：%ls\n", target);
         return 1;
     }
 
     const std::wstring dll = DllPath();
     if (GetFileAttributesW(dll.c_str()) == INVALID_FILE_ATTRIBUTES) {
-        std::fwprintf(stderr, L"DLL not found: %s\n", dll.c_str());
+        std::fwprintf(stderr, L"未找到 DLL 文件：%ls\n", dll.c_str());
         return 1;
     }
 
-    std::wprintf(L"Injecting %s into %s (PID %lu)\n", dll.c_str(), target, pid);
+    std::wprintf(L"正在将 %ls 加载到 %ls（进程 ID %lu）\n", dll.c_str(), target, pid);
     if (!Inject(pid, dll)) {
-        std::fwprintf(stderr, L"Injection failed\n");
+        std::fwprintf(stderr, L"插件加载失败。\n");
         return 1;
     }
 
-    std::wprintf(L"OK - press Insert in-game to toggle the menu.\n");
+    std::wprintf(L"加载成功。按 Insert 显示或隐藏游戏内菜单。\n");
     return 0;
 }

@@ -2,18 +2,38 @@ KX Trainer resource node data
 =============================
 
 Sources:
+- 星岬岛路线包_LadyElyssa_20261017.zip
 - 星岬岛路线包_Tekkit_20260930.zip
 - 星岬岛路线包_其他路线包_20251218.zip
 
 Files:
+- Assumine_MirroAndChest.xml
 - Assumine_caijifamu.xml
 - Assumine_caijikuangshi.xml
+- LadyElyssa-Chests.xml
 - tw_core_gatheringnodes.xml
 - tw_exp01_hot01_verdantbrink.xml
+- tw_exp04_soto.xml
+- tw_exp06_voe.xml
 - tw_lws04e04_jahaibluffs.xml
 
 Categories: flax and rich ore from the Tekkit pack; Janthir Wilds
-gathering routes from the Assumine pack.
+gathering routes from the Assumine pack; SotO Greater Arcane Chests
+and VoE magic mirrors and obscured chests from Tekkit, Lady Elyssa and
+the Assumine route pack.
+
+Greater Arcane Chests in Skywatch Archipelago, Amnytas and Inner Nayos
+are from Tekkit and Lady Elyssa. Markers within 5 metres across packs
+use the Tekkit position and store Lady Elyssa's GUID in alsoMarkedBy.
+* indicates a single-source location.
+
+Visions of Eternity magic mirrors and obscured chests in Starlit Weald,
+Shipwreck Strand, Eternity's Garden and Leyspring Hollows are from
+Assumine, Lady Elyssa and Tekkit. Medium and large chests are the size
+classes used by Lady Elyssa; Leyspring Hollows chests are unclassified
+because no source labels their size. Markers within 5 metres across
+packs are merged by type. Mirrors and chests appear only after solving
+the in-game mirror minigame, and chests may fail to spawn.
 
 Coordinates: TacO/Mumble metres (Y up). Each axis is multiplied by 1.23 to
 match KX Trainer native units. No axis swap is performed.

@@ -10,6 +10,30 @@
 
 namespace kx::nodes {
 
+struct NodeType {
+    const char* key;
+    const char* label;
+};
+
+inline constexpr NodeType kNodeTypes[] = {
+    { "greater_arcane_chest", "大型秘法宝箱" },
+    { "magic_mirror", "魔镜" },
+    { "hidden_chest_large", "大型隐秘宝箱" },
+    { "hidden_chest_medium", "中型隐秘宝箱" },
+    { "hidden_chest", "隐秘宝箱（未分级）" },
+    { "flax", "亚麻" },
+    { "rich_iron", "富铁矿" },
+    { "rich_platinum", "富白金矿" },
+    { "rich_mithril", "富秘银矿" },
+    { "rich_orichalcum", "富星陨矿" },
+    { "rich_silver", "富银矿" },
+    { "rich_vein", "富矿" },
+    { "honeyflower", "蜜花" },
+    { "lowland_pine_sapling", "低地松树树苗" },
+    { "titan_heatstone", "泰坦热力石" },
+    { "mursaat_obsidian", "末世魔黑曜石" },
+};
+
 /// A single resource-node spawn point loaded from a map file.
 struct Node {
     std::string id;
