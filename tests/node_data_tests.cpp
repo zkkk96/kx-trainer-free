@@ -32,6 +32,7 @@ const std::map<std::uint32_t, std::size_t> kExpectedCounts = {
     { 51, 1 }, { 53, 2 }, { 54, 2 }, { 62, 2 }, { 65, 2 }, { 73, 1 },
     { 1045, 8 }, { 1052, 16 }, { 1165, 5 }, { 1178, 1 }, { 1195, 10 },
     { 1210, 3 }, { 1211, 2 }, { 1226, 3 }, { 1228, 1 }, { 1248, 2 }, { 1301, 11 },
+    { 1343, 112 },
     { 1510, 12 }, { 1517, 8 }, { 1526, 9 }, { 1550, 146 }, { 1575, 54 },
     { 1593, 26 }, { 1595, 23 }, { 1622, 30 }, { 1633, 29 },
 };
@@ -42,6 +43,8 @@ const std::set<std::string> kKnownTypes = {
     "honeyflower", "lowland_pine_sapling", "titan_heatstone", "mursaat_obsidian",
     "greater_arcane_chest", "magic_mirror",
     "hidden_chest_large", "hidden_chest_medium", "hidden_chest",
+    "essence_chest_resilience", "essence_chest_valor", "essence_chest_vigilance",
+    "eternal_ice",
 };
 
 /// Verifies every shipped map file loads with the expected size and valid fields.
@@ -71,6 +74,8 @@ void testTemplates(const Path& root) {
             check(map.mapName == u8"星光林地", "Missing Chinese map name");
         if (mapId == 1633)
             check(map.mapName == u8"魔泉空洞", "Missing Chinese map name");
+        if (mapId == 1343)
+            check(map.mapName == u8"波卓拉边境", "Missing Chinese map name");
         if (chestMap)
             check(nodeTypeLabel("greater_arcane_chest") == u8"大型秘法宝箱",
                   "Missing Chinese chest label");
@@ -91,7 +96,7 @@ void testTemplates(const Path& root) {
         }
         total += map.nodes.size();
     }
-    check(total == 435, "Unexpected total number of shipped nodes");
+    check(total == 547, "Unexpected total number of shipped nodes");
 }
 
 /// Verifies the map catalog reports every expected map with consistent type counts.
@@ -128,7 +133,7 @@ void testCatalog(const Path& root) {
               "Catalog type counts do not add up on map " + std::to_string(summary.mapId));
         total += summary.nodeCount;
     }
-    check(total == 435, "Unexpected total number of nodes in the catalog");
+    check(total == 547, "Unexpected total number of nodes in the catalog");
 
     check(std::is_sorted(catalog.begin(), catalog.end(),
                          [](const NodeMapSummary& left, const NodeMapSummary& right) {

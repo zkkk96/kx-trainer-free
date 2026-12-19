@@ -49,6 +49,21 @@ VOE_LABELS = {
 }
 VOE_MERGE_RADIUS = 5 * SCALE
 
+# Bjora Marches essence chests and Eternal Ice nodes from the Tekkit pack.
+BJORA_MAP = 1343
+BJORA_CHEST_TYPES = {
+    "resilience": ("essence_chest_resilience", "坚韧宝箱"),
+    "valor": ("essence_chest_valor", "勇气宝箱"),
+    "vigilance": ("essence_chest_vigilance", "警惕宝箱"),
+}
+ETERNAL_ICE_TYPE = "eternal_ice"
+BJORA_LABELS = {
+    "essence_chest_resilience": "坚韧宝箱",
+    "essence_chest_valor": "勇气宝箱",
+    "essence_chest_vigilance": "警惕宝箱",
+    ETERNAL_ICE_TYPE: "永恒之冰节点",
+}
+
 # Marker category name -> (type key, display name).
 NODE_CATEGORIES = {
     # Tekkit: flax and rich ore.
@@ -87,6 +102,10 @@ TYPE_ORDER = {
     "hidden_chest_large": 21,
     "hidden_chest_medium": 22,
     "hidden_chest": 23,
+    "essence_chest_resilience": 30,
+    "essence_chest_valor": 31,
+    "essence_chest_vigilance": 32,
+    "eternal_ice": 33,
 }
 
 # Names returned by https://api.guildwars2.com/v2/maps/<id>.
@@ -122,6 +141,7 @@ MAP_NAMES = {
     1228: "Elon Riverlands",
     1248: "Domain of Vabbi",
     1301: "Jahai Bluffs",
+    1343: "Bjora Marches",
     1510: "Skywatch Archipelago",
     1517: "Amnytas",
     1526: "Inner Nayos",
@@ -138,6 +158,7 @@ TEKKIT_FILES = (
     "tw_exp01_hot01_verdantbrink.xml",
     "tw_lws04e04_jahaibluffs.xml",
     "tw_exp06_voe.xml",
+    "tw_lws05e0102_bjoramarches.xml",
 )
 ASSUMINE_FILES = (
     "Assumine_caijifamu.xml",
@@ -217,6 +238,24 @@ def voe_info(map_id: int, poi_type: str) -> tuple[str, str] | None:
     return None
 
 
+def bjora_info(map_id: int, poi_type: str) -> tuple[str, str] | None:
+    """Returns the Bjora Marches essence-chest or Eternal Ice type, or None.
+
+    Tekkit groups the resilience, valor and vigilance chests under
+    ``essencelooter`` and the harvestable ice under ``eternalicenodes``.
+    """
+    if map_id != BJORA_MAP:
+        return None
+    if "essencelooter_" in poi_type:
+        for key, info in BJORA_CHEST_TYPES.items():
+            if f"essencelooter_{key}" in poi_type:
+                return info
+        return None
+    if "eternalicenodes_eternalicenode" in poi_type:
+        return (ETERNAL_ICE_TYPE, BJORA_LABELS[ETERNAL_ICE_TYPE])
+    return None
+
+
 def merge_nearby(nodes: list[dict]) -> list[dict]:
     """Merges same-type markers within five metres across packs.
 
@@ -284,6 +323,8 @@ def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, 
                 if info is None:
                     info = voe_info(map_id, poi_type)
                 if info is None:
+                    info = bjora_info(map_id, poi_type)
+                if info is None:
                     continue
 
                 x = finite_float(poi.get("xpos"))
@@ -322,16 +363,21 @@ def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, 
             unique.append(node)
         if map_id in CHEST_MAPS:
             unique = merge_chests(unique)
-        if map_id in VOE_MAPS:
+        if map_id in VOE_MAPS or map_id == BJORA_MAP:
             unique = merge_nearby(unique)
         unique.sort(key=lambda item: (TYPE_ORDER.get(item["type"], 99), item["sourceType"] == ELYSSA_CHEST,
                                      item["sourceOrder"], item["id"]))
+        bjora_counts: dict[str, int] = {}
         for order, node in enumerate(unique, start=1):
             node["order"] = order
             if node["type"] == CHEST_TYPE:
                 node["name"] = f"大型秘法宝箱 {order:02d}" + ("" if "alsoMarkedBy" in node else " *")
             elif node["type"] in VOE_LABELS:
                 node["name"] = f"{VOE_LABELS[node['type']]} {order:02d}"
+            elif node["type"] in BJORA_LABELS:
+                count = bjora_counts.get(node["type"], 0) + 1
+                bjora_counts[node["type"]] = count
+                node["name"] = f"{BJORA_LABELS[node['type']]} {count:02d}"
             if not node["id"]:
                 node["id"] = f"{map_id}-{node['type']}-{order}"
         result[map_id] = unique
@@ -394,6 +440,14 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
             "packs are merged by type. Mirrors and chests appear only after solving\n"
             "the in-game mirror minigame, and chests may fail to spawn.\n\n"
         )
+    bjora_notes = ""
+    if BJORA_MAP in nodes_by_map:
+        bjora_notes = (
+            "Bjora Marches resilience, valor and vigilance essence chests and\n"
+            "Eternal Ice nodes are from the Tekkit pack. Essence chests require the\n"
+            "matching essence to open; the ice nodes are harvestable. Markers within\n"
+            "5 metres are merged by type.\n\n"
+        )
     readme = out_root / "README.txt"
     readme.write_text(
         "KX Trainer resource node data\n"
@@ -403,11 +457,13 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
         + "\nFiles:\n"
         + "".join(f"- {entry}\n" for entry in files)
         + "\nCategories: flax and rich ore from the Tekkit pack; Janthir Wilds\n"
-          "gathering routes from the Assumine pack; SotO Greater Arcane Chests\n"
-          "and VoE magic mirrors and obscured chests from Tekkit, Lady Elyssa and\n"
-          "the Assumine route pack.\n\n"
+          "gathering routes from the Assumine pack; SotO Greater Arcane Chests,\n"
+          "VoE magic mirrors and obscured chests, and Bjora Marches essence chests\n"
+          "and Eternal Ice nodes from Tekkit, Lady Elyssa and the Assumine route\n"
+          "pack.\n\n"
         + chest_notes
         + voe_notes
+        + bjora_notes
         + "Coordinates: TacO/Mumble metres (Y up). Each axis is multiplied by 1.23 to\n"
           "match KX Trainer native units. No axis swap is performed.\n\n"
           "Caveats: these are candidate spawn points, not live node detection. Nodes may\n"

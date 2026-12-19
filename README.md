@@ -58,7 +58,7 @@ KX Trainer Free is a C++ project for Windows. It injects into Guild Wars 2 as a 
 
 ### Resource Nodes (optional data)
 
-The **资源点 / 宝箱 / 魔镜** window teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian), and Visions of Eternity magic mirrors and obscured chests.
+The **资源点 / 宝箱 / 魔镜** window teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian), Visions of Eternity magic mirrors and obscured chests, and Bjora Marches essence chests and Eternal Ice nodes.
 
 The window also lists every map that has node data, including its map ID, node count and type breakdown. Selecting another map shows its points as a read-only preview; teleport buttons are enabled only for the map your character is currently in, because the game only accepts coordinates for the active map. Use **回到当前地图** to return to the live map.
 
@@ -84,6 +84,19 @@ The same window lists the four Castora maps of **永恒愿景** (Visions of Eter
 | 魔泉空洞 (Leyspring Hollows) | 1633 | 6 | - | - | 23 |
 
 Mirrors and chests only appear after completing the in-game mirror minigame, and a chest may fail to spawn until the mirror is solved again. The points are candidate spawn locations, not live detection. Chest sizes in 魔泉空洞 are not recorded by the available marker packs, so those points are grouped as **隐秘宝箱（未分级）**.
+
+### 波卓拉边境：精华宝箱与永恒之冰
+
+The same window lists **波卓拉边境** (Bjora Marches, map 1343). The **类型** filter separates the three essence chests and the harvestable Eternal Ice nodes.
+
+| Type | Points |
+| --- | ---: |
+| 坚韧宝箱 (Resilience) | 12 |
+| 勇气宝箱 (Valor) | 12 |
+| 警惕宝箱 (Vigilance) | 12 |
+| 永恒之冰节点 (Eternal Ice) | 76 |
+
+Essence chests require the matching essence to open. The data comes from Tekkit's marker pack; positions are candidate spawn points and have not been verified in game. The pack's additional E2 markers are merged with the named locations.
 
 The files under `data/nodes` were generated from Tekkit's, Lady Elyssa's and Assumine's TacO marker packs. See `data/nodes/README.txt` for attribution and caveats. A node may be absent, on a respawn timer, or already harvested by the current character. Landing positions have not been verified in game. **落点抬高 1 单位** adds one unit of height if a destination is inside terrain.
 

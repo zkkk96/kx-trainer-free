@@ -16,11 +16,13 @@ Files:
 - tw_exp04_soto.xml
 - tw_exp06_voe.xml
 - tw_lws04e04_jahaibluffs.xml
+- tw_lws05e0102_bjoramarches.xml
 
 Categories: flax and rich ore from the Tekkit pack; Janthir Wilds
-gathering routes from the Assumine pack; SotO Greater Arcane Chests
-and VoE magic mirrors and obscured chests from Tekkit, Lady Elyssa and
-the Assumine route pack.
+gathering routes from the Assumine pack; SotO Greater Arcane Chests,
+VoE magic mirrors and obscured chests, and Bjora Marches essence chests
+and Eternal Ice nodes from Tekkit, Lady Elyssa and the Assumine route
+pack.
 
 Greater Arcane Chests in Skywatch Archipelago, Amnytas and Inner Nayos
 are from Tekkit and Lady Elyssa. Markers within 5 metres across packs
@@ -34,6 +36,11 @@ classes used by Lady Elyssa; Leyspring Hollows chests are unclassified
 because no source labels their size. Markers within 5 metres across
 packs are merged by type. Mirrors and chests appear only after solving
 the in-game mirror minigame, and chests may fail to spawn.
+
+Bjora Marches resilience, valor and vigilance essence chests and
+Eternal Ice nodes are from the Tekkit pack. Essence chests require the
+matching essence to open; the ice nodes are harvestable. Markers within
+5 metres are merged by type.
 
 Coordinates: TacO/Mumble metres (Y up). Each axis is multiplied by 1.23 to
 match KX Trainer native units. No axis swap is performed.

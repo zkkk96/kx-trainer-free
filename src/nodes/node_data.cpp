@@ -119,6 +119,7 @@ std::string displayMapName(const std::string& name) {
         { "Shipwreck Strand", "船难海岸" },
         { "Eternity's Garden", "永恒花园" },
         { "Leyspring Hollows", "魔泉空洞" },
+        { "Bjora Marches", "波卓拉边境" },
     };
     const auto it = names.find(name);
     return it == names.end() ? name : it->second;

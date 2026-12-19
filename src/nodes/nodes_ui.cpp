@@ -308,6 +308,12 @@ void NodesUi::renderMap(Hack& hack, const NodeMap& map, bool allowTeleport) {
         })) {
         ImGui::TextWrapped("本地图的隐秘宝箱未按大小分类，因为现有标记包没有记录尺寸。");
     }
+    if (std::any_of(map.nodes.begin(), map.nodes.end(), [](const Node& node) {
+            return node.type == "essence_chest_resilience" || node.type == "essence_chest_valor" ||
+                   node.type == "essence_chest_vigilance" || node.type == "eternal_ice";
+        })) {
+        ImGui::TextWrapped("坚韧/勇气/警惕宝箱需要对应精华才能开启；永恒之冰节点为可采集点。");
+    }
     Config::Position position;
     const bool positionAvailable = allowTeleport && m_live && hack.tryReadCurrentPosition(position);
     if (allowTeleport && !positionAvailable)
