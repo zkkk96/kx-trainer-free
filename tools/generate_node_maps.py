@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate KX Trainer resource-node map files from a local TacO marker pack.
 
-Exports gathering nodes, Greater Arcane Chests in the three SotO zones, and
-Visions of Eternity magic mirrors plus medium/large obscured chests.
-Coordinates in TacO/Mumble are metres with
+Exports gathering nodes, Greater Arcane Chests in the three SotO zones,
+Visions of Eternity magic mirrors plus medium/large obscured chests, Bjora
+Marches essence chests, Eternal Ice and Norn chests, and Pact Supply Network
+agents. Coordinates in TacO/Mumble are metres with
 Y up; KX Trainer native coordinates are those values multiplied by 1.23 with
 no axis swap (the same conversion used by the Lamplighter data).
 
@@ -64,6 +65,27 @@ BJORA_LABELS = {
     ETERNAL_ICE_TYPE: "永恒之冰节点",
 }
 
+# Bjora Marches Norn chests from the Tekkit treasure-hunter category. The
+# eleven named chests have fixed positions; the E2 entry contributes 52
+# candidate spawn points for the eastern Norn chest.
+NORN_CHEST_TYPE = "norn_chest"
+NORN_LABELS = {NORN_CHEST_TYPE: "诺恩宝箱"}
+
+# Pact Supply Network agents from the Tekkit pack. The pack also contains route
+# start signs and "next agent" teleport markers; only the actual vendor POIs are
+# exported so the map files do not fill up with navigation aids.
+PACT_AGENT_TYPE = "pact_supply_agent"
+PACT_LABELS = {PACT_AGENT_TYPE: "契约团探员"}
+PACT_WEEKDAYS = {
+    "monday": "周一",
+    "tuesday": "周二",
+    "wednesday": "周三",
+    "thursday": "周四",
+    "friday": "周五",
+    "saturday": "周六",
+    "sunday": "周日",
+}
+
 # Marker category name -> (type key, display name).
 NODE_CATEGORIES = {
     # Tekkit: flax and rich ore.
@@ -106,11 +128,15 @@ TYPE_ORDER = {
     "essence_chest_valor": 31,
     "essence_chest_vigilance": 32,
     "eternal_ice": 33,
+    "pact_supply_agent": 40,
+    "norn_chest": 41,
 }
 
 # Names returned by https://api.guildwars2.com/v2/maps/<id>.
 MAP_NAMES = {
+    15: "Queensdale",
     17: "Harathi Hinterlands",
+    19: "Plains of Ashford",
     20: "Blazeridge Steppes",
     21: "Fields of Ruin",
     22: "Fireheart Rise",
@@ -119,10 +145,13 @@ MAP_NAMES = {
     25: "Iron Marches",
     26: "Dredgehaunt Cliffs",
     27: "Lornar's Pass",
+    28: "Wayfarer Foothills",
     29: "Timberline Falls",
     30: "Frostgorge Sound",
     31: "Snowden Drifts",
     32: "Diessa Plateau",
+    34: "Caledon Forest",
+    35: "Metrica Province",
     39: "Mount Maelstrom",
     51: "Straits of Devastation",
     53: "Sparkfly Fen",
@@ -130,6 +159,9 @@ MAP_NAMES = {
     62: "Cursed Shore",
     65: "Malchor's Leap",
     73: "Bloodtide Coast",
+    873: "Southsun Cove",
+    988: "Dry Top",
+    1015: "The Silverwastes",
     1045: "Tangled Depths",
     1052: "Verdant Brink",
     1165: "Bloodstone Fen",
@@ -155,6 +187,7 @@ MAP_NAMES = {
 
 TEKKIT_FILES = (
     "tw_core_gatheringnodes.xml",
+    "tw_core_pact_supply_network.xml",
     "tw_exp01_hot01_verdantbrink.xml",
     "tw_lws04e04_jahaibluffs.xml",
     "tw_exp06_voe.xml",
@@ -256,6 +289,38 @@ def bjora_info(map_id: int, poi_type: str) -> tuple[str, str] | None:
     return None
 
 
+def norn_info(map_id: int, poi_type: str) -> tuple[str, str] | None:
+    """Returns the Bjora Marches Norn-chest type, or None.
+
+    Tekkit groups the eleven named chests and 52 eastern candidate markers
+    under ``bjoramarchestreasurehunter_chest*``.
+    """
+    if map_id != BJORA_MAP:
+        return None
+    if "bjoramarchestreasurehunter_chest" in poi_type:
+        return (NORN_CHEST_TYPE, NORN_LABELS[NORN_CHEST_TYPE])
+    return None
+
+
+def pact_info(_map_id: int, poi_type: str) -> tuple[str, str] | None:
+    """Returns the Pact Supply Network agent type, or None.
+
+    Only the vendor POIs are exported. The pack's route start signs and
+    ``sign_teleport*`` navigation markers are deliberately ignored.
+    """
+    if poi_type.endswith("pactsupplyagents"):
+        return (PACT_AGENT_TYPE, PACT_LABELS[PACT_AGENT_TYPE])
+    return None
+
+
+def pact_weekday(poi_type: str) -> str:
+    """Returns the Chinese weekday encoded in a Pact agent category path."""
+    for key, label in PACT_WEEKDAYS.items():
+        if f"_{key}_" in poi_type:
+            return label
+    return ""
+
+
 def merge_nearby(nodes: list[dict]) -> list[dict]:
     """Merges same-type markers within five metres across packs.
 
@@ -325,6 +390,10 @@ def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, 
                 if info is None:
                     info = bjora_info(map_id, poi_type)
                 if info is None:
+                    info = norn_info(map_id, poi_type)
+                if info is None:
+                    info = pact_info(map_id, poi_type)
+                if info is None:
                     continue
 
                 x = finite_float(poi.get("xpos"))
@@ -363,11 +432,19 @@ def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, 
             unique.append(node)
         if map_id in CHEST_MAPS:
             unique = merge_chests(unique)
-        if map_id in VOE_MAPS or map_id == BJORA_MAP:
+        if map_id in VOE_MAPS or map_id == BJORA_MAP or any(
+                node["type"] == PACT_AGENT_TYPE for node in unique
+            ):
             unique = merge_nearby(unique)
         unique.sort(key=lambda item: (TYPE_ORDER.get(item["type"], 99), item["sourceType"] == ELYSSA_CHEST,
                                      item["sourceOrder"], item["id"]))
         bjora_counts: dict[str, int] = {}
+        norn_totals: dict[str, int] = {}
+        norn_counts: dict[str, int] = {}
+        pact_counts: dict[tuple[str, str], int] = {}
+        for node in unique:
+            if node["type"] == NORN_CHEST_TYPE:
+                norn_totals[node["sourceType"]] = norn_totals.get(node["sourceType"], 0) + 1
         for order, node in enumerate(unique, start=1):
             node["order"] = order
             if node["type"] == CHEST_TYPE:
@@ -378,6 +455,21 @@ def collect_nodes(packs: list[tuple[Path, tuple[str, ...]]]) -> tuple[dict[int, 
                 count = bjora_counts.get(node["type"], 0) + 1
                 bjora_counts[node["type"]] = count
                 node["name"] = f"{BJORA_LABELS[node['type']]} {count:02d}"
+            elif node["type"] == NORN_CHEST_TYPE:
+                base_name = node["name"] or NORN_LABELS[NORN_CHEST_TYPE]
+                if norn_totals.get(node["sourceType"], 1) > 1:
+                    count = norn_counts.get(node["sourceType"], 0) + 1
+                    norn_counts[node["sourceType"]] = count
+                    node["name"] = f"{base_name} {count:02d}"
+                else:
+                    node["name"] = base_name
+            elif node["type"] == PACT_AGENT_TYPE:
+                weekday = pact_weekday(node["sourceType"])
+                key = (node["type"], weekday)
+                count = pact_counts.get(key, 0) + 1
+                pact_counts[key] = count
+                prefix = f"{PACT_LABELS[node['type']]}（{weekday}）" if weekday else PACT_LABELS[node["type"]]
+                node["name"] = f"{prefix}{count:02d}"
             if not node["id"]:
                 node["id"] = f"{map_id}-{node['type']}-{order}"
         result[map_id] = unique
@@ -448,6 +540,21 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
             "matching essence to open; the ice nodes are harvestable. Markers within\n"
             "5 metres are merged by type.\n\n"
         )
+    norn_notes = ""
+    if any(node["type"] == NORN_CHEST_TYPE for node in nodes_by_map.get(BJORA_MAP, [])):
+        norn_notes = (
+            "Bjora Marches Norn chests are from Tekkit's treasure-hunter category.\n"
+            "Eleven named chests are fixed locations; the E2 entry has 52 candidate\n"
+            "markers, one pair within 5 metres is merged, leaving 51 spawn points\n"
+            "for the eastern Norn chest. A candidate may be empty.\n\n"
+        )
+    pact_notes = ""
+    if any(node["type"] == PACT_AGENT_TYPE for nodes in nodes_by_map.values() for node in nodes):
+        pact_notes = (
+            "Pact Supply Network agents are from the Tekkit pack. Each agent is\n"
+            "available only on its weekday. The pack's route start signs and\n"
+            "navigation markers are not exported as separate points.\n\n"
+        )
     readme = out_root / "README.txt"
     readme.write_text(
         "KX Trainer resource node data\n"
@@ -458,12 +565,14 @@ def write_map_files(nodes_by_map: dict[int, list[dict]], sources_by_map: dict[in
         + "".join(f"- {entry}\n" for entry in files)
         + "\nCategories: flax and rich ore from the Tekkit pack; Janthir Wilds\n"
           "gathering routes from the Assumine pack; SotO Greater Arcane Chests,\n"
-          "VoE magic mirrors and obscured chests, and Bjora Marches essence chests\n"
-          "and Eternal Ice nodes from Tekkit, Lady Elyssa and the Assumine route\n"
-          "pack.\n\n"
+          "VoE magic mirrors and obscured chests, Bjora Marches essence chests,\n"
+          "Eternal Ice and Norn chests, and Pact Supply Network agents from\n"
+          "Tekkit, Lady Elyssa and the Assumine route pack.\n\n"
         + chest_notes
         + voe_notes
         + bjora_notes
+        + norn_notes
+        + pact_notes
         + "Coordinates: TacO/Mumble metres (Y up). Each axis is multiplied by 1.23 to\n"
           "match KX Trainer native units. No axis swap is performed.\n\n"
           "Caveats: these are candidate spawn points, not live node detection. Nodes may\n"

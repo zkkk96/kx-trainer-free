@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "mapId": 1015,
+  "mapName": "The Silverwastes",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_pact_supply_network.xml"
+    ],
+    "categories": [
+      "tw_pactsupplynetwork_saturday_pactsupplyagents",
+      "tw_pactsupplynetwork_thursday_pactsupplyagents",
+      "tw_pactsupplynetwork_tuesday_pactsupplyagents"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "760JN+uULUG3ouGIkhTtzg==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周二）01",
+      "x": 613.55598,
+      "y": 510.48567,
+      "z": -405.00087,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_tuesday.tw_pactsupplynetwork_tuesday_pactsupplyagents",
+      "sourceOrder": 13,
+      "order": 1
+    },
+    {
+      "id": "MQaujxHn1Uuo7zarM1vhKA==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周四）01",
+      "x": -386.03796,
+      "y": 529.73394,
+      "z": 115.09258,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_thursday.tw_pactsupplynetwork_thursday_pactsupplyagents",
+      "sourceOrder": 37,
+      "order": 2
+    },
+    {
+      "id": "utObdTVckUSlZIX849RTwQ==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周六）01",
+      "x": 620.10204,
+      "y": 510.6591,
+      "z": -177.12369,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_saturday.tw_pactsupplynetwork_saturday_pactsupplyagents",
+      "sourceOrder": 72,
+      "order": 3
+    }
+  ]
+}

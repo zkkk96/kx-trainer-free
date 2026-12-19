@@ -18,10 +18,12 @@
       "星岬岛路线包_Tekkit_20260930.zip"
     ],
     "files": [
-      "tw_core_gatheringnodes.xml"
+      "tw_core_gatheringnodes.xml",
+      "tw_core_pact_supply_network.xml"
     ],
     "categories": [
-      "tw_gatheringnodes_iron_node"
+      "tw_gatheringnodes_iron_node",
+      "tw_pactsupplynetwork_tuesday_pactsupplyagents"
     ],
     "note": "Candidate spawn points, not live node detection. Verify landing points in game."
   },
@@ -36,6 +38,17 @@
       "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_iron.tw_gatheringnodes_iron_node",
       "sourceOrder": 321,
       "order": 1
+    },
+    {
+      "id": "gxBA4l0lMUyyRchuN1ZrIw==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周二）01",
+      "x": -412.12257,
+      "y": 82.06216,
+      "z": 940.11975,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_tuesday.tw_pactsupplynetwork_tuesday_pactsupplyagents",
+      "sourceOrder": 17,
+      "order": 2
     }
   ]
 }

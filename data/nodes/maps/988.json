@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "mapId": 988,
+  "mapName": "Dry Top",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_pact_supply_network.xml"
+    ],
+    "categories": [
+      "tw_pactsupplynetwork_friday_pactsupplyagents",
+      "tw_pactsupplynetwork_monday_pactsupplyagents",
+      "tw_pactsupplynetwork_sunday_pactsupplyagents",
+      "tw_pactsupplynetwork_wednesday_pactsupplyagents"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "ZVzxCwGHgU+Zsj6rvqR6hg==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周一）01",
+      "x": 130.66167,
+      "y": 51.1097,
+      "z": -266.787,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_monday.tw_pactsupplynetwork_monday_pactsupplyagents",
+      "sourceOrder": 1,
+      "order": 1
+    },
+    {
+      "id": "2GaKXrPkGkWyor0P33axQg==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周三）01",
+      "x": 360.92505,
+      "y": 17.02763,
+      "z": -255.71208,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_wednesday.tw_pactsupplynetwork_wednesday_pactsupplyagents",
+      "sourceOrder": 25,
+      "order": 2
+    },
+    {
+      "id": "YE8XepqJj06yMSdOIgPVGQ==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周五）01",
+      "x": -717.70992,
+      "y": 96.79362,
+      "z": -429.95511,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_friday.tw_pactsupplynetwork_friday_pactsupplyagents",
+      "sourceOrder": 49,
+      "order": 3
+    },
+    {
+      "id": "H589LrJnCE6r11euQl513w==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周日）01",
+      "x": -651.21243,
+      "y": 12.42657,
+      "z": -21.94664,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_sunday.tw_pactsupplynetwork_sunday_pactsupplyagents",
+      "sourceOrder": 73,
+      "order": 4
+    }
+  ]
+}

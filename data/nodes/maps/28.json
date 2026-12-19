@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mapId": 28,
+  "mapName": "Wayfarer Foothills",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_pact_supply_network.xml"
+    ],
+    "categories": [
+      "tw_pactsupplynetwork_friday_pactsupplyagents"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "KtvyeQHld0S7UUc25lgGFg==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周五）01",
+      "x": 262.84362,
+      "y": 114.20353,
+      "z": 1187.56623,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_friday.tw_pactsupplynetwork_friday_pactsupplyagents",
+      "sourceOrder": 53,
+      "order": 1
+    }
+  ]
+}

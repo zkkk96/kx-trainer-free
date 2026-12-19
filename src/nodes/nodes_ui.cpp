@@ -314,6 +314,16 @@ void NodesUi::renderMap(Hack& hack, const NodeMap& map, bool allowTeleport) {
         })) {
         ImGui::TextWrapped("坚韧/勇气/警惕宝箱需要对应精华才能开启；永恒之冰节点为可采集点。");
     }
+    if (std::any_of(map.nodes.begin(), map.nodes.end(), [](const Node& node) {
+            return node.type == "pact_supply_agent";
+        })) {
+        ImGui::TextWrapped("契约团探员为补给商人，按星期轮换；只有对应星期会出现。");
+    }
+    if (std::any_of(map.nodes.begin(), map.nodes.end(), [](const Node& node) {
+            return node.type == "norn_chest";
+        })) {
+        ImGui::TextWrapped("诺恩宝箱 E2 为候选刷新点，不一定每次都有宝箱；其余为固定位置。");
+    }
     Config::Position position;
     const bool positionAvailable = allowTeleport && m_live && hack.tryReadCurrentPosition(position);
     if (allowTeleport && !positionAvailable)

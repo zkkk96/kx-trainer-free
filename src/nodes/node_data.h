@@ -25,6 +25,8 @@ inline constexpr NodeType kNodeTypes[] = {
     { "essence_chest_valor", "勇气宝箱" },
     { "essence_chest_vigilance", "警惕宝箱" },
     { "eternal_ice", "永恒之冰节点" },
+    { "pact_supply_agent", "契约团探员" },
+    { "norn_chest", "诺恩宝箱" },
     { "flax", "亚麻" },
     { "rich_iron", "富铁矿" },
     { "rich_platinum", "富白金矿" },

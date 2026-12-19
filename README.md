@@ -58,7 +58,7 @@ KX Trainer Free is a C++ project for Windows. It injects into Guild Wars 2 as a 
 
 ### Resource Nodes (optional data)
 
-The **资源点 / 宝箱 / 魔镜** window teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian), Visions of Eternity magic mirrors and obscured chests, and Bjora Marches essence chests and Eternal Ice nodes.
+The **资源点 / 宝箱 / 魔镜** window teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian), Visions of Eternity magic mirrors and obscured chests, Bjora Marches essence chests, Eternal Ice and Norn chests, and Pact Supply Network agents.
 
 The window also lists every map that has node data, including its map ID, node count and type breakdown. Selecting another map shows its points as a read-only preview; teleport buttons are enabled only for the map your character is currently in, because the game only accepts coordinates for the active map. Use **回到当前地图** to return to the live map.
 
@@ -97,6 +97,23 @@ The same window lists **波卓拉边境** (Bjora Marches, map 1343). The **类�
 | 永恒之冰节点 (Eternal Ice) | 76 |
 
 Essence chests require the matching essence to open. The data comes from Tekkit's marker pack; positions are candidate spawn points and have not been verified in game. The pack's additional E2 markers are merged with the named locations.
+
+### 波卓拉边境：诺恩宝箱
+
+The same map also contains Tekkit's **诺恩宝箱** (Norn chests) category. The **类型** filter shows them as **诺恩宝箱**.
+
+| Type | Points |
+| --- | ---: |
+| 固定诺恩宝箱 | 11 |
+| 诺恩宝箱 E2 候选点 | 51 |
+
+The eleven named chests (艾斯吉遗产, 南部山脉, 冰霜通道, 斯瓦尼亚之子营地) are fixed locations. The E2 entry contains 52 candidate spawn points for the eastern Norn chest; one pair within five metres was merged, leaving 51. An E2 candidate may be empty. Positions have not been verified in game.
+
+### 契约团补给网络
+
+The **契约团探员** (Pact Supply Network agents) type covers 42 vendor positions on 28 maps. Each agent is available only on its weekday; the weekday is included in the point name, for example **契约团探员（周一）01**.
+
+Tekkit's pack also contains route start signs and "next agent" navigation markers. Those are not exported as separate points, because they are route aids rather than vendors. The map files therefore contain 42 agent positions, not the pack's 119 raw Pact markers. Agents sell the daily Pact supplies; they are not gathering nodes.
 
 The files under `data/nodes` were generated from Tekkit's, Lady Elyssa's and Assumine's TacO marker packs. See `data/nodes/README.txt` for attribution and caveats. A node may be absent, on a respawn timer, or already harvested by the current character. Landing positions have not been verified in game. **落点抬高 1 单位** adds one unit of height if a destination is inside terrain.
 

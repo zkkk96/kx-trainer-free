@@ -25,14 +25,16 @@ void check(bool condition, std::string_view message) {
         throw std::runtime_error(std::string(message));
 }
 
-/// Node counts shipped for the bundled gathering, chest and mirror maps.
+/// Node counts shipped for the bundled gathering, chest, mirror and vendor maps.
 const std::map<std::uint32_t, std::size_t> kExpectedCounts = {
-    { 17, 1 }, { 20, 1 }, { 21, 2 }, { 22, 3 }, { 23, 3 }, { 24, 2 }, { 25, 2 },
-    { 26, 1 }, { 27, 2 }, { 29, 1 }, { 30, 2 }, { 31, 2 }, { 32, 2 }, { 39, 2 },
-    { 51, 1 }, { 53, 2 }, { 54, 2 }, { 62, 2 }, { 65, 2 }, { 73, 1 },
+    { 15, 1 }, { 17, 2 }, { 19, 1 }, { 20, 2 }, { 21, 3 }, { 22, 5 },
+    { 23, 4 }, { 24, 3 }, { 25, 3 }, { 26, 2 }, { 27, 3 }, { 28, 1 },
+    { 29, 2 }, { 30, 4 }, { 31, 3 }, { 32, 3 }, { 34, 2 }, { 35, 1 },
+    { 39, 4 }, { 51, 4 }, { 53, 3 }, { 54, 3 }, { 62, 4 }, { 65, 4 },
+    { 73, 3 }, { 873, 1 }, { 988, 4 }, { 1015, 3 },
     { 1045, 8 }, { 1052, 16 }, { 1165, 5 }, { 1178, 1 }, { 1195, 10 },
     { 1210, 3 }, { 1211, 2 }, { 1226, 3 }, { 1228, 1 }, { 1248, 2 }, { 1301, 11 },
-    { 1343, 112 },
+    { 1343, 174 },
     { 1510, 12 }, { 1517, 8 }, { 1526, 9 }, { 1550, 146 }, { 1575, 54 },
     { 1593, 26 }, { 1595, 23 }, { 1622, 30 }, { 1633, 29 },
 };
@@ -44,7 +46,7 @@ const std::set<std::string> kKnownTypes = {
     "greater_arcane_chest", "magic_mirror",
     "hidden_chest_large", "hidden_chest_medium", "hidden_chest",
     "essence_chest_resilience", "essence_chest_valor", "essence_chest_vigilance",
-    "eternal_ice",
+    "eternal_ice", "pact_supply_agent", "norn_chest",
 };
 
 /// Verifies every shipped map file loads with the expected size and valid fields.
@@ -76,6 +78,22 @@ void testTemplates(const Path& root) {
             check(map.mapName == u8"魔泉空洞", "Missing Chinese map name");
         if (mapId == 1343)
             check(map.mapName == u8"波卓拉边境", "Missing Chinese map name");
+        if (mapId == 15)
+            check(map.mapName == u8"女王谷", "Missing Chinese map name");
+        if (mapId == 19)
+            check(map.mapName == u8"阿什福德平原", "Missing Chinese map name");
+        if (mapId == 28)
+            check(map.mapName == u8"旅者丘陵", "Missing Chinese map name");
+        if (mapId == 34)
+            check(map.mapName == u8"卡勒顿之森", "Missing Chinese map name");
+        if (mapId == 35)
+            check(map.mapName == u8"度量领域", "Missing Chinese map name");
+        if (mapId == 873)
+            check(map.mapName == u8"南阳海湾", "Missing Chinese map name");
+        if (mapId == 988)
+            check(map.mapName == u8"干涸高地", "Missing Chinese map name");
+        if (mapId == 1015)
+            check(map.mapName == u8"白银荒地", "Missing Chinese map name");
         if (chestMap)
             check(nodeTypeLabel("greater_arcane_chest") == u8"大型秘法宝箱",
                   "Missing Chinese chest label");
@@ -96,7 +114,7 @@ void testTemplates(const Path& root) {
         }
         total += map.nodes.size();
     }
-    check(total == 547, "Unexpected total number of shipped nodes");
+    check(total == 651, "Unexpected total number of shipped nodes");
 }
 
 /// Verifies the map catalog reports every expected map with consistent type counts.
@@ -133,7 +151,7 @@ void testCatalog(const Path& root) {
               "Catalog type counts do not add up on map " + std::to_string(summary.mapId));
         total += summary.nodeCount;
     }
-    check(total == 547, "Unexpected total number of nodes in the catalog");
+    check(total == 651, "Unexpected total number of nodes in the catalog");
 
     check(std::is_sorted(catalog.begin(), catalog.end(),
                          [](const NodeMapSummary& left, const NodeMapSummary& right) {

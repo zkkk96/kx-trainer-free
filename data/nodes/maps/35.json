@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mapId": 35,
+  "mapName": "Metrica Province",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_pact_supply_network.xml"
+    ],
+    "categories": [
+      "tw_pactsupplynetwork_tuesday_pactsupplyagents"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "SvtplaRXpE+QlQXxGpyziw==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周二）01",
+      "x": 402.65649,
+      "y": 15.60452,
+      "z": -80.55085,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_tuesday.tw_pactsupplynetwork_tuesday_pactsupplyagents",
+      "sourceOrder": 14,
+      "order": 1
+    }
+  ]
+}

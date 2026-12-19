@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mapId": 19,
+  "mapName": "Plains of Ashford",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_pact_supply_network.xml"
+    ],
+    "categories": [
+      "tw_pactsupplynetwork_tuesday_pactsupplyagents"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "dfK+3dlqoEeWshj1e4R9OA==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周二）01",
+      "x": -299.25531,
+      "y": 42.51065,
+      "z": 105.26869,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_tuesday.tw_pactsupplynetwork_tuesday_pactsupplyagents",
+      "sourceOrder": 18,
+      "order": 1
+    }
+  ]
+}

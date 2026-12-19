@@ -79,6 +79,14 @@ bool readCoordinate(const Json& object, const char* key, float& value) {
 // Translate bundled map names without replacing custom map labels.
 std::string displayMapName(const std::string& name) {
     static const std::map<std::string, const char*> names = {
+        { "Queensdale", "女王谷" },
+        { "Plains of Ashford", "阿什福德平原" },
+        { "Wayfarer Foothills", "旅者丘陵" },
+        { "Caledon Forest", "卡勒顿之森" },
+        { "Metrica Province", "度量领域" },
+        { "Southsun Cove", "南阳海湾" },
+        { "Dry Top", "干涸高地" },
+        { "The Silverwastes", "白银荒地" },
         { "Harathi Hinterlands", "哈拉希腹地" },
         { "Blazeridge Steppes", "裂脊草原" },
         { "Fields of Ruin", "废墟原野" },

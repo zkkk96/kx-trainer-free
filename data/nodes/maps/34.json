@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mapId": 34,
+  "mapName": "Caledon Forest",
+  "coordinateSystem": "kx-trainer-native",
+  "coordinateConversion": {
+    "from": "taco-mumble-metres-y-up",
+    "scale": 1.23,
+    "axisOrder": [
+      "x",
+      "y",
+      "z"
+    ],
+    "note": "x, y and z are each multiplied by 1.23; no axis swap."
+  },
+  "source": {
+    "packs": [
+      "星岬岛路线包_Tekkit_20260930.zip"
+    ],
+    "files": [
+      "tw_core_pact_supply_network.xml"
+    ],
+    "categories": [
+      "tw_pactsupplynetwork_monday_pactsupplyagents",
+      "tw_pactsupplynetwork_sunday_pactsupplyagents"
+    ],
+    "note": "Candidate spawn points, not live node detection. Verify landing points in game."
+  },
+  "nodes": [
+    {
+      "id": "BlJUF0ojGUmvO8WRNpkvjA==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周一）01",
+      "x": -195.91194,
+      "y": 30.48137,
+      "z": 922.68696,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_monday.tw_pactsupplynetwork_monday_pactsupplyagents",
+      "sourceOrder": 2,
+      "order": 1
+    },
+    {
+      "id": "398uwsEUPUulcblwSd3Okg==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周日）01",
+      "x": -27.64486,
+      "y": 6.36007,
+      "z": 5.41376,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_sunday.tw_pactsupplynetwork_sunday_pactsupplyagents",
+      "sourceOrder": 74,
+      "order": 2
+    }
+  ]
+}

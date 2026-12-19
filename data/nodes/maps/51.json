@@ -18,10 +18,14 @@
       "星岬岛路线包_Tekkit_20260930.zip"
     ],
     "files": [
-      "tw_core_gatheringnodes.xml"
+      "tw_core_gatheringnodes.xml",
+      "tw_core_pact_supply_network.xml"
     ],
     "categories": [
-      "tw_gatheringnodes_mithril_node"
+      "tw_gatheringnodes_mithril_node",
+      "tw_pactsupplynetwork_monday_pactsupplyagents",
+      "tw_pactsupplynetwork_sunday_pactsupplyagents",
+      "tw_pactsupplynetwork_thursday_pactsupplyagents"
     ],
     "note": "Candidate spawn points, not live node detection. Verify landing points in game."
   },
@@ -36,6 +40,39 @@
       "sourceType": "tw_guides.tw_gatheringnodes.tw_gatheringnodes01.tw_gatheringnodes_mithril.tw_gatheringnodes_mithril_node",
       "sourceOrder": 650,
       "order": 1
+    },
+    {
+      "id": "bVBukQWMD0Kpu2kct/T02A==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周一）01",
+      "x": -670.04865,
+      "y": 46.96202,
+      "z": -181.87395,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_monday.tw_pactsupplynetwork_monday_pactsupplyagents",
+      "sourceOrder": 3,
+      "order": 2
+    },
+    {
+      "id": "iyR1Iq2BWUquE8XmJByn5w==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周四）01",
+      "x": 708.29181,
+      "y": 4.71987,
+      "z": 263.0478,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_thursday.tw_pactsupplynetwork_thursday_pactsupplyagents",
+      "sourceOrder": 39,
+      "order": 3
+    },
+    {
+      "id": "ggSm0drfc0GsCrmiEREKCg==",
+      "type": "pact_supply_agent",
+      "name": "契约团探员（周日）01",
+      "x": 637.43151,
+      "y": 43.51297,
+      "z": 72.65598,
+      "sourceType": "tw_guides.tw_pactsupplynetwork.tw_pactsupplynetwork_sunday.tw_pactsupplynetwork_sunday_pactsupplyagents",
+      "sourceOrder": 75,
+      "order": 4
     }
   ]
 }
