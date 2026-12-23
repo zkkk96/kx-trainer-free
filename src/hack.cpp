@@ -4,6 +4,7 @@
 #include "internal/app.h"
 #include "log.h"
 
+#include <algorithm>
 #include <array>
 #include <chrono>
 #include <cmath>
@@ -89,6 +90,7 @@ void Hack::applyCodePatch(
 bool Hack::initialize() {
     Log::add("提示： 正在初始化 KX Trainer…");
     try {
+        setSprintMultiplier(Config::sprintMultiplier());
         scanBase();
         scanFeatures();
 
@@ -187,7 +189,24 @@ void Hack::tick() {
     if (m_superSprintEnabled && m_speedAddr)
         m_mem.WriteFloatIfChanged(m_speedAddr, S::SUPER_SPRINT_SPEED);
     else if (m_sprintEnabled && m_speedAddr)
-        m_mem.WriteFloatIfChanged(m_speedAddr, S::SPRINT_SPEED);
+        m_mem.WriteFloatIfChanged(m_speedAddr, sprintTargetSpeed());
+}
+
+float Hack::sprintTargetSpeed() const {
+    return S::NORMAL_SPEED * m_sprintMultiplier;
+}
+
+void Hack::setSprintMultiplier(float multiplier) {
+    if (!std::isfinite(multiplier))
+        return;
+
+    const float clamped = std::clamp(multiplier, S::SPRINT_MULTIPLIER_MIN, S::SPRINT_MULTIPLIER_MAX);
+    if (clamped == m_sprintMultiplier)
+        return;
+
+    m_sprintMultiplier = clamped;
+    if (m_sprintEnabled && !m_superSprintEnabled && m_speedAddr)
+        m_mem.Write(m_speedAddr, sprintTargetSpeed());
 }
 
 void Hack::restoreAll() {
@@ -252,7 +271,7 @@ void Hack::setSuperSprint(bool enabled) {
     if (!enabled) {
         if (m_speedAddr) {
             const float restore = m_hasSavedSpeed ? m_savedSpeed : S::NORMAL_SPEED;
-            m_mem.Write(m_speedAddr, m_sprintEnabled ? S::SPRINT_SPEED : restore);
+            m_mem.Write(m_speedAddr, m_sprintEnabled ? sprintTargetSpeed() : restore);
         }
         m_hasSavedSpeed = false;
     }

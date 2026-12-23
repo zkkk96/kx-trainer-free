@@ -6,6 +6,8 @@
 
 #include <windows.h>
 
+#include <algorithm>
+#include <cmath>
 #include <fstream>
 #include <filesystem>
 #include <mutex>
@@ -41,6 +43,7 @@ nlohmann::json defaultDocument() {
             { "y", 0.f },
             { "z", 0.f },
         } },
+        { "sprintMultiplier", Constants::Settings::SPRINT_MULTIPLIER_DEFAULT },
         { "sections", nlohmann::json::object() },
         { "hotkeysRequireFocus", true },
     };
@@ -101,6 +104,8 @@ void mergeDefaults(nlohmann::json& doc) {
         doc["window"] = defaultDocument()["window"];
     if (!doc.contains("position") || !doc["position"].is_object())
         doc["position"] = defaultDocument()["position"];
+    if (!doc.contains("sprintMultiplier") || !doc["sprintMultiplier"].is_number())
+        doc["sprintMultiplier"] = Constants::Settings::SPRINT_MULTIPLIER_DEFAULT;
     if (!doc.contains("sections") || !doc["sections"].is_object())
         doc["sections"] = nlohmann::json::object();
     if (!doc.contains("hotkeysRequireFocus") || !doc["hotkeysRequireFocus"].is_boolean())
@@ -267,6 +272,28 @@ void setSavedPosition(float x, float y, float z) {
         { "y", y },
         { "z", z },
     };
+    g_dirty = true;
+}
+
+float sprintMultiplier() {
+    std::lock_guard lock(g_mutex);
+    if (!g_loaded || !g_data.contains("sprintMultiplier") || !g_data["sprintMultiplier"].is_number())
+        return Constants::Settings::SPRINT_MULTIPLIER_DEFAULT;
+    const float multiplier = g_data["sprintMultiplier"].get<float>();
+    if (!std::isfinite(multiplier))
+        return Constants::Settings::SPRINT_MULTIPLIER_DEFAULT;
+    return std::clamp(multiplier, Constants::Settings::SPRINT_MULTIPLIER_MIN,
+                      Constants::Settings::SPRINT_MULTIPLIER_MAX);
+}
+
+void setSprintMultiplier(float multiplier) {
+    if (!std::isfinite(multiplier))
+        return;
+    std::lock_guard lock(g_mutex);
+    if (!g_loaded)
+        return;
+    g_data["sprintMultiplier"] = std::clamp(multiplier, Constants::Settings::SPRINT_MULTIPLIER_MIN,
+                                            Constants::Settings::SPRINT_MULTIPLIER_MAX);
     g_dirty = true;
 }
 

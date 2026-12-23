@@ -68,6 +68,7 @@ private:
     void updateKeyState();
     void renderHotkeyRow(int index);
     void renderToggles();
+    void renderSprintMultiplier();
     void renderActions();
     void renderHotkeys();
     void renderLog();
