@@ -71,6 +71,10 @@ bool isForcedHoldToggle(std::size_t toggleIndex) {
         || std::strcmp(kToggles[toggleIndex].name, "Fly") == 0;
 }
 
+bool isSprintToggle(std::size_t toggleIndex) {
+    return std::strcmp(kToggles[toggleIndex].name, "Sprint") == 0;
+}
+
 std::vector<Hotkey> buildHotkeys(std::function<void(Hack&)> onUnload) {
     std::vector<Hotkey> keys;
     keys.reserve(kToggleHotkeyEnd + 1);
@@ -469,8 +473,26 @@ void HackGUI::renderToggles() {
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("Hold hotkey controls this");
         }
+        if (isSprintToggle(i))
+            renderSprintMultiplier();
     }
     ImGui::Spacing();
+}
+
+void HackGUI::renderSprintMultiplier() {
+    float multiplier = m_hack.sprintMultiplier();
+    ImGui::SetNextItemWidth(180.f);
+    if (ImGui::SliderFloat("Sprint multiplier", &multiplier,
+                           Constants::Settings::SPRINT_MULTIPLIER_MIN,
+                           Constants::Settings::SPRINT_MULTIPLIER_MAX,
+                           "%.2fx", ImGuiSliderFlags_AlwaysClamp)) {
+        m_hack.setSprintMultiplier(multiplier);
+        Config::setSprintMultiplier(m_hack.sprintMultiplier());
+    }
+    if (ImGui::IsItemDeactivatedAfterEdit())
+        Config::save();
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("Normal movement speed x this multiplier while Sprint is enabled.");
 }
 
 void HackGUI::renderActions() {

@@ -48,6 +48,9 @@ bool hasSavedPosition();
 Position savedPosition();
 void setSavedPosition(float x, float y, float z);
 
+float sprintMultiplier();
+void setSprintMultiplier(float multiplier);
+
 bool sectionOpen(const std::string& name, bool defaultOpen = false);
 void setSectionOpen(const std::string& name, bool open);
 

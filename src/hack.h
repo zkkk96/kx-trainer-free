@@ -1,5 +1,6 @@
 #pragma once
 
+#include "constants.h"
 #include "memory.h"
 
 #include <cstddef>
@@ -47,6 +48,12 @@ public:
     bool isClippingEnabled() const { return m_clippingEnabled; }
     bool isFlyEnabled() const { return m_flyEnabled; }
 
+    /// Returns the multiplier applied to normal movement speed while Sprint is enabled.
+    float sprintMultiplier() const { return m_sprintMultiplier; }
+
+    /// Clamps and stores the Sprint speed multiplier. Non-finite values are ignored.
+    void setSprintMultiplier(float multiplier);
+
 private:
     Memory m_mem;
 
@@ -66,6 +73,7 @@ private:
 
     float m_xSaved = 0.f, m_ySaved = 0.f, m_zSaved = 0.f;
     float m_savedSpeed = 0.f;
+    float m_sprintMultiplier = Constants::Settings::SPRINT_MULTIPLIER_DEFAULT;
     bool m_hasSavedSpeed = false;
     bool m_positionSaved = false;
 
@@ -89,6 +97,9 @@ private:
         std::uint8_t offByte, std::uint8_t onByte);
     void applyCodePatch(const char* label, std::uintptr_t addr, bool enabled,
         std::uint8_t offByte, std::uint8_t onByte) const;
+
+    /// Returns the movement speed written to memory while Sprint is enabled.
+    float sprintTargetSpeed() const;
 
     bool readPosition(float& x, float& y, float& z) const;
     /// Writes the three target axes. Returns false and attempts to restore any changed axes on failure.

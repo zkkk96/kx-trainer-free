@@ -69,6 +69,10 @@ namespace Settings {
     constexpr float SPRINT_SPEED = 12.22f;
     constexpr float NORMAL_SPEED = 9.1875f;
     constexpr float SUPER_SPRINT_SPEED = 30.0f;
+    constexpr float SPRINT_MULTIPLIER_MIN = 1.0f;
+    constexpr float SPRINT_MULTIPLIER_MAX = 5.0f;
+    /// Default keeps Sprint at its original speed (12.22 / 9.1875).
+    constexpr float SPRINT_MULTIPLIER_DEFAULT = SPRINT_SPEED / NORMAL_SPEED;
     constexpr float FLY_SPEED = 20.0f;
     constexpr float FLY_NORMAL_SPEED = -40.625f;
     constexpr float WALLCLIMB_SPEED = 20.0f;
