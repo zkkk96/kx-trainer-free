@@ -55,31 +55,25 @@ void LamplighterUi::refreshSession() {
 
 void LamplighterUi::render(Hack& hack) {
     m_keyboardEditing = false;
-    if (!m_open)
-        return;
-
     refreshSession();
-    ImGui::SetNextWindowSize(ImVec2(680.f, 660.f), ImGuiCond_FirstUseEver);
-    if (ImGui::Begin("Lamplighter", &m_open)) {
-        const auto mapId = m_model.mapId();
-        if (!mapId) {
-            ImGui::TextWrapped("Waiting for current character and map data from MumbleLink.");
-        } else if (const char* name = mapName(mapId)) {
-            ImGui::Text("Map: %s (%u)", name, mapId);
-            renderMap(hack);
-        } else {
-            ImGui::Text("Map ID %u is not supported by Lamplighter.", mapId);
-        }
-        if (!m_status.empty()) {
-            ImGui::Separator();
-            if (m_statusError)
-                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.55f, 0.44f, 1.f));
-            ImGui::TextWrapped("%s", m_status.c_str());
-            if (m_statusError)
-                ImGui::PopStyleColor();
-        }
+
+    const auto mapId = m_model.mapId();
+    if (!mapId) {
+        ImGui::TextWrapped("Waiting for current character and map data from MumbleLink.");
+    } else if (const char* name = mapName(mapId)) {
+        ImGui::Text("Map: %s (%u)", name, mapId);
+        renderMap(hack);
+    } else {
+        ImGui::Text("Map ID %u is not supported by Lamplighter.", mapId);
     }
-    ImGui::End();
+    if (!m_status.empty()) {
+        ImGui::Separator();
+        if (m_statusError)
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.55f, 0.44f, 1.f));
+        ImGui::TextWrapped("%s", m_status.c_str());
+        if (m_statusError)
+            ImGui::PopStyleColor();
+    }
 }
 
 void LamplighterUi::renderMap(Hack& hack) {
@@ -246,8 +240,7 @@ void LamplighterUi::renderEditor(Hack& hack, bool positionAvailable) {
         setEditor(nullptr);
 
     if (lantern) {
-        ImGui::Text("Selected: %s", lantern->name.c_str());
-        ImGui::SameLine();
+        ImGui::TextWrapped("Selected: %s", lantern->name.c_str());
         if (ImGui::SmallButton("New lantern")) {
             m_model.clearSelection();
             setEditor(nullptr);

@@ -1,6 +1,7 @@
 #include "app.h"
 
 #include "config.h"
+#include "gui_style.h"
 #include "hack.h"
 #include "hack_gui.h"
 #include "internal/hooks.h"
@@ -13,6 +14,7 @@
 #include <windows.h>
 
 #include <atomic>
+#include <cfloat>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -47,14 +49,19 @@ void DrawErrorUi() {
 
     ImGui::SetNextWindowPos(ImVec2(20, 20), ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowSize(ImVec2(420, 250.f), ImGuiCond_FirstUseEver);
-    if (ImGui::Begin("KX Trainer - Error", nullptr, ImGuiWindowFlags_NoCollapse)) {
-        if (ImGui::Button("Unload", ImVec2(-1.f, 0.f)))
+    constexpr auto windowFlags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar |
+                                 ImGuiWindowFlags_NoScrollWithMouse;
+    ImGui::SetNextWindowSizeConstraints(ImVec2(320.f, 200.f), ImVec2(FLT_MAX, FLT_MAX));
+    if (ImGui::Begin("KX Trainer - Error", nullptr, windowFlags)) {
+        if (ImGui::BeginChild("##Error content", ImVec2(0.f, -Gui::unloadFooterHeight()))) {
+            ImGui::TextWrapped("%s", errorCopy.c_str());
+            ImGui::TextDisabled("Press Insert to hide this window.");
+            ImGui::Separator();
+            Log::renderInline();
+        }
+        ImGui::EndChild();
+        if (Gui::drawUnloadFooter())
             Hooks_Unload();
-        ImGui::Separator();
-        ImGui::TextWrapped("%s", errorCopy.c_str());
-        ImGui::TextDisabled("Press Insert to hide this window.");
-        ImGui::Separator();
-        Log::renderInline();
     }
     ImGui::End();
 }

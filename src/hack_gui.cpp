@@ -1,6 +1,9 @@
+#define NOMINMAX
+
 #include "hack_gui.h"
 
 #include "constants.h"
+#include "gui_style.h"
 #include "hack.h"
 #include "internal/overlay.h"
 #include "key_chord.h"
@@ -14,7 +17,7 @@
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
-#include <cstring>
+#include <initializer_list>
 #include <string>
 
 namespace kx {
@@ -36,6 +39,12 @@ struct ActionDef {
 
 using namespace Constants::Hotkeys;
 
+// Keep the existing hotkey order while arranging the same toggles in groups on Controls.
+enum ToggleIndex : std::size_t {
+    NoFog, ObjectClipping, FullStrafe, Sprint, SuperSprint, Fly, Invisibility, WallClimb, Clipping,
+    ToggleCount
+};
+
 constexpr ToggleDef kToggles[] = {
     { "No Fog", "No Fog", NO_FOG, &Hack::isFogEnabled, &Hack::setFog },
     { "Object Clipping", "Object Clipping", OBJECT_CLIPPING, &Hack::isObjectClippingEnabled, &Hack::setObjectClipping },
@@ -47,6 +56,7 @@ constexpr ToggleDef kToggles[] = {
     { "Wall Climb", "Wall Climb", WALL_CLIMB, &Hack::isWallClimbEnabled, &Hack::setWallClimb },
     { "Clipping", "Clipping", CLIPPING, &Hack::isClippingEnabled, &Hack::setClipping },
 };
+static_assert(std::size(kToggles) == ToggleCount);
 
 constexpr ActionDef kActions[] = {
     { "Save Position", SAVE_POS, &Hack::savePosition },
@@ -56,6 +66,7 @@ constexpr ActionDef kActions[] = {
 constexpr size_t kToggleHotkeyBegin = std::size(kActions);
 constexpr size_t kToggleHotkeyEnd = kToggleHotkeyBegin + std::size(kToggles);
 constexpr size_t kToggleCount = std::size(kToggles);
+constexpr char kAdditionalControls[] = "Additional Controls";
 
 bool isToggleHotkeyIndex(int index) {
     return index >= static_cast<int>(kToggleHotkeyBegin) &&
@@ -67,12 +78,7 @@ std::size_t toggleIndexFromHotkey(int hotkeyIndex) {
 }
 
 bool isForcedHoldToggle(std::size_t toggleIndex) {
-    return std::strcmp(kToggles[toggleIndex].name, "Super Sprint") == 0
-        || std::strcmp(kToggles[toggleIndex].name, "Fly") == 0;
-}
-
-bool isSprintToggle(std::size_t toggleIndex) {
-    return std::strcmp(kToggles[toggleIndex].name, "Sprint") == 0;
+    return toggleIndex == SuperSprint || toggleIndex == Fly;
 }
 
 std::vector<Hotkey> buildHotkeys(std::function<void(Hack&)> onUnload) {
@@ -117,6 +123,31 @@ bool layoutNearEqual(const Config::WindowLayout& a, const Config::WindowLayout& 
         std::abs(a.height - b.height) < kEpsilon;
 }
 
+/// Draws a non-interactive section heading using the available width and `label`.
+void drawSectionTitle(const char* label) {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const ImVec2 start = ImGui::GetCursorScreenPos();
+    const ImVec2 size(ImGui::GetContentRegionAvail().x, ImGui::GetFrameHeight());
+    ImGui::GetWindowDrawList()->AddRectFilled(start, ImVec2(start.x + size.x, start.y + size.y),
+                                             ImGui::GetColorU32(ImGuiCol_Header), style.FrameRounding);
+    ImGui::GetWindowDrawList()->AddText(ImVec2(start.x + style.FramePadding.x, start.y + style.FramePadding.y),
+                                       ImGui::GetColorU32(ImGuiCol_Text), label);
+    ImGui::Dummy(size);
+}
+
+/// Places the menu shortcut hint in the native title bar, leaving room for the close button.
+void drawMenuHint() {
+    constexpr char hint[] = "Insert \u00b7 Toggle menu";
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const ImVec2 position = ImGui::GetWindowPos();
+    const float hintWidth = ImGui::CalcTextSize(hint).x;
+    const float rightPadding = ImGui::GetFrameHeight() + style.FramePadding.x;
+    ImGui::GetWindowDrawList()->AddText(
+        ImVec2(position.x + ImGui::GetWindowWidth() - rightPadding - hintWidth,
+               position.y + style.FramePadding.y),
+        ImGui::GetColorU32(ImGuiCol_TextDisabled), hint);
+}
+
 }
 
 HackGUI::HackGUI(Hack& hack, void (*unload)())
@@ -129,7 +160,7 @@ HackGUI::HackGUI(Hack& hack, void (*unload)())
     m_hotkeysRequireFocus = Config::hotkeysRequireFocus();
     loadHoldModes();
     restoreTogglesFromConfig();
-    restoreSectionsFromConfig();
+    m_additionalControlsOpen = Config::sectionOpen(kAdditionalControls);
 }
 
 void HackGUI::loadHoldModes() {
@@ -181,8 +212,6 @@ void HackGUI::flushWindowLayout() {
         m_savedLayout = m_window;
         Config::setWindowLayout(m_window.x, m_window.y, m_window.width, m_window.height);
     }
-    for (std::size_t i = 0; i < kSectionCount; ++i)
-        Config::setSectionOpen(kSectionNames[i], m_sectionsOpen[i]);
     Config::save(true);
 }
 
@@ -196,31 +225,6 @@ void HackGUI::restoreTogglesFromConfig() {
         if (Config::toggleFor(toggle.name, false))
             (m_hack.*toggle.setEnabled)(true);
     }
-}
-
-void HackGUI::restoreSectionsFromConfig() {
-    for (std::size_t i = 0; i < kSectionCount; ++i)
-        m_sectionsOpen[i] = Config::sectionOpen(kSectionNames[i], kSectionDefaults[i]);
-}
-
-void HackGUI::persistSections() {
-    for (std::size_t i = 0; i < kSectionCount; ++i)
-        Config::setSectionOpen(kSectionNames[i], m_sectionsOpen[i]);
-    Config::save();
-}
-
-bool HackGUI::sectionHeader(std::size_t index, const char* label) {
-    if (!m_sectionsInit[index]) {
-        ImGui::SetNextItemOpen(m_sectionsOpen[index], ImGuiCond_Always);
-        m_sectionsInit[index] = true;
-    }
-
-    const bool open = ImGui::CollapsingHeader(label);
-    if (open != m_sectionsOpen[index]) {
-        m_sectionsOpen[index] = open;
-        persistSections();
-    }
-    return open;
 }
 
 void HackGUI::persistHotkeys() {
@@ -241,28 +245,32 @@ void HackGUI::renderHotkeyRow(int index) {
     Hotkey& hotkey = m_hotkeys[index];
     ImGui::PushID(index);
 
-    ImGui::Text("%s:", hotkey.name);
-    ImGui::SameLine(150.f);
+    ImGui::TableNextRow();
+    ImGui::TableSetColumnIndex(0);
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(hotkey.name);
+    ImGui::TableSetColumnIndex(1);
+    ImGui::AlignTextToFramePadding();
 
     if (m_rebindingIndex == index) {
         if (m_rebindPhase == RebindPhase::WaitRelease)
             ImGui::TextDisabled("<Release all keys...>");
         else if (!m_rebindPreview.empty())
-            ImGui::TextDisabled("<%s>", chordLabel(m_rebindPreview).c_str());
+            ImGui::TextWrapped("<%s>", chordLabel(m_rebindPreview).c_str());
         else
-            ImGui::TextDisabled("<Press combo, release to set>");
+            ImGui::TextWrapped("Press combo, release to set. Esc cancels. Del clears.");
         ImGui::PopID();
         return;
     }
 
-    ImGui::Text("%s", chordLabel(hotkey.currentBinding).c_str());
-    ImGui::SameLine(280.f);
+    ImGui::TextWrapped("%s", chordLabel(hotkey.currentBinding).c_str());
+    ImGui::TableSetColumnIndex(2);
     if (ImGui::Button("Change"))
         beginRebind(index);
 
     if (isToggleHotkeyIndex(index)) {
         const std::size_t ti = toggleIndexFromHotkey(index);
-        ImGui::SameLine(360.f);
+        ImGui::TableSetColumnIndex(3);
         if (isForcedHoldToggle(ti)) {
             ImGui::BeginDisabled();
             bool hold = true;
@@ -453,39 +461,60 @@ void HackGUI::handleRebinding() {
     }
 }
 
-void HackGUI::renderToggles() {
-    if (!sectionHeader(0, kSectionNames[0]))
-        return;
-
-    for (std::size_t i = 0; i < kToggleCount; ++i) {
-        const auto& toggle = kToggles[i];
-        if (m_holdMode[i])
-            ImGui::BeginDisabled();
-
-        bool value = (m_hack.*toggle.isEnabled)();
-        if (ImGui::Checkbox(toggle.label, &value)) {
-            (m_hack.*toggle.setEnabled)(value);
-            persistToggles();
-        }
-
-        if (m_holdMode[i]) {
-            ImGui::EndDisabled();
-            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                ImGui::SetTooltip("Hold hotkey controls this");
-        }
-        if (isSprintToggle(i))
-            renderSprintMultiplier();
+void HackGUI::renderToggle(std::size_t index) {
+    const auto& toggle = kToggles[index];
+    const bool hold = m_holdMode[index];
+    ImGui::BeginDisabled(hold);
+    bool enabled = (m_hack.*toggle.isEnabled)();
+    if (ImGui::Checkbox(toggle.label, &enabled)) {
+        (m_hack.*toggle.setEnabled)(enabled);
+        persistToggles();
     }
+    ImGui::EndDisabled();
+    if (hold && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("Hold hotkey controls this");
+}
+
+void HackGUI::renderControls() {
+    const auto drawToggles = [this](const char* tableId, std::initializer_list<ToggleIndex> toggles) {
+        if (!ImGui::BeginTable(tableId, 2, ImGuiTableFlags_SizingStretchSame))
+            return;
+        for (const auto index : toggles) {
+            ImGui::TableNextColumn();
+            renderToggle(index);
+        }
+        ImGui::EndTable();
+    };
+
+    drawSectionTitle("Movement");
+    drawToggles("Movement toggles", { Sprint, SuperSprint, WallClimb, Fly });
+    renderSprintMultiplier();
+
     ImGui::Spacing();
+    drawSectionTitle("Position");
+    renderActions();
+
+    ImGui::SetNextItemOpen(m_additionalControlsOpen, ImGuiCond_Once);
+    const bool showAdditional = ImGui::CollapsingHeader(kAdditionalControls);
+    if (showAdditional != m_additionalControlsOpen) {
+        m_additionalControlsOpen = showAdditional;
+        Config::setSectionOpen(kAdditionalControls, showAdditional);
+        Config::save();
+    }
+    if (showAdditional)
+        drawToggles("Additional toggles", { NoFog, ObjectClipping, FullStrafe, Invisibility, Clipping });
 }
 
 void HackGUI::renderSprintMultiplier() {
     float multiplier = m_hack.sprintMultiplier();
-    ImGui::SetNextItemWidth(180.f);
-    if (ImGui::SliderFloat("Sprint multiplier", &multiplier,
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted("Sprint multiplier");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(-FLT_MIN);
+    if (ImGui::SliderFloat("##Sprint multiplier", &multiplier,
                            Constants::Settings::SPRINT_MULTIPLIER_MIN,
                            Constants::Settings::SPRINT_MULTIPLIER_MAX,
-                           "%.2fx", ImGuiSliderFlags_AlwaysClamp)) {
+                           "%.2f\u00d7", ImGuiSliderFlags_AlwaysClamp)) {
         m_hack.setSprintMultiplier(multiplier);
         Config::setSprintMultiplier(m_hack.sprintMultiplier());
     }
@@ -496,10 +525,7 @@ void HackGUI::renderSprintMultiplier() {
 }
 
 void HackGUI::renderActions() {
-    if (!sectionHeader(1, kSectionNames[1]))
-        return;
-
-    const float width = ImGui::GetContentRegionAvail().x * 0.48f;
+    const float width = (ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ItemSpacing.x) / 2.f;
     for (std::size_t i = 0; i < std::size(kActions); ++i) {
         if (i > 0)
             ImGui::SameLine();
@@ -511,9 +537,7 @@ void HackGUI::renderActions() {
 }
 
 void HackGUI::renderHotkeys() {
-    if (!sectionHeader(2, kSectionNames[2]))
-        return;
-
+    handleRebinding();
     if (ImGui::Checkbox("Only when game is focused", &m_hotkeysRequireFocus)) {
         Config::setHotkeysRequireFocus(m_hotkeysRequireFocus);
         Config::save();
@@ -524,8 +548,19 @@ void HackGUI::renderHotkeys() {
     if (disableHotkeyControls)
         ImGui::BeginDisabled();
 
-    for (int i = 0; i < static_cast<int>(m_hotkeys.size()); ++i)
-        renderHotkeyRow(i);
+    constexpr auto tableFlags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH;
+    if (ImGui::BeginTable("Hotkey bindings", 4, tableFlags)) {
+        const float padding = ImGui::GetStyle().FramePadding.x * 2.f;
+        ImGui::TableSetupColumn("Action", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize("Object Clipping").x);
+        ImGui::TableSetupColumn("Binding", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("Edit", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize("Change").x + padding);
+        ImGui::TableSetupColumn("Mode", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize("Hold").x +
+                               ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x);
+        ImGui::TableHeadersRow();
+        for (int index = 0; index < static_cast<int>(m_hotkeys.size()); ++index)
+            renderHotkeyRow(index);
+        ImGui::EndTable();
+    }
 
     if (disableHotkeyControls)
         ImGui::EndDisabled();
@@ -546,10 +581,7 @@ void HackGUI::renderHotkeys() {
 }
 
 void HackGUI::renderLog() {
-    if (!sectionHeader(3, kSectionNames[3]))
-        return;
-
-    Log::renderInline(100.f);
+    Log::renderInline(std::max(100.f, ImGui::GetContentRegionAvail().y - ImGui::GetFrameHeightWithSpacing()));
     if (ImGui::Button("Copy Log"))
         Log::copyToClipboard();
     ImGui::SameLine();
@@ -559,9 +591,6 @@ void HackGUI::renderLog() {
 }
 
 void HackGUI::renderInfo() {
-    if (!sectionHeader(4, kSectionNames[4]))
-        return;
-
     ImGui::Text("KX Trainer by Krixx");
     ImGui::Text("Consider the paid version at kxtools.xyz!");
     ImGui::Separator();
@@ -582,6 +611,40 @@ void HackGUI::requestUnload() {
         m_unload();
 }
 
+void HackGUI::renderTabs() {
+    bool lamplighterDrawn = false;
+    bool hotkeysDrawn = false;
+    if (ImGui::BeginTabBar("Trainer pages", ImGuiTabBarFlags_FittingPolicyResizeDown)) {
+        constexpr float pageCount = 5.f;
+        const float tabWidth = (ImGui::GetContentRegionAvail().x -
+                                (pageCount - 1.f) * ImGui::GetStyle().ItemInnerSpacing.x) / pageCount;
+
+        // Each page owns its scroll position and leaves the same amount of room for the footer.
+        const auto drawTab = [tabWidth](const char* name, const auto& drawContent) {
+            ImGui::SetNextItemWidth(tabWidth);
+            if (!ImGui::BeginTabItem(name))
+                return false;
+            const bool visible = ImGui::BeginChild(name, ImVec2(0.f, -Gui::unloadFooterHeight()));
+            if (visible)
+                drawContent();
+            ImGui::EndChild();
+            ImGui::EndTabItem();
+            return visible;
+        };
+
+        drawTab("Controls", [this] { renderControls(); });
+        lamplighterDrawn = drawTab("Lamplighter", [this] { m_lamplighter.render(m_hack); });
+        hotkeysDrawn = drawTab("Hotkeys", [this] { renderHotkeys(); });
+        drawTab("Log", [this] { renderLog(); });
+        drawTab("Info", [this] { renderInfo(); });
+        ImGui::EndTabBar();
+    }
+    if (!lamplighterDrawn)
+        m_lamplighter.suspend();
+    if (!hotkeysDrawn && m_rebindPhase != RebindPhase::None)
+        endRebind();
+}
+
 void HackGUI::render(bool* showMenu) {
     handleHotkeys();
     m_hack.tick();
@@ -593,7 +656,6 @@ void HackGUI::render(bool* showMenu) {
         if (m_rebindPhase != RebindPhase::None)
             endRebind();
         saveWindowLayout(true);
-        persistSections();
     }
     m_menuWasVisible = visible;
 
@@ -603,35 +665,29 @@ void HackGUI::render(bool* showMenu) {
     }
 
     applyWindowLayout();
-    ImGui::SetNextWindowSizeConstraints(ImVec2(400.f, 250.f), ImVec2(FLT_MAX, FLT_MAX));
-    ImGui::Begin(Constants::APP_NAME, showMenu);
+    ImGui::SetNextWindowSizeConstraints(ImVec2(560.f, 280.f), ImVec2(FLT_MAX, FLT_MAX));
+    constexpr auto windowFlags = ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
+    const bool expanded = ImGui::Begin("KX Trainer Free###KXTrainer", showMenu, windowFlags);
+    const ImVec2 position = ImGui::GetWindowPos();
+    if (expanded) {
+        const ImVec2 size = ImGui::GetWindowSize();
+        m_window = { position.x, position.y, size.x, size.y };
+        m_hasWindow = true;
+        drawMenuHint();
+        renderTabs();
+        if (Gui::drawUnloadFooter())
+            requestUnload();
+    } else {
+        m_window.x = position.x;
+        m_window.y = position.y;
+        m_lamplighter.suspend();
+        if (m_rebindPhase != RebindPhase::None)
+            endRebind();
+    }
 
-    ImGui::TextDisabled("Press Insert to toggle menu.");
-    ImGui::Separator();
-
-    handleRebinding();
-    renderToggles();
-    renderActions();
-    if (ImGui::Button("Lamplighter"))
-        m_lamplighter.open();
-    renderHotkeys();
-    renderLog();
-    renderInfo();
-
-    ImGui::Separator();
-    ImGui::Spacing();
-    if (ImGui::Button("Unload", ImVec2(-1.f, 0.f)))
-        requestUnload();
-
-    const ImVec2 pos = ImGui::GetWindowPos();
-    const ImVec2 size = ImGui::GetWindowSize();
-    m_window = { pos.x, pos.y, size.x, size.y };
-    m_hasWindow = true;
     saveWindowLayout();
-
     updateKeyState();
     ImGui::End();
-    m_lamplighter.render(m_hack);
 }
 
 }

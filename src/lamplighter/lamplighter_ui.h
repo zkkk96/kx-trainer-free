@@ -15,16 +15,13 @@ public:
     /// Creates an editor rooted at the DLL's data directory.
     LamplighterUi();
 
-    /// Opens the Lamplighter window.
-    void open() { m_open = true; }
-
-    /// Clears the keyboard capture when the main menu is hidden.
+    /// Clears keyboard capture and schedules a refresh when the page is shown again.
     void suspend();
 
     /// Returns true when a Lamplighter text input owns the keyboard.
-    bool capturesKeyboard() const { return m_open && m_keyboardEditing; }
+    bool capturesKeyboard() const { return m_keyboardEditing; }
 
-    /// Draws the window and uses `hack` to read current coordinates and handle explicit teleport clicks.
+    /// Draws the page and uses `hack` to read coordinates and handle explicit teleport clicks.
     void render(Hack& hack);
 
 private:
@@ -59,7 +56,6 @@ private:
     Lamplighter m_model;
     std::optional<MapSession> m_live;
     std::chrono::steady_clock::time_point m_nextRead{};
-    bool m_open = false;
     bool m_keyboardEditing = false;
     bool m_hideCompleted = false;
     bool m_eventRequired = false;
