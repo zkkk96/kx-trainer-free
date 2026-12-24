@@ -101,7 +101,7 @@ std::vector<Hotkey> buildHotkeys(std::function<void(Hack&)> onUnload) {
 
     keys.push_back({
         "Unload",
-        Config::KeyChord::single(UNLOAD),
+        {}, // Unload requires an explicit hotkey binding.
         {},
         std::move(onUnload),
     });
