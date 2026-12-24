@@ -13,15 +13,9 @@
 namespace kx::Gui {
 namespace {
 
-ImVec4 Rgb(int r, int g, int b) {
-    return ImVec4(r / 255.f, g / 255.f, b / 255.f, 1.f);
-}
-
-ImVec4 ScaleRgb(const ImVec4& c, float factor) {
-    return ImVec4(std::clamp(c.x * factor, 0.f, 1.f),
-                  std::clamp(c.y * factor, 0.f, 1.f),
-                  std::clamp(c.z * factor, 0.f, 1.f),
-                  1.f);
+/// Converts 8-bit red, green and blue channels to an opaque ImGui color.
+ImVec4 rgb(int red, int green, int blue) {
+    return ImVec4(red / 255.f, green / 255.f, blue / 255.f, 1.f);
 }
 
 }
@@ -57,24 +51,24 @@ void applyStyle() {
     ImGuiStyle& style = ImGui::GetStyle();
     ImVec4* colors = style.Colors;
 
-    const ImVec4 richBlack = Rgb(17, 19, 37);
-    const ImVec4 oxfordBlue = Rgb(26, 31, 52);
-    const ImVec4 spaceCadet = Rgb(37, 43, 69);
-    const ImVec4 coolGray = Rgb(128, 138, 184);
-    const ImVec4 neonBlue = Rgb(0, 98, 255);
-    const ImVec4 azure = Rgb(51, 129, 255);
-    const ImVec4 aliceBlue = Rgb(229, 236, 244);
+    const ImVec4 background = rgb(31, 31, 32);
+    const ImVec4 surface = rgb(41, 41, 43);
+    const ImVec4 control = rgb(57, 57, 59);
+    const ImVec4 hover = rgb(70, 69, 70);
+    const ImVec4 border = rgb(91, 90, 92);
+    const ImVec4 text = rgb(242, 239, 234);
+    const ImVec4 mutedText = rgb(177, 174, 170);
+    const ImVec4 amber = rgb(230, 173, 60);
+    const ImVec4 selectedTab = rgb(143, 96, 24);
 
-    const ImVec4 spaceCadetHover = ScaleRgb(spaceCadet, 1.3f);
-    const ImVec4 spaceCadetActive = ScaleRgb(spaceCadet, 0.9f);
-    const ImVec4 neonBlueActive = ScaleRgb(neonBlue, 0.9f);
-
-    style.WindowPadding = ImVec2(8.f, 8.f);
-    style.FramePadding = ImVec2(5.f, 4.f);
-    style.ItemSpacing = ImVec2(6.f, 4.f);
-    style.ItemInnerSpacing = ImVec2(4.f, 4.f);
-    style.ScrollbarSize = 14.f;
-    style.GrabMinSize = 12.f;
+    style.WindowPadding = ImVec2(12.f, 10.f);
+    style.FramePadding = ImVec2(8.f, 5.f);
+    style.ItemSpacing = ImVec2(8.f, 7.f);
+    style.ItemInnerSpacing = ImVec2(6.f, 4.f);
+    style.ScrollbarSize = 12.f;
+    style.GrabMinSize = 10.f;
+    style.WindowBorderSize = 1.f;
+    style.FrameBorderSize = 1.f;
     style.WindowRounding = 4.f;
     style.ChildRounding = 2.f;
     style.FrameRounding = 3.f;
@@ -82,47 +76,71 @@ void applyStyle() {
     style.GrabRounding = 3.f;
     style.TabRounding = 4.f;
 
-    colors[ImGuiCol_Text] = aliceBlue;
-    colors[ImGuiCol_TextDisabled] = coolGray;
-    colors[ImGuiCol_WindowBg] = richBlack;
-    colors[ImGuiCol_ChildBg] = oxfordBlue;
-    colors[ImGuiCol_PopupBg] = richBlack;
-    colors[ImGuiCol_Border] = spaceCadet;
+    colors[ImGuiCol_Text] = text;
+    colors[ImGuiCol_TextDisabled] = mutedText;
+    colors[ImGuiCol_WindowBg] = background;
+    colors[ImGuiCol_ChildBg] = background;
+    colors[ImGuiCol_PopupBg] = surface;
+    colors[ImGuiCol_Border] = border;
     colors[ImGuiCol_BorderShadow] = ImVec4(0.f, 0.f, 0.f, 0.f);
-    colors[ImGuiCol_FrameBg] = spaceCadet;
-    colors[ImGuiCol_FrameBgHovered] = spaceCadetHover;
-    colors[ImGuiCol_FrameBgActive] = spaceCadetActive;
-    colors[ImGuiCol_TitleBg] = richBlack;
-    colors[ImGuiCol_TitleBgActive] = oxfordBlue;
-    colors[ImGuiCol_TitleBgCollapsed] = ImVec4(richBlack.x, richBlack.y, richBlack.z, 0.85f);
-    colors[ImGuiCol_MenuBarBg] = oxfordBlue;
-    colors[ImGuiCol_ScrollbarBg] = richBlack;
-    colors[ImGuiCol_ScrollbarGrab] = coolGray;
-    colors[ImGuiCol_ScrollbarGrabHovered] = aliceBlue;
-    colors[ImGuiCol_ScrollbarGrabActive] = azure;
-    colors[ImGuiCol_CheckMark] = neonBlue;
-    colors[ImGuiCol_SliderGrab] = neonBlue;
-    colors[ImGuiCol_SliderGrabActive] = azure;
-    colors[ImGuiCol_Button] = neonBlue;
-    colors[ImGuiCol_ButtonHovered] = azure;
-    colors[ImGuiCol_ButtonActive] = neonBlueActive;
-    colors[ImGuiCol_Header] = spaceCadet;
-    colors[ImGuiCol_HeaderHovered] = spaceCadetHover;
-    colors[ImGuiCol_HeaderActive] = spaceCadetHover;
-    colors[ImGuiCol_Separator] = spaceCadet;
-    colors[ImGuiCol_SeparatorHovered] = azure;
-    colors[ImGuiCol_SeparatorActive] = neonBlue;
-    colors[ImGuiCol_ResizeGrip] = ImVec4(coolGray.x, coolGray.y, coolGray.z, 0.5f);
-    colors[ImGuiCol_ResizeGripHovered] = coolGray;
-    colors[ImGuiCol_ResizeGripActive] = neonBlue;
-    colors[ImGuiCol_Tab] = oxfordBlue;
-    colors[ImGuiCol_TabHovered] = azure;
-    colors[ImGuiCol_TabActive] = neonBlue;
-    colors[ImGuiCol_TabUnfocused] = ImVec4(oxfordBlue.x, oxfordBlue.y, oxfordBlue.z, 0.8f);
-    colors[ImGuiCol_TabUnfocusedActive] = ImVec4(neonBlue.x, neonBlue.y, neonBlue.z, 0.6f);
-    colors[ImGuiCol_TextSelectedBg] = ImVec4(azure.x, azure.y, azure.z, 0.4f);
-    colors[ImGuiCol_NavHighlight] = azure;
-    colors[ImGuiCol_ModalWindowDimBg] = ImVec4(richBlack.x, richBlack.y, richBlack.z, 0.75f);
+    colors[ImGuiCol_FrameBg] = control;
+    colors[ImGuiCol_FrameBgHovered] = hover;
+    colors[ImGuiCol_FrameBgActive] = border;
+    colors[ImGuiCol_TitleBg] = background;
+    colors[ImGuiCol_TitleBgActive] = surface;
+    colors[ImGuiCol_TitleBgCollapsed] = surface;
+    colors[ImGuiCol_MenuBarBg] = surface;
+    colors[ImGuiCol_ScrollbarBg] = background;
+    colors[ImGuiCol_ScrollbarGrab] = border;
+    colors[ImGuiCol_ScrollbarGrabHovered] = mutedText;
+    colors[ImGuiCol_ScrollbarGrabActive] = text;
+    colors[ImGuiCol_CheckMark] = amber;
+    colors[ImGuiCol_SliderGrab] = amber;
+    colors[ImGuiCol_SliderGrabActive] = rgb(246, 192, 84);
+    colors[ImGuiCol_Button] = control;
+    colors[ImGuiCol_ButtonHovered] = hover;
+    colors[ImGuiCol_ButtonActive] = border;
+    colors[ImGuiCol_Header] = control;
+    colors[ImGuiCol_HeaderHovered] = hover;
+    colors[ImGuiCol_HeaderActive] = border;
+    colors[ImGuiCol_Separator] = border;
+    colors[ImGuiCol_SeparatorHovered] = mutedText;
+    colors[ImGuiCol_SeparatorActive] = amber;
+    colors[ImGuiCol_ResizeGrip] = ImVec4(border.x, border.y, border.z, 0.5f);
+    colors[ImGuiCol_ResizeGripHovered] = mutedText;
+    colors[ImGuiCol_ResizeGripActive] = amber;
+    colors[ImGuiCol_Tab] = control;
+    colors[ImGuiCol_TabHovered] = hover;
+    colors[ImGuiCol_TabActive] = selectedTab;
+    colors[ImGuiCol_TabUnfocused] = surface;
+    colors[ImGuiCol_TabUnfocusedActive] = selectedTab;
+    colors[ImGuiCol_TableHeaderBg] = control;
+    colors[ImGuiCol_TableBorderStrong] = border;
+    colors[ImGuiCol_TableBorderLight] = control;
+    colors[ImGuiCol_TableRowBgAlt] = surface;
+    colors[ImGuiCol_TextSelectedBg] = ImVec4(amber.x, amber.y, amber.z, 0.35f);
+    colors[ImGuiCol_NavHighlight] = amber;
+    colors[ImGuiCol_ModalWindowDimBg] = ImVec4(background.x, background.y, background.z, 0.75f);
+}
+
+float unloadFooterHeight() {
+    return ImGui::GetFrameHeight() + 2.f * ImGui::GetStyle().ItemSpacing.y + 1.f;
+}
+
+bool drawUnloadFooter() {
+    ImGui::Separator();
+    const ImVec2 available = ImGui::GetContentRegionAvail();
+    constexpr float width = 104.f;
+    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + std::max(0.f, available.x - width));
+    ImGui::SetCursorPosY(ImGui::GetCursorPosY() + std::max(0.f, available.y - ImGui::GetFrameHeight()));
+
+    ImGui::PushStyleColor(ImGuiCol_Border, rgb(183, 86, 81));
+    ImGui::PushStyleColor(ImGuiCol_Button, rgb(53, 39, 40));
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, rgb(81, 49, 50));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, rgb(110, 58, 60));
+    const bool clicked = ImGui::Button("卸载插件", ImVec2(width, 0.f));
+    ImGui::PopStyleColor(4);
+    return clicked;
 }
 
 } // namespace kx::Gui

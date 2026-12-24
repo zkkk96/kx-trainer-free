@@ -83,31 +83,25 @@ void LamplighterUi::refreshSession() {
 
 void LamplighterUi::render(Hack& hack) {
     m_keyboardEditing = false;
-    if (!m_open)
-        return;
-
     refreshSession();
-    ImGui::SetNextWindowSize(ImVec2(680.f, 660.f), ImGuiCond_FirstUseEver);
-    if (ImGui::Begin("点灯助手", &m_open)) {
-        const auto mapId = m_model.mapId();
-        if (!mapId) {
-            ImGui::TextWrapped("正在等待 MumbleLink 提供角色和地图信息。");
-        } else if (const char* name = mapName(mapId)) {
-            ImGui::Text("地图：%s（%u）", name, mapId);
-            renderMap(hack);
-        } else {
-            ImGui::Text("当前地图（%u）暂不支持点灯。", mapId);
-        }
-        if (!m_status.empty()) {
-            ImGui::Separator();
-            if (m_statusError)
-                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.55f, 0.44f, 1.f));
-            ImGui::TextWrapped("%s", m_status.c_str());
-            if (m_statusError)
-                ImGui::PopStyleColor();
-        }
+
+    const auto mapId = m_model.mapId();
+    if (!mapId) {
+        ImGui::TextWrapped("正在等待 MumbleLink 提供角色和地图信息。");
+    } else if (const char* name = mapName(mapId)) {
+        ImGui::Text("地图：%s（%u）", name, mapId);
+        renderMap(hack);
+    } else {
+        ImGui::Text("当前地图（%u）暂不支持点灯。", mapId);
     }
-    ImGui::End();
+    if (!m_status.empty()) {
+        ImGui::Separator();
+        if (m_statusError)
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.55f, 0.44f, 1.f));
+        ImGui::TextWrapped("%s", m_status.c_str());
+        if (m_statusError)
+            ImGui::PopStyleColor();
+    }
 }
 
 void LamplighterUi::renderMap(Hack& hack) {
@@ -274,8 +268,7 @@ void LamplighterUi::renderEditor(Hack& hack, bool positionAvailable) {
         setEditor(nullptr);
 
     if (lantern) {
-        ImGui::Text("已选中：%s", lanternLabel(lantern->name).c_str());
-        ImGui::SameLine();
+        ImGui::TextWrapped("已选中：%s", lanternLabel(lantern->name).c_str());
         if (ImGui::SmallButton("新增灯笼")) {
             m_model.clearSelection();
             setEditor(nullptr);

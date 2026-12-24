@@ -54,13 +54,13 @@ KX Trainer Free is a C++ project for Windows. It injects into Guild Wars 2 as a 
 
 1.  Start Guild Wars 2 and load into the game world.
 2.  Run `KXTrainerInject.exe` from `bin/Release/` (keep the DLL in the same folder).
-3.  Press **Insert** to toggle the menu. The interface uses Simplified Chinese. In **快捷键** (Hotkeys), choose **应用推荐键位** for the suggested bindings. The English configuration keys are preserved for existing profiles. Settings are saved to `config.json` alongside the binaries.
+3.  Press **Insert** to toggle the menu. The interface has six tabs in Simplified Chinese. Open **点灯助手** for lanterns or **资源与宝箱** for gathering nodes, chests, and mirrors. In **快捷键** (Hotkeys), choose **应用推荐键位** for the suggested bindings. The English configuration keys are preserved for existing profiles. Settings are saved to `config.json` alongside the binaries.
 
 ### Resource Nodes (optional data)
 
-The **资源点 / 宝箱 / 魔镜** window teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian), Visions of Eternity magic mirrors and obscured chests, Bjora Marches essence chests, Eternal Ice and Norn chests, and Pact Supply Network agents.
+The **资源与宝箱** tab teleports to known gathering spawn points on the current map. It reads `nodes/maps/<mapId>.json` next to the DLL and does not modify any game files. The shipped data covers flax (Tangled Depths, Verdant Brink, Bloodstone Fen, Draconis Mons), rich ore (core Tyria, Verdant Brink, Jahai Bluffs), Janthir Wilds gathering routes (Lowland Shore: honey flower and lowland pine sapling; Mistburned Barrens: titan heatstone and mursaat obsidian), Visions of Eternity magic mirrors and obscured chests, Bjora Marches essence chests, Eternal Ice and Norn chests, and Pact Supply Network agents.
 
-The window also lists every map that has node data, including its map ID, node count and type breakdown. Selecting another map shows its points as a read-only preview; teleport buttons are enabled only for the map your character is currently in, because the game only accepts coordinates for the active map. Use **回到当前地图** to return to the live map.
+The tab also lists every map that has node data, including its map ID, node count and type breakdown. Selecting another map shows its points as a read-only preview; teleport buttons are enabled only for the map your character is currently in, because the game only accepts coordinates for the active map. Use **回到当前地图** to return to the live map.
 
 **Greater Arcane Chests (大型秘法宝箱)** are listed in the same window. The three Secrets of the Obscure maps contain 29 candidate locations.
 

@@ -210,7 +210,7 @@ void NodesUi::renderCatalog() {
                 types += " × ";
                 types += std::to_string(typeCount.count);
             }
-            ImGui::TextUnformatted(types.c_str());
+            ImGui::TextWrapped("%s", types.c_str());
         }
 
         ImGui::TableSetColumnIndex(4);
@@ -229,66 +229,59 @@ void NodesUi::report(const std::string& message, bool error) {
 }
 
 void NodesUi::render(Hack& hack) {
-    if (!m_open)
-        return;
-
     refreshSession();
     ensureCatalog();
 
-    ImGui::SetNextWindowSize(ImVec2(780.f, 780.f), ImGuiCond_FirstUseEver);
-    if (ImGui::Begin("资源点 / 宝箱 / 魔镜", &m_open)) {
-        renderCatalog();
-        ImGui::Separator();
+    renderCatalog();
+    ImGui::Separator();
 
-        const bool liveView = m_selectedMapId == 0 || m_selectedMapId == m_loadedMapId;
-        const NodeMap& view = liveView ? m_map : m_previewMap;
+    const bool liveView = m_selectedMapId == 0 || m_selectedMapId == m_loadedMapId;
+    const NodeMap& view = liveView ? m_map : m_previewMap;
 
-        if (m_loadedMapId == 0 && m_selectedMapId == 0) {
-            ImGui::TextWrapped("正在等待 MumbleLink 提供角色和地图信息。");
-        } else if (view.mapId == 0) {
-            ImGui::TextWrapped("请从上方选择地图，或进入游戏地图。");
-        } else {
-            const char* mapName = view.mapName.empty() ? "未知地图" : view.mapName.c_str();
-            ImGui::Text("地图：%s（%u）%s", mapName, static_cast<unsigned>(view.mapId),
-                        liveView ? "" : " · 预览");
-            if (!liveView && view.error.empty()) {
-                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.78f, 0.45f, 1.f));
-                ImGui::TextWrapped(
-                    "当前仅供预览。进入这张地图后才可传送。");
-                ImGui::PopStyleColor();
-            }
-
-            if (!view.error.empty()) {
-                ImGui::TextWrapped("地图文件：%s", view.error.c_str());
-                if (ImGui::Button("重新加载数据")) {
-                    if (liveView)
-                        reloadMap();
-                    else
-                        reloadPreview();
-                }
-            } else if (view.nodes.empty()) {
-                ImGui::TextWrapped("本地图暂无资源点数据。");
-                if (ImGui::Button("重新加载数据")) {
-                    if (liveView)
-                        reloadMap();
-                    else
-                        reloadPreview();
-                }
-            } else {
-                renderMap(hack, view, liveView);
-            }
+    if (m_loadedMapId == 0 && m_selectedMapId == 0) {
+        ImGui::TextWrapped("正在等待 MumbleLink 提供角色和地图信息。");
+    } else if (view.mapId == 0) {
+        ImGui::TextWrapped("请从上方选择地图，或进入游戏地图。");
+    } else {
+        const char* mapName = view.mapName.empty() ? "未知地图" : view.mapName.c_str();
+        ImGui::Text("地图：%s（%u）%s", mapName, static_cast<unsigned>(view.mapId),
+                    liveView ? "" : " · 预览");
+        if (!liveView && view.error.empty()) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.78f, 0.45f, 1.f));
+            ImGui::TextWrapped(
+                "当前仅供预览。进入这张地图后才可传送。");
+            ImGui::PopStyleColor();
         }
 
-        if (!m_status.empty()) {
-            ImGui::Separator();
-            if (m_statusError)
-                ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.55f, 0.44f, 1.f));
-            ImGui::TextWrapped("%s", m_status.c_str());
-            if (m_statusError)
-                ImGui::PopStyleColor();
+        if (!view.error.empty()) {
+            ImGui::TextWrapped("地图文件：%s", view.error.c_str());
+            if (ImGui::Button("重新加载数据")) {
+                if (liveView)
+                    reloadMap();
+                else
+                    reloadPreview();
+            }
+        } else if (view.nodes.empty()) {
+            ImGui::TextWrapped("本地图暂无资源点数据。");
+            if (ImGui::Button("重新加载数据")) {
+                if (liveView)
+                    reloadMap();
+                else
+                    reloadPreview();
+            }
+        } else {
+            renderMap(hack, view, liveView);
         }
     }
-    ImGui::End();
+
+    if (!m_status.empty()) {
+        ImGui::Separator();
+        if (m_statusError)
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.f, 0.55f, 0.44f, 1.f));
+        ImGui::TextWrapped("%s", m_status.c_str());
+        if (m_statusError)
+            ImGui::PopStyleColor();
+    }
 }
 
 void NodesUi::renderMap(Hack& hack, const NodeMap& map, bool allowTeleport) {
@@ -329,7 +322,7 @@ void NodesUi::renderMap(Hack& hack, const NodeMap& map, bool allowTeleport) {
     if (allowTeleport && !positionAvailable)
         ImGui::TextWrapped("暂时无法获取当前位置，请进入游戏地图后再传送。");
 
-    ImGui::SetNextItemWidth(220.f);
+    ImGui::SetNextItemWidth(180.f);
     ImGui::Combo("类型", &m_typeFilter,
                  [](void*, int index) { return typeFilterLabel(index); },
                  nullptr, static_cast<int>(std::size(kNodeTypes)) + 1);
@@ -371,12 +364,12 @@ void NodesUi::renderMap(Hack& hack, const NodeMap& map, bool allowTeleport) {
     if (!ImGui::BeginTable("ResourceNodes", 6, flags, ImVec2(0.f, 360.f)))
         return;
     ImGui::TableSetupScrollFreeze(0, 1);
-    ImGui::TableSetupColumn("序号", ImGuiTableColumnFlags_WidthFixed, 48.f);
+    ImGui::TableSetupColumn("序号", ImGuiTableColumnFlags_WidthFixed, 40.f);
     ImGui::TableSetupColumn("名称", ImGuiTableColumnFlags_WidthStretch);
-    ImGui::TableSetupColumn("类型", ImGuiTableColumnFlags_WidthFixed, 140.f);
-    ImGui::TableSetupColumn("已访问", ImGuiTableColumnFlags_WidthFixed, 64.f);
-    ImGui::TableSetupColumn("距离", ImGuiTableColumnFlags_WidthFixed, 82.f);
-    ImGui::TableSetupColumn("操作", ImGuiTableColumnFlags_WidthFixed, 86.f);
+    ImGui::TableSetupColumn("类型", ImGuiTableColumnFlags_WidthFixed, 116.f);
+    ImGui::TableSetupColumn("已访问", ImGuiTableColumnFlags_WidthFixed, 56.f);
+    ImGui::TableSetupColumn("距离", ImGuiTableColumnFlags_WidthFixed, 68.f);
+    ImGui::TableSetupColumn("操作", ImGuiTableColumnFlags_WidthFixed, 54.f);
     ImGui::TableHeadersRow();
 
     ImGuiListClipper clipper;
@@ -392,7 +385,10 @@ void NodesUi::renderMap(Hack& hack, const NodeMap& map, bool allowTeleport) {
             ImGui::TableSetColumnIndex(0);
             ImGui::Text("%u", static_cast<unsigned>(node.order));
             ImGui::TableSetColumnIndex(1);
+            const float nameWidth = ImGui::GetContentRegionAvail().x;
             ImGui::TextUnformatted(node.name.c_str());
+            if (ImGui::IsItemHovered() && ImGui::CalcTextSize(node.name.c_str()).x > nameWidth)
+                ImGui::SetTooltip("%s", node.name.c_str());
             ImGui::TableSetColumnIndex(2);
             ImGui::TextUnformatted(typeLabel.c_str());
             ImGui::TableSetColumnIndex(3);

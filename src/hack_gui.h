@@ -1,7 +1,6 @@
 #pragma once
 
 #include "config.h"
-#include "gui_sections.h"
 #include "lamplighter/lamplighter_ui.h"
 #include "nodes/nodes_ui.h"
 
@@ -47,8 +46,7 @@ private:
     bool m_windowApplied = false;
     bool m_hasWindow = false;
     bool m_menuWasVisible = false;
-    std::array<bool, kSectionCount> m_sectionsOpen{};
-    std::array<bool, kSectionCount> m_sectionsInit{};
+    bool m_additionalControlsOpen = false;
     bool m_hotkeysRequireFocus = true;
 
     void loadHoldModes();
@@ -67,7 +65,16 @@ private:
     bool keyPressed(int vk);
     void updateKeyState();
     void renderHotkeyRow(int index);
-    void renderToggles();
+
+    /// Draws the scrollable pages, reserving space below them for the footer.
+    void renderTabs();
+
+    /// Draws the movement, position and additional controls on the default page.
+    void renderControls();
+
+    /// Draws the toggle at `index` and persists changes made to it.
+    void renderToggle(std::size_t index);
+
     void renderSprintMultiplier();
     void renderActions();
     void renderHotkeys();
@@ -77,9 +84,6 @@ private:
     void persistHotkeys();
     void persistToggles();
     void restoreTogglesFromConfig();
-    void restoreSectionsFromConfig();
-    void persistSections();
-    bool sectionHeader(std::size_t index, const char* label);
     void applyWindowLayout();
     void saveWindowLayout(bool force = false);
 };

@@ -16,19 +16,16 @@ class Hack;
 
 namespace nodes {
 
-/// Draws the read-only resource-node teleport window.
+/// Draws the resource and chest page.
 class NodesUi {
 public:
     /// Creates the window rooted at the DLL's `nodes` data directory.
     NodesUi();
 
-    /// Opens the node window.
-    void open() { m_open = true; }
-
-    /// Resets session polling when the main menu is hidden.
+    /// Schedules a refresh when the page is shown again.
     void suspend();
 
-    /// Draws the window and handles explicit teleport clicks.
+    /// Draws the page and handles explicit teleport clicks.
     void render(Hack& hack);
 
 private:
@@ -72,7 +69,6 @@ private:
     std::uint32_t m_loadedMapId = 0;
     std::uint32_t m_selectedMapId = 0;
     bool m_catalogLoaded = false;
-    bool m_open = false;
     bool m_sortByDistance = false;
     bool m_raiseLanding = false;
     bool m_hideVisited = false;

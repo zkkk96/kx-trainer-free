@@ -27,7 +27,7 @@ struct WindowLayout {
     float height;
 };
 
-inline constexpr WindowLayout kDefaultWindow{ 20.f, 20.f, 420.f, 550.f };
+inline constexpr WindowLayout kDefaultWindow{ 20.f, 20.f, 640.f, 450.f };
 
 bool load();
 bool save(bool force = false);
